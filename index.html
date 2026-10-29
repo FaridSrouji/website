@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="FixGo מחברת בין בעלי מקצוע אמינים לבעלי בתים שמחפשים עזרה בתיקונים ושדרוגים לבית." />
+    <meta name="theme-color" content="#fcf6f1" />
+    <title>FixGo — מוצאים את האדם הנכון לבית</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="FixGo — לדף הבית">
+        <span class="brand-mark" aria-hidden="true">F</span>
+        <span>Fix<span>Go</span></span>
+      </a>
+      <nav class="main-nav" aria-label="ניווט ראשי">
+        <a href="#professionals">מציאת בעל מקצוע</a>
+        <a href="#how-it-works">איך זה עובד?</a>
+      </nav>
+      <a class="header-cta" href="#publish">פרסום שירות <span aria-hidden="true">↖</span></a>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-content">
+          <span class="eyebrow"><span class="eyebrow-dot"></span> תיקונים בבית, בלי כאב ראש</span>
+          <h1>הבית צריך תיקון?<br />יש לנו <span>מי שיטפל.</span></h1>
+          <p>מוצאים בעלי מקצוע עצמאיים באזור שלכם. רואים מי הם, מה הם עושים, ומתקשרים ישירות.</p>
+          <a class="primary-button" href="#professionals">מציאת בעל מקצוע <span aria-hidden="true">←</span></a>
+          <div class="hero-trust"><span aria-hidden="true">✳</span> בחירה מקומית. קשר ישיר. הבית בידיים שלכם.</div>
+        </div>
+        <div class="hero-art" aria-label="כלי עבודה לתיקונים בבית">
+          <div class="hero-orbit orbit-one"></div>
+          <div class="hero-orbit orbit-two"></div>
+          <div class="tool-emoji" aria-hidden="true">🛠️</div>
+          <div class="hero-sticker"><span>צריך תיקון?</span><strong>מתחילים כאן.</strong></div>
+          <div class="hero-art-caption">תיקון קטן, שקט גדול.</div>
+        </div>
+        <div class="hero-index" aria-hidden="true"><span>01</span><i></i><span>מתקנים. חוזרים להרגיש בבית.</span></div>
+      </section>
+
+      <section class="how-section" id="how-it-works" aria-labelledby="how-title">
+        <div class="section-title">
+          <span class="eyebrow">פשוט להתחיל</span>
+          <h2 id="how-title">שלוש צעדים. <span>בית מסודר.</span></h2>
+        </div>
+        <div class="steps">
+          <article class="step"><span class="step-number">01</span><div><h3>מחפשים</h3><p>מסננים לפי סוג השירות והאזור שלכם.</p></div></article>
+          <article class="step"><span class="step-number">02</span><div><h3>מכירים</h3><p>מציצים בפרופיל, בתמונה ובשירותים.</p></div></article>
+          <article class="step"><span class="step-number">03</span><div><h3>מדברים</h3><p>מתקשרים ישירות ומתאמים את העבודה.</p></div></article>
+        </div>
+      </section>
+
+      <section class="directory-section" id="professionals" aria-labelledby="directory-title">
+        <div class="directory-heading">
+          <div>
+            <span class="eyebrow">אנשים טובים, עבודה טובה</span>
+            <h2 id="directory-title">בעלי מקצוע <span>באזור שלכם.</span></h2>
+            <p class="directory-intro">מצאו את האדם המתאים, ואז דברו ישירות.</p>
+          </div>
+          <span class="results-count" id="results-count" aria-live="polite"></span>
+        </div>
+        <form class="search-panel" id="search-form" role="search">
+          <label class="search-field">
+            <span class="field-icon" aria-hidden="true">⌕</span>
+            <span class="visually-hidden">חיפוש בעל מקצוע או שירות</span>
+            <input id="search-query" type="search" placeholder="מה צריך לתקן? למשל: ברז, צבע, חשמל" />
+          </label>
+          <label class="select-field">
+            <span class="visually-hidden">סוג השירות</span>
+            <select id="category-filter">
+              <option value="all">כל השירותים</option>
+              <option value="plumbing">אינסטלציה</option>
+              <option value="electrical">חשמל</option>
+              <option value="painting">צביעה</option>
+              <option value="handyman">הנדימן ותיקונים</option>
+              <option value="carpentry">נגרות</option>
+              <option value="cleaning">ניקיון</option>
+              <option value="air-conditioning">מיזוג אוויר</option>
+            </select>
+          </label>
+          <label class="search-field city-field">
+            <span class="field-icon location-icon" aria-hidden="true">⌖</span>
+            <span class="visually-hidden">עיר או אזור</span>
+            <input id="city-filter" type="search" placeholder="עיר או אזור" />
+          </label>
+          <button class="search-button" type="submit">חיפוש</button>
+        </form>
+
+        <div class="category-shortcuts" aria-label="קטגוריות שירות">
+          <button class="category-chip active" type="button" data-category="all">הכול</button>
+          <button class="category-chip" type="button" data-category="plumbing">אינסטלציה</button>
+          <button class="category-chip" type="button" data-category="electrical">חשמל</button>
+          <button class="category-chip" type="button" data-category="painting">צביעה</button>
+          <button class="category-chip" type="button" data-category="handyman">הנדימן</button>
+          <button class="category-chip" type="button" data-category="carpentry">נגרות</button>
+          <button class="category-chip" type="button" data-category="cleaning">ניקיון</button>
+          <button class="category-chip" type="button" data-category="air-conditioning">מיזוג אוויר</button>
+        </div>
+
+        <div class="professional-grid" id="professional-grid" aria-live="polite"></div>
+        <div class="empty-state" id="empty-state" hidden>
+          <span aria-hidden="true">⌕</span>
+          <h3>לא מצאנו התאמה הפעם.</h3>
+          <p>נסו אזור אחר או חיפוש כללי יותר.</p>
+          <button type="button" class="text-button" id="clear-search">ניקוי החיפוש</button>
+        </div>
+      </section>
+
+      <section class="publish-section" id="publish" aria-labelledby="publish-title">
+        <div class="publish-copy">
+          <span class="eyebrow">בעלי ובעלות מקצוע, נעים להכיר</span>
+          <h2 id="publish-title">העבודה שלכם<br />מגיעה <span>לעוד בתים.</span></h2>
+          <p>יוצרים פרופיל קצר עם תמונה, אזור ושירותים. לקוחות מתעניינים יוכלו להכיר אתכם וליצור קשר ישירות.</p>
+          <div class="publish-note"><span aria-hidden="true">✳</span> בלי עמלות על פניות. בלי מתווכים.</div>
+        </div>
+        <form class="publish-form" id="publish-form">
+          <div class="form-heading">
+            <div><span class="eyebrow">מתחילים כאן</span><h3>פרסום בעל מקצוע</h3></div>
+            <span class="form-step">01 / 01</span>
+          </div>
+          <div class="form-grid">
+            <label class="form-field">שם מלא
+              <input name="name" type="text" maxlength="60" autocomplete="name" placeholder="איך קוראים לכם?" required />
+            </label>
+            <label class="form-field">תחום השירות
+              <select name="category" required>
+                <option value="" disabled selected>בחרו תחום</option>
+                <option value="plumbing">אינסטלציה</option>
+                <option value="electrical">חשמל</option>
+                <option value="painting">צביעה</option>
+                <option value="handyman">הנדימן ותיקונים</option>
+                <option value="carpentry">נגרות</option>
+                <option value="cleaning">ניקיון</option>
+                <option value="air-conditioning">מיזוג אוויר</option>
+              </select>
+            </label>
+            <label class="form-field">עיר או אזור
+              <input name="city" type="text" maxlength="50" autocomplete="address-level2" placeholder="לדוגמה: תל אביב" required />
+            </label>
+            <label class="form-field">מספר טלפון
+              <input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="050-123-4567" pattern="(0[23489]-?[0-9]{3}-?[0-9]{4}|0[57][0-9]-?[0-9]{3}-?[0-9]{4})" title="יש להזין מספר טלפון ישראלי תקין, נייד או קווי" required />
+            </label>
+            <label class="form-field form-field-wide">כמה מילים על השירות שלכם
+              <textarea name="description" rows="3" maxlength="240" placeholder="באילו עבודות אתם מתמחים? מה כדאי ללקוחות לדעת?" required></textarea>
+            </label>
+            <label class="form-field form-field-wide photo-field">תמונת פרופיל <span class="field-hint">JPEG, PNG או WebP · עד 8MB</span>
+              <input class="photo-input" name="photo" type="file" accept="image/jpeg,image/png,image/webp" required />
+            </label>
+          </div>
+          <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+          <button class="publish-button" type="submit">פרסום הפרופיל <span aria-hidden="true">←</span></button>
+          <p class="privacy-note">בגרסת ההדגמה, הפרופיל ותמונתו נשמרים בדפדפן הזה בלבד. אל תעלו מידע אישי רגיש.</p>
+        </form>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand footer-brand" href="#" aria-label="FixGo — לדף הבית"><span class="brand-mark" aria-hidden="true">F</span><span>Fix<span>Go</span></span></a>
+      <p>עוזרים לבית להרגיש שוב כמו בית.</p>
+      <span>FixGo © 2026</span>
+    </footer>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
