@@ -7,10 +7,14 @@ A Hebrew, right-to-left home-services directory prototype. Homeowners can search
 From this directory, open `index.html` in a browser, or start a static server:
 
 ```sh
-python3 -m http.server 8001
+python3 -m http.server 8002
 ```
 
-Then visit `http://localhost:8001`.
+Then visit `http://localhost:8002`.
+
+## Publish for review
+
+The GitHub Actions workflow in `.github/workflows/deploy.yml` deploys this static site to GitHub Pages whenever a commit is pushed to `main`. In the repository settings, set **Pages → Build and deployment → Source** to **GitHub Actions**. After the workflow succeeds, the review site will be available at `https://faridsrouji.github.io/website/`.
 
 ## Demo limitations
 
