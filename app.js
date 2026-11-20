@@ -8,7 +8,18 @@ const categories = {
   "air-conditioning": "מיזוג אוויר",
 };
 
+const itemCategories = {
+  furniture: "ריהוט",
+  electronics: "אלקטרוניקה",
+  appliances: "מוצרי חשמל",
+  "home-garden": "לבית ולגינה",
+  tools: "כלי עבודה",
+  clothing: "ביגוד ואביזרים",
+  other: "אחר",
+};
+
 const storageKey = "fixgo-professionals";
+const listingsStorageKey = "fixgo-listings";
 const sampleProfessionals = [
   {
     id: "sample-1",
@@ -85,7 +96,15 @@ const cityFilter = document.querySelector("#city-filter");
 const publishForm = document.querySelector("#publish-form");
 const formMessage = document.querySelector("#form-message");
 const toast = document.querySelector("#toast");
+const listingForm = document.querySelector("#listing-form");
+const listingGrid = document.querySelector("#listing-grid");
+const listingMessage = document.querySelector("#listing-message");
+const listingPhotoInput = listingForm.elements.photo;
+const itemCategoryFilter = document.querySelector("#item-category-filter");
+const providerCategoryFilter = document.querySelector("#provider-category-filter");
+const contactMethodFilter = document.querySelector("#contact-method-filter");
 const sampleIds = new Set(sampleProfessionals.map((professional) => professional.id));
+let contactMethod = contactMethodFilter.value;
 let toastTimeout;
 
 function isProfessional(value) {
@@ -119,6 +138,55 @@ function loadProfessionals() {
 }
 
 let professionals = loadProfessionals();
+
+function isListing(value) {
+  return value &&
+    typeof value.id === "string" &&
+    typeof value.title === "string" &&
+    value.title.length > 0 &&
+    value.title.length <= 70 &&
+    Object.hasOwn(itemCategories, value.category) &&
+    typeof value.price === "number" &&
+    Number.isFinite(value.price) &&
+    value.price > 0 &&
+    value.price <= 10000000 &&
+    typeof value.phone === "string" &&
+    /^0(?:[23489]\d{7}|[57]\d{8})$/.test(value.phone) &&
+    typeof value.description === "string" &&
+    value.description.length > 0 &&
+    value.description.length <= 300 &&
+    typeof value.photo === "string" &&
+    value.photo.startsWith("data:image/jpeg;base64,");
+}
+
+function loadListings() {
+  try {
+    const saved = localStorage.getItem(listingsStorageKey);
+    if (saved === null) return [];
+    const parsed = JSON.parse(saved);
+    if (!Array.isArray(parsed) || !parsed.every(isListing)) {
+      throw new Error("Saved FixGo listings have an invalid format.");
+    }
+    return parsed;
+  } catch (error) {
+    console.error("Could not load the saved FixGo listings.", error);
+    return [];
+  }
+}
+
+let listings = loadListings();
+let editingListingId = null;
+
+function saveListings(nextListings) {
+  try {
+    localStorage.setItem(listingsStorageKey, JSON.stringify(nextListings));
+    return true;
+  } catch (error) {
+    console.error("Could not save FixGo listings in this browser.", error);
+    showListingMessage("לא ניתן לשמור את המוצר בדפדפן הזה. ייתכן שהאחסון מלא; נסו תמונה קטנה יותר.");
+    return false;
+  }
+}
 
 function saveProfessionals(nextProfessionals) {
   try {
@@ -166,9 +234,10 @@ function renderProfessionals() {
       ? `<img class="profile-photo" src="${escapeHTML(professional.photo)}" alt="תמונת פרופיל של ${escapeHTML(professional.name)}" loading="lazy" />`
       : `<div class="profile-photo profile-placeholder" aria-hidden="true">${escapeHTML(professional.name.slice(0, 1))}</div>`;
     const sample = sampleIds.has(professional.id);
+    const contactDetails = getContactDetails(professional.phone);
     const contact = sample
       ? `<button class="contact-button sample-contact" type="button" disabled title="כרטיס זה הוא דוגמה ללא מספר טלפון"><span aria-hidden="true">☎</span> פרופיל לדוגמה — ללא טלפון</button>`
-      : `<a class="contact-button" href="tel:${escapeHTML(professional.phone)}"><span aria-hidden="true">☎</span> התקשרו ל-${escapeHTML(professional.name)}</a>`;
+      : `<a class="contact-button" href="${escapeHTML(contactDetails.href)}"${contactDetails.external ? ' target="_blank" rel="noopener noreferrer"' : ""}><span aria-hidden="true">☎</span> ${contactDetails.label} ל-${escapeHTML(professional.name)}</a>`;
     return `
       <article class="professional-card">
         <div class="professional-top">
@@ -201,7 +270,68 @@ function showToast(message) {
   toastTimeout = setTimeout(() => toast.classList.remove("visible"), 2800);
 }
 
-async function optimizeProfilePhoto(file) {
+function showListingMessage(message, isSuccess = false) {
+  listingMessage.textContent = message;
+  listingMessage.classList.toggle("success", isSuccess);
+}
+
+function getContactDetails(phone) {
+  if (contactMethod === "whatsapp") {
+    const internationalPhone = phone.replace(/\D/g, "").replace(/^0/, "972");
+    return { href: `https://wa.me/${internationalPhone}`, label: "WhatsApp", external: true };
+  }
+  if (contactMethod === "sms") {
+    return { href: `sms:${phone}`, label: "שליחת SMS", external: false };
+  }
+  return { href: `tel:${phone}`, label: "התקשרו", external: false };
+}
+
+function getVisibleListings() {
+  const category = itemCategoryFilter.value;
+  return listings.filter((listing) => category === "all" || listing.category === category);
+}
+
+function renderListings() {
+  const visibleListings = getVisibleListings();
+  listingGrid.innerHTML = visibleListings.map((listing) => {
+    const contactDetails = getContactDetails(listing.phone);
+    return `
+    <article class="listing-card">
+      <img class="listing-photo" src="${escapeHTML(listing.photo)}" alt="תמונה של ${escapeHTML(listing.title)}" loading="lazy" />
+      <div class="listing-card-content">
+        <div class="listing-card-heading">
+          <h3>${escapeHTML(listing.title)}</h3>
+          <strong>${new Intl.NumberFormat("he-IL", { style: "currency", currency: "ILS" }).format(listing.price)}</strong>
+        </div>
+        <span class="listing-category">${escapeHTML(itemCategories[listing.category])}</span>
+        <p class="listing-description">${escapeHTML(listing.description)}</p>
+        <a class="contact-button" href="${escapeHTML(contactDetails.href)}"${contactDetails.external ? ' target="_blank" rel="noopener noreferrer"' : ""}><span aria-hidden="true">☎</span> ${contactDetails.label} עם המוכר</a>
+        <div class="listing-actions">
+          <button type="button" class="text-button" data-listing-action="edit" data-listing-id="${escapeHTML(listing.id)}">עריכת מודעה</button>
+          <button type="button" class="text-button listing-delete" data-listing-action="delete" data-listing-id="${escapeHTML(listing.id)}">מחיקת מודעה</button>
+        </div>
+      </div>
+    </article>
+  `;
+  }).join("");
+  const emptyState = document.querySelector("#listing-empty-state");
+  emptyState.hidden = visibleListings.length > 0;
+  emptyState.querySelector("h3").textContent = listings.length > 0 ? "אין מוצרים מהסוג הזה כרגע." : "אין עדיין מוצרים למכירה.";
+  emptyState.querySelector("p").textContent = listings.length > 0 ? "בחרו סוג מוצר אחר כדי לראות מודעות נוספות." : "יש לכם משהו למכור? הוסיפו את המוצר הראשון.";
+  document.querySelector("#listing-count").textContent = `${visibleListings.length} ${visibleListings.length === 1 ? "מוצר" : "מוצרים"}`;
+}
+
+function resetListingForm() {
+  listingForm.reset();
+  editingListingId = null;
+  listingPhotoInput.required = true;
+  document.querySelector("#listing-form-title").textContent = "פרסום מוצר";
+  document.querySelector("#listing-submit").innerHTML = 'פרסום המוצר <span aria-hidden="true">←</span>';
+  document.querySelector("#cancel-listing-edit").hidden = true;
+  showListingMessage("");
+}
+
+async function optimizePhoto(file) {
   if (!file || !["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
     throw new Error("יש לבחור תמונת JPEG, PNG או WebP.");
   }
@@ -225,6 +355,110 @@ async function optimizeProfilePhoto(file) {
   return canvas.toDataURL("image/jpeg", 0.78);
 }
 
+listingGrid.addEventListener("click", (event) => {
+  const button = event.target.closest("button[data-listing-action]");
+  if (!button) return;
+  const listing = listings.find((entry) => entry.id === button.dataset.listingId);
+  if (!listing) return;
+
+  if (button.dataset.listingAction === "edit") {
+    editingListingId = listing.id;
+    listingForm.elements.title.value = listing.title;
+    listingForm.elements.category.value = listing.category;
+    listingForm.elements.price.value = String(listing.price);
+    listingForm.elements.phone.value = listing.phone;
+    listingForm.elements.description.value = listing.description;
+    listingPhotoInput.value = "";
+    listingPhotoInput.required = false;
+    document.querySelector("#listing-form-title").textContent = "עריכת מוצר";
+    document.querySelector("#listing-submit").innerHTML = 'שמירת שינויים <span aria-hidden="true">←</span>';
+    document.querySelector("#cancel-listing-edit").hidden = false;
+    showListingMessage("אפשר לבחור תמונה חדשה או להשאיר את התמונה הקיימת.");
+    listingForm.scrollIntoView({ behavior: "smooth", block: "center" });
+    listingForm.elements.title.focus();
+    return;
+  }
+
+  if (button.dataset.listingAction === "delete" && window.confirm(`למחוק את המודעה "${listing.title}"?`)) {
+    const nextListings = listings.filter((entry) => entry.id !== listing.id);
+    if (!saveListings(nextListings)) return;
+    listings = nextListings;
+    if (editingListingId === listing.id) resetListingForm();
+    renderListings();
+    showToast("המודעה נמחקה.");
+  }
+});
+
+listingForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const data = new FormData(listingForm);
+  const title = String(data.get("title") || "").trim();
+  const category = String(data.get("category") || "");
+  const price = Number(data.get("price"));
+  const phone = String(data.get("phone") || "").replace(/[\s()-]/g, "");
+  const description = String(data.get("description") || "").trim();
+  const photoFile = listingPhotoInput.files[0];
+  const previousListing = listings.find((listing) => listing.id === editingListingId);
+  if (!title || title.length > 70 || !Object.hasOwn(itemCategories, category) ||
+      !Number.isFinite(price) || price <= 0 || price > 10000000 ||
+      !/^0(?:[23489]\d{7}|[57]\d{8})$/.test(phone) || !description || description.length > 300 ||
+      (!photoFile && !previousListing)) {
+    showListingMessage("בדקו את הפרטים, המחיר, מספר הטלפון ותמונת המוצר.");
+    return;
+  }
+
+  const submitButton = document.querySelector("#listing-submit");
+  submitButton.disabled = true;
+  try {
+    const photo = photoFile ? await optimizePhoto(photoFile) : previousListing.photo;
+    const listing = {
+      id: previousListing?.id || `item-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`,
+      title,
+      category,
+      price,
+      phone,
+      description,
+      photo,
+    };
+    const nextListings = previousListing
+      ? listings.map((entry) => entry.id === previousListing.id ? listing : entry)
+      : [listing, ...listings];
+    if (!saveListings(nextListings)) return;
+    listings = nextListings;
+    resetListingForm();
+    showListingMessage("המודעה נשמרה בדפדפן הזה.", true);
+    showToast(previousListing ? "פרטי המוצר עודכנו." : "המוצר נוסף למודעות.");
+    renderListings();
+  } catch (error) {
+    console.error("Could not publish the FixGo product listing.", error);
+    showListingMessage(error instanceof Error ? error.message : "לא ניתן לשמור את המודעה.");
+  } finally {
+    submitButton.disabled = false;
+  }
+});
+
+document.querySelector("#cancel-listing-edit").addEventListener("click", resetListingForm);
+
+itemCategoryFilter.addEventListener("change", () => {
+  renderListings();
+  document.querySelector("#marketplace").scrollIntoView({ behavior: "smooth" });
+});
+
+providerCategoryFilter.addEventListener("change", () => {
+  categoryFilter.value = providerCategoryFilter.value;
+  document.querySelectorAll(".category-chip").forEach((chip) => {
+    chip.classList.toggle("active", chip.dataset.category === categoryFilter.value);
+  });
+  renderProfessionals();
+  document.querySelector("#professionals").scrollIntoView({ behavior: "smooth" });
+});
+
+contactMethodFilter.addEventListener("change", () => {
+  contactMethod = contactMethodFilter.value;
+  renderListings();
+  renderProfessionals();
+});
+
 document.querySelector("#search-form").addEventListener("submit", (event) => {
   event.preventDefault();
   renderProfessionals();
@@ -236,6 +470,7 @@ for (const input of [searchQuery, cityFilter]) {
 }
 
 categoryFilter.addEventListener("change", () => {
+  providerCategoryFilter.value = categoryFilter.value;
   document.querySelectorAll(".category-chip").forEach((chip) => {
     chip.classList.toggle("active", chip.dataset.category === categoryFilter.value);
   });
@@ -245,6 +480,7 @@ categoryFilter.addEventListener("change", () => {
 document.querySelectorAll(".category-chip").forEach((button) => {
   button.addEventListener("click", () => {
     categoryFilter.value = button.dataset.category;
+    providerCategoryFilter.value = button.dataset.category;
     document.querySelectorAll(".category-chip").forEach((chip) => chip.classList.toggle("active", chip === button));
     renderProfessionals();
   });
@@ -254,6 +490,7 @@ document.querySelector("#clear-search").addEventListener("click", () => {
   searchQuery.value = "";
   cityFilter.value = "";
   categoryFilter.value = "all";
+  providerCategoryFilter.value = "all";
   document.querySelectorAll(".category-chip").forEach((chip) => chip.classList.toggle("active", chip.dataset.category === "all"));
   renderProfessionals();
 });
@@ -276,7 +513,7 @@ publishForm.addEventListener("submit", async (event) => {
   const submitButton = publishForm.querySelector('button[type="submit"]');
   submitButton.disabled = true;
   try {
-    const photo = await optimizeProfilePhoto(photoFile);
+    const photo = await optimizePhoto(photoFile);
     const professional = {
       id: `pro-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`,
       name,
@@ -304,3 +541,4 @@ publishForm.addEventListener("submit", async (event) => {
 });
 
 renderProfessionals();
+renderListings();

@@ -19,6 +19,7 @@
         <span>Fix<span>Go</span></span>
       </a>
       <nav class="main-nav" aria-label="ניווט ראשי">
+        <a href="#marketplace">מוצרים למכירה</a>
         <a href="#professionals">מציאת בעל מקצוע</a>
         <a href="#how-it-works">איך זה עובד?</a>
       </nav>
@@ -50,9 +51,114 @@
           <h2 id="how-title">שלוש צעדים. <span>בית מסודר.</span></h2>
         </div>
         <div class="steps">
-          <article class="step"><span class="step-number">01</span><div><h3>מחפשים</h3><p>מסננים לפי סוג השירות והאזור שלכם.</p></div></article>
-          <article class="step"><span class="step-number">02</span><div><h3>מכירים</h3><p>מציצים בפרופיל, בתמונה ובשירותים.</p></div></article>
-          <article class="step"><span class="step-number">03</span><div><h3>מדברים</h3><p>מתקשרים ישירות ומתאמים את העבודה.</p></div></article>
+          <article class="step">
+            <span class="step-number">01</span>
+            <div class="step-content">
+              <h3>מחפשים</h3>
+              <label class="step-select-label" for="item-category-filter">סוג המוצר למכירה</label>
+              <select class="step-select" id="item-category-filter">
+                <option value="all">כל סוגי המוצרים</option>
+                <option value="furniture">ריהוט</option>
+                <option value="electronics">אלקטרוניקה</option>
+                <option value="appliances">מוצרי חשמל</option>
+                <option value="home-garden">לבית ולגינה</option>
+                <option value="tools">כלי עבודה</option>
+                <option value="clothing">ביגוד ואביזרים</option>
+                <option value="other">אחר</option>
+              </select>
+            </div>
+          </article>
+          <article class="step">
+            <span class="step-number">02</span>
+            <div class="step-content">
+              <h3>מכירים</h3>
+              <label class="step-select-label" for="provider-category-filter">איזה בעל/ת מקצוע צריך/ה?</label>
+              <select class="step-select" id="provider-category-filter">
+                <option value="all">כל סוגי השירותים</option>
+                <option value="plumbing">אינסטלציה</option>
+                <option value="electrical">חשמל</option>
+                <option value="painting">צביעה</option>
+                <option value="handyman">הנדימן ותיקונים</option>
+                <option value="carpentry">נגרות</option>
+                <option value="cleaning">ניקיון</option>
+                <option value="air-conditioning">מיזוג אוויר</option>
+              </select>
+            </div>
+          </article>
+          <article class="step">
+            <span class="step-number">03</span>
+            <div class="step-content">
+              <h3>מדברים</h3>
+              <label class="step-select-label" for="contact-method-filter">איך תרצו ליצור קשר?</label>
+              <select class="step-select" id="contact-method-filter">
+                <option value="call">שיחת טלפון</option>
+                <option value="whatsapp">WhatsApp</option>
+                <option value="sms">הודעת SMS</option>
+              </select>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="marketplace-section" id="marketplace" aria-labelledby="marketplace-title">
+        <div class="marketplace-heading">
+          <div>
+            <span class="eyebrow">קונים ומוכרים בקהילה</span>
+            <h2 id="marketplace-title">מוצרים <span>למכירה.</span></h2>
+            <p class="directory-intro">מצאתם משהו? דברו ישירות עם המוכר.</p>
+          </div>
+          <span class="results-count" id="listing-count" aria-live="polite"></span>
+        </div>
+        <div class="marketplace-layout">
+          <div class="listing-column">
+            <div class="listing-grid" id="listing-grid" aria-live="polite"></div>
+            <div class="empty-state" id="listing-empty-state">
+              <span aria-hidden="true">⌕</span>
+              <h3>אין עדיין מוצרים למכירה.</h3>
+              <p>יש לכם משהו למכור? הוסיפו את המוצר הראשון.</p>
+            </div>
+          </div>
+          <form class="listing-form" id="listing-form">
+            <div class="form-heading">
+              <div><span class="eyebrow">מוכרים משהו?</span><h3 id="listing-form-title">פרסום מוצר</h3></div>
+              <span class="form-step">01 / 01</span>
+            </div>
+            <div class="form-grid">
+              <label class="form-field form-field-wide">שם המוצר
+                <input name="title" type="text" maxlength="70" placeholder="לדוגמה: שולחן אוכל מעץ" required />
+              </label>
+              <label class="form-field form-field-wide">סוג המוצר
+                <select name="category" required>
+                  <option value="" disabled selected>בחרו סוג מוצר</option>
+                  <option value="furniture">ריהוט</option>
+                  <option value="electronics">אלקטרוניקה</option>
+                  <option value="appliances">מוצרי חשמל</option>
+                  <option value="home-garden">לבית ולגינה</option>
+                  <option value="tools">כלי עבודה</option>
+                  <option value="clothing">ביגוד ואביזרים</option>
+                  <option value="other">אחר</option>
+                </select>
+              </label>
+              <label class="form-field">מחיר (₪)
+                <input name="price" type="number" min="0.01" max="10000000" step="0.01" inputmode="decimal" placeholder="0" required />
+              </label>
+              <label class="form-field">טלפון ליצירת קשר
+                <input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="050-123-4567" pattern="(0[23489]-?[0-9]{3}-?[0-9]{4}|0[57][0-9]-?[0-9]{3}-?[0-9]{4})" title="יש להזין מספר טלפון ישראלי תקין, נייד או קווי" required />
+              </label>
+              <label class="form-field form-field-wide">תיאור המוצר
+                <textarea name="description" rows="3" maxlength="300" placeholder="מצב המוצר, מידות ופרטים שכדאי לדעת" required></textarea>
+              </label>
+              <label class="form-field form-field-wide photo-field">תמונת המוצר <span class="field-hint">JPEG, PNG או WebP · עד 8MB</span>
+                <input class="photo-input" name="photo" type="file" accept="image/jpeg,image/png,image/webp" required />
+              </label>
+            </div>
+            <p class="form-message" id="listing-message" role="status" aria-live="polite"></p>
+            <div class="listing-form-actions">
+              <button class="publish-button" type="submit" id="listing-submit">פרסום המוצר <span aria-hidden="true">←</span></button>
+              <button class="cancel-edit-button" type="button" id="cancel-listing-edit" hidden>ביטול עריכה</button>
+            </div>
+            <p class="privacy-note">המודעות נשמרות בדפדפן הזה בלבד. אל תעלו מידע אישי רגיש.</p>
+          </form>
         </div>
       </section>
 
