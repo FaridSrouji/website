@@ -100,7 +100,12 @@
         </div>
       </section>
 
-      <section class="marketplace-section" id="marketplace" aria-labelledby="marketplace-title">
+      <div class="view-switch" role="group" aria-label="בחירת אזור באתר">
+        <button class="view-switch-button" type="button" data-view="professionals" aria-pressed="true">מציאת בעל מקצוע</button>
+        <button class="view-switch-button" type="button" data-view="marketplace" aria-pressed="false">מוצרים למכירה</button>
+      </div>
+
+      <section class="marketplace-section" id="marketplace" aria-labelledby="marketplace-title" hidden>
         <div class="marketplace-heading">
           <div>
             <span class="eyebrow">קונים ומוכרים בקהילה</span>

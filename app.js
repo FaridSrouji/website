@@ -103,9 +103,31 @@ const listingPhotoInput = listingForm.elements.photo;
 const itemCategoryFilter = document.querySelector("#item-category-filter");
 const providerCategoryFilter = document.querySelector("#provider-category-filter");
 const contactMethodFilter = document.querySelector("#contact-method-filter");
+const viewSwitchButtons = document.querySelectorAll(".view-switch-button");
 const sampleIds = new Set(sampleProfessionals.map((professional) => professional.id));
 let contactMethod = contactMethodFilter.value;
 let toastTimeout;
+
+function setActiveView(view) {
+  for (const button of viewSwitchButtons) {
+    const isActive = button.dataset.view === view;
+    button.setAttribute("aria-pressed", String(isActive));
+    document.querySelector(`#${button.dataset.view}`).hidden = !isActive;
+  }
+}
+
+for (const button of viewSwitchButtons) {
+  button.addEventListener("click", () => setActiveView(button.dataset.view));
+}
+
+for (const link of document.querySelectorAll('a[href="#marketplace"], a[href="#professionals"]')) {
+  link.addEventListener("click", (event) => {
+    event.preventDefault();
+    const view = link.hash.slice(1);
+    setActiveView(view);
+    document.querySelector(`#${view}`).scrollIntoView({ behavior: "smooth" });
+  });
+}
 
 function isProfessional(value) {
   return value &&
@@ -441,6 +463,7 @@ document.querySelector("#cancel-listing-edit").addEventListener("click", resetLi
 
 itemCategoryFilter.addEventListener("change", () => {
   renderListings();
+  setActiveView("marketplace");
   document.querySelector("#marketplace").scrollIntoView({ behavior: "smooth" });
 });
 
@@ -450,6 +473,7 @@ providerCategoryFilter.addEventListener("change", () => {
     chip.classList.toggle("active", chip.dataset.category === categoryFilter.value);
   });
   renderProfessionals();
+  setActiveView("professionals");
   document.querySelector("#professionals").scrollIntoView({ behavior: "smooth" });
 });
 
@@ -462,6 +486,7 @@ contactMethodFilter.addEventListener("change", () => {
 document.querySelector("#search-form").addEventListener("submit", (event) => {
   event.preventDefault();
   renderProfessionals();
+  setActiveView("professionals");
   document.querySelector("#professionals").scrollIntoView({ behavior: "smooth" });
 });
 
@@ -531,6 +556,7 @@ publishForm.addEventListener("submit", async (event) => {
     showFormMessage("הפרופיל פורסם ונשמר בדפדפן הזה.", true);
     showToast("הפרופיל שלכם נוסף לרשימת בעלי המקצוע.");
     renderProfessionals();
+    setActiveView("professionals");
     document.querySelector("#professionals").scrollIntoView({ behavior: "smooth" });
   } catch (error) {
     console.error("Could not publish the FixGo profile photo.", error);
