@@ -49,7 +49,7 @@ const sampleListings = [
     description: "כבל USB-C braided באורך 3 מטר, תומך בטעינה מהירה ובהעברת נתונים. מותאם למכשירי אנדרואיד.",
     phone: "",
     photo: "https://images.unsplash.com/photo-1572721546624-05bf65ad7679?auto=format&fit=crop&w=900&h=900&q=85",
-    categoryPhoto: sampleProductImage("#f1e4d7", '<path d="M158 352c12-105 93-164 180-115 79 44 14 153 94 174 38 10 69-9 83-42" fill="none" stroke="#293b3c" stroke-width="24" stroke-linecap="round"/><rect x="118" y="316" width="70" height="84" rx="14" fill="#455b5c"/><rect x="103" y="338" width="22" height="40" rx="5" fill="#d5aa72"/><rect x="492" y="334" width="64" height="72" rx="14" fill="#455b5c"/><rect x="545" y="349" width="27" height="42" rx="6" fill="#d5aa72"/>'),
+    categoryPhoto: sampleProductImage("#e8f1fb", '<path d="M158 352c12-105 93-164 180-115 79 44 14 153 94 174 38 10 69-9 83-42" fill="none" stroke="#293b3c" stroke-width="24" stroke-linecap="round"/><rect x="118" y="316" width="70" height="84" rx="14" fill="#455b5c"/><rect x="103" y="338" width="22" height="40" rx="5" fill="#d5aa72"/><rect x="492" y="334" width="64" height="72" rx="14" fill="#455b5c"/><rect x="545" y="349" width="27" height="42" rx="6" fill="#d5aa72"/>'),
     sample: true,
   },
   {
@@ -61,7 +61,7 @@ const sampleListings = [
     description: "כבל Lightning עם חיבור יציב לטעינה וסנכרון. אורך 1 מטר, מתאים לאייפון ולשימוש יומיומי.",
     phone: "",
     photo: "https://images.unsplash.com/photo-1572721546624-05bf65ad7679?auto=format&fit=crop&w=900&h=900&q=85",
-    categoryPhoto: sampleProductImage("#f1e4d7", '<path d="M158 352c12-105 93-164 180-115 79 44 14 153 94 174 38 10 69-9 83-42" fill="none" stroke="#293b3c" stroke-width="24" stroke-linecap="round"/>'),
+    categoryPhoto: sampleProductImage("#e8f1fb", '<path d="M158 352c12-105 93-164 180-115 79 44 14 153 94 174 38 10 69-9 83-42" fill="none" stroke="#293b3c" stroke-width="24" stroke-linecap="round"/>'),
     sample: true,
   },
   {
@@ -193,7 +193,7 @@ const sampleListings = [
     description: "מתאם חשמל 12V במתח משתנה עם ראשי מתאמים למצלמות, פסי לד ומכשירי בית.",
     phone: "",
     photo: "https://images.unsplash.com/photo-1583863788434-e58a36330cf0?auto=format&fit=crop&w=900&h=900&q=85",
-    categoryPhoto: sampleProductImage("#eadfd5", '<rect x="190" y="200" width="260" height="230" rx="30" fill="#455b5c"/><path d="M320 430v78" stroke="#455b5c" stroke-width="22"/>'),
+    categoryPhoto: sampleProductImage("#eaf2ff", '<rect x="190" y="200" width="260" height="230" rx="30" fill="#455b5c"/><path d="M320 430v78" stroke="#455b5c" stroke-width="22"/>'),
     sample: true,
   },
   {
