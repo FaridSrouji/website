@@ -36,7 +36,7 @@ button { color: inherit; }
 .eyebrow { color: var(--green); font-size: 11px; font-weight: 700; }
 .eyebrow-dot { width: 8px; height: 8px; display: inline-block; margin-inline-end: 6px; border-radius: 50%; background: #e7a36f; }
 h1, h2, h3, p { margin-top: 0; }
-.hero h1 { margin: 19px 0 15px; font-size: clamp(42px, 5vw, 66px); font-weight: 700; line-height: 1.12; }
+.hero h1 { margin: 19px 0 15px; font-size: clamp(32px, 3.8vw, 48px); font-weight: 700; line-height: 1.16; }
 .hero h1 span, .section-title h2 span, .directory-heading h2 span, .publish-copy h2 span { color: var(--green); }
 .hero-content > p { max-width: 460px; margin-bottom: 24px; color: var(--muted); font-size: 15px; line-height: 1.9; }
 .primary-button, .publish-button, .search-button { display: inline-flex; align-items: center; justify-content: center; gap: 18px; min-height: 47px; border: 0; border-radius: 4px; padding: 0 19px; background: var(--green-dark); color: #fff; cursor: pointer; font-size: 13px; font-weight: 600; transition: background .2s, transform .2s; }
@@ -123,7 +123,7 @@ h1, h2, h3, p { margin-top: 0; }
 .professional-card { min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 5px; background: #fff; transition: border-color .2s, transform .2s, box-shadow .2s; }
 .professional-name { display: flex; align-items: center; gap: 7px; overflow-wrap: anywhere; color: #fff; font-size: 19px; font-weight: 700; }
 .sample-label { display: inline-flex; padding: 3px 6px; border-radius: 2px; background: #fbf1e9; color: #956342; font-size: 8px; font-weight: 500; white-space: nowrap; }
-.professional-category { color: #ffddc6; font-size: 11px; font-weight: 600; }
+.professional-category { color: #ffddc6; font-size: 15px; font-weight: 700; line-height: 1.35; }
 .professional-city { display: flex; align-items: center; gap: 5px; color: #f3eee8; font-size: 10px; }
 .professional-card-button .card-open-hint { top: auto; bottom: 14px; }
 .professional-card-overlay { padding-bottom: 52px; }
@@ -201,7 +201,7 @@ h1, h2, h3, p { margin-top: 0; }
   .main-nav { display: none; }
   .header-cta { padding: 8px 10px; font-size: 10px; }
   .hero { min-height: 0; grid-template-columns: 1fr; gap: 28px; padding: 44px 7vw 73px; }
-  .hero h1 { font-size: clamp(40px, 10.5vw, 56px); }
+  .hero h1 { font-size: clamp(30px, 8vw, 42px); }
   .hero-content > p { font-size: 13px; }
   .hero-art { min-height: 270px; margin-inline: 8px; }
   .tool-emoji { font-size: 108px; }

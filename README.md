@@ -2,7 +2,7 @@
 
 A Hebrew, right-to-left home-services directory prototype. Homeowners can search sample profiles by service and city. A professional can publish a profile with a photo, Israeli phone number, service category, city, and description; published profiles include a tap-to-call link.
 
-Square, photo-led cards open detail views for professionals and marketplace items. The marketplace includes illustrative product examples; item details show the price and seller contact options for real listings, while example listings are clearly marked and have no real seller contact details. Professional details show service information and contact options.
+Square, photo-led cards open detail views for professionals and marketplace items. The marketplace includes illustrative electrical and electronic products, such as a USB cable, batteries, a TV remote, and a USB charger; real listings show seller contact options, while examples are clearly marked and have no real seller contact details. Professional details show service information and contact options.
 
 The marketplace lets visitors post products with a category, photo, price, description, and contact number, and edit or delete those listings from the same browser. The three quick-start selectors filter products and service professionals and choose a contact method.
 
