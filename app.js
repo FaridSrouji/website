@@ -49,7 +49,7 @@ const sampleListings = [
     description: "כבל USB-C braided באורך 3 מטר, תומך בטעינה מהירה ובהעברת נתונים. מותאם למכשירי אנדרואיד.",
     phone: "",
     photo: "https://images.unsplash.com/photo-1572721546624-05bf65ad7679?auto=format&fit=crop&w=900&h=900&q=85",
-    categoryPhoto: sampleProductImage("#e8f1fb", '<path d="M158 352c12-105 93-164 180-115 79 44 14 153 94 174 38 10 69-9 83-42" fill="none" stroke="#293b3c" stroke-width="24" stroke-linecap="round"/><rect x="118" y="316" width="70" height="84" rx="14" fill="#455b5c"/><rect x="103" y="338" width="22" height="40" rx="5" fill="#d5aa72"/><rect x="492" y="334" width="64" height="72" rx="14" fill="#455b5c"/><rect x="545" y="349" width="27" height="42" rx="6" fill="#d5aa72"/>'),
+    categoryPhoto: sampleProductImage("#f1e4d7", '<path d="M158 352c12-105 93-164 180-115 79 44 14 153 94 174 38 10 69-9 83-42" fill="none" stroke="#293b3c" stroke-width="24" stroke-linecap="round"/><rect x="118" y="316" width="70" height="84" rx="14" fill="#455b5c"/><rect x="103" y="338" width="22" height="40" rx="5" fill="#d5aa72"/><rect x="492" y="334" width="64" height="72" rx="14" fill="#455b5c"/><rect x="545" y="349" width="27" height="42" rx="6" fill="#d5aa72"/>'),
     sample: true,
   },
   {
@@ -61,7 +61,7 @@ const sampleListings = [
     description: "כבל Lightning עם חיבור יציב לטעינה וסנכרון. אורך 1 מטר, מתאים לאייפון ולשימוש יומיומי.",
     phone: "",
     photo: "https://images.unsplash.com/photo-1572721546624-05bf65ad7679?auto=format&fit=crop&w=900&h=900&q=85",
-    categoryPhoto: sampleProductImage("#e8f1fb", '<path d="M158 352c12-105 93-164 180-115 79 44 14 153 94 174 38 10 69-9 83-42" fill="none" stroke="#293b3c" stroke-width="24" stroke-linecap="round"/>'),
+    categoryPhoto: sampleProductImage("#f1e4d7", '<path d="M158 352c12-105 93-164 180-115 79 44 14 153 94 174 38 10 69-9 83-42" fill="none" stroke="#293b3c" stroke-width="24" stroke-linecap="round"/>'),
     sample: true,
   },
   {
@@ -73,7 +73,7 @@ const sampleListings = [
     description: "כבל HDMI גרסה 2.0 באורך 2 מטר לתמונת 4K ו־HDR בין טלוויזיה, מחשב או קונסולת משחק.",
     phone: "",
     photo: "https://images.unsplash.com/photo-1557432397-a7b7a1edcd7b?auto=format&fit=crop&w=900&h=900&q=85",
-    categoryPhoto: sampleProductImage("#dce6e4", '<path d="M120 300h400v40H120zM170 340v58h300v-58" fill="#455b5c"/>'),
+    categoryPhoto: sampleProductImage("#eee7e0", '<path d="M120 300h400v40H120zM170 340v58h300v-58" fill="#455b5c"/>'),
     sample: true,
   },
   {
@@ -121,7 +121,7 @@ const sampleListings = [
     description: "שלט אוניברסלי חדש לטלוויזיות Samsung ו-LG, כולל כפתורי Smart TV, מקורות וערוצים.",
     phone: "",
     photo: "https://images.unsplash.com/photo-1776107463916-082a1ed448aa?auto=format&fit=crop&w=900&h=900&q=85",
-    categoryPhoto: sampleProductImage("#e4e6ed", '<g transform="rotate(10 320 320)"><rect x="230" y="92" width="180" height="456" rx="76" fill="#252a31"/><circle cx="320" cy="167" r="24" fill="#c85d48"/><circle cx="275" cy="222" r="17" fill="#8496a7"/><circle cx="320" cy="222" r="17" fill="#8496a7"/><circle cx="365" cy="222" r="17" fill="#8496a7"/><circle cx="275" cy="279" r="17" fill="#d0d2d2"/><circle cx="320" cy="279" r="17" fill="#d0d2d2"/><circle cx="365" cy="279" r="17" fill="#d0d2d2"/><circle cx="275" cy="336" r="17" fill="#d0d2d2"/><circle cx="320" cy="336" r="17" fill="#d0d2d2"/><circle cx="365" cy="336" r="17" fill="#d0d2d2"/><circle cx="275" cy="393" r="17" fill="#d0d2d2"/><circle cx="320" cy="393" r="17" fill="#d0d2d2"/><circle cx="365" cy="393" r="17" fill="#d0d2d2"/><rect x="276" y="447" width="88" height="18" rx="9" fill="#8496a7"/></g>'),
+    categoryPhoto: sampleProductImage("#eee9e4", '<g transform="rotate(10 320 320)"><rect x="230" y="92" width="180" height="456" rx="76" fill="#252a31"/><circle cx="320" cy="167" r="24" fill="#c85d48"/><circle cx="275" cy="222" r="17" fill="#8496a7"/><circle cx="320" cy="222" r="17" fill="#8496a7"/><circle cx="365" cy="222" r="17" fill="#8496a7"/><circle cx="275" cy="279" r="17" fill="#d0d2d2"/><circle cx="320" cy="279" r="17" fill="#d0d2d2"/><circle cx="365" cy="279" r="17" fill="#d0d2d2"/><circle cx="275" cy="336" r="17" fill="#d0d2d2"/><circle cx="320" cy="336" r="17" fill="#d0d2d2"/><circle cx="365" cy="336" r="17" fill="#d0d2d2"/><circle cx="275" cy="393" r="17" fill="#d0d2d2"/><circle cx="320" cy="393" r="17" fill="#d0d2d2"/><circle cx="365" cy="393" r="17" fill="#d0d2d2"/><rect x="276" y="447" width="88" height="18" rx="9" fill="#8496a7"/></g>'),
     sample: true,
   },
   {
@@ -133,7 +133,7 @@ const sampleListings = [
     description: "שלט חלופי למזגן אלקטרה, כולל מצב Auto, קירור, חימום ומהירות מאוורר.",
     phone: "",
     photo: "https://images.unsplash.com/photo-1776107463916-082a1ed448aa?auto=format&fit=crop&w=900&h=900&q=85",
-    categoryPhoto: sampleProductImage("#edf0ed", '<rect x="235" y="85" width="170" height="470" rx="56" fill="#fdfdf8" stroke="#455b5c" stroke-width="18"/><rect x="270" y="145" width="100" height="70" rx="8" fill="#b7cbd0"/>'),
+    categoryPhoto: sampleProductImage("#f0eee8", '<rect x="235" y="85" width="170" height="470" rx="56" fill="#fdfdf8" stroke="#455b5c" stroke-width="18"/><rect x="270" y="145" width="100" height="70" rx="8" fill="#b7cbd0"/>'),
     sample: true,
   },
   {
@@ -145,7 +145,7 @@ const sampleListings = [
     description: "שלט חלופי לתלויזיות חכמות עם עכבר קטן, מקלדת קלט ותקשורת אינפרא־אדום.",
     phone: "",
     photo: "https://images.unsplash.com/photo-1776107463916-082a1ed448aa?auto=format&fit=crop&w=900&h=900&q=85",
-    categoryPhoto: sampleProductImage("#e4e6ed", '<g><rect x="230" y="92" width="180" height="456" rx="76" fill="#252a31"/><circle cx="320" cy="180" r="45" fill="#8496a7"/></g>'),
+    categoryPhoto: sampleProductImage("#eee9e4", '<g><rect x="230" y="92" width="180" height="456" rx="76" fill="#252a31"/><circle cx="320" cy="180" r="45" fill="#8496a7"/></g>'),
     sample: true,
   },
   {
@@ -157,7 +157,7 @@ const sampleListings = [
     description: "מטען קיר 25W עם טעינה מהירה ומוצא USB-C. מתאים לסמסונג ולמכשירים תואמים.",
     phone: "",
     photo: "https://images.unsplash.com/photo-1583863788434-e58a36330cf0?auto=format&fit=crop&w=900&h=900&q=85",
-    categoryPhoto: sampleProductImage("#e5eee9", '<g transform="rotate(-9 320 320)"><rect x="208" y="178" width="224" height="270" rx="34" fill="#faf8ef"/><rect x="250" y="220" width="140" height="130" rx="20" fill="#d9e1d9"/><rect x="283" y="250" width="74" height="74" rx="14" fill="#fff"/><rect x="248" y="441" width="30" height="100" rx="7" fill="#8a9290"/><rect x="361" y="441" width="30" height="100" rx="7" fill="#8a9290"/><path d="M320 350v55c0 52 73 47 73 6" fill="none" stroke="#455b5c" stroke-width="14" stroke-linecap="round"/><rect x="382" y="392" width="29" height="45" rx="7" fill="#455b5c"/></g>'),
+    categoryPhoto: sampleProductImage("#f0ece5", '<g transform="rotate(-9 320 320)"><rect x="208" y="178" width="224" height="270" rx="34" fill="#faf8ef"/><rect x="250" y="220" width="140" height="130" rx="20" fill="#d9e1d9"/><rect x="283" y="250" width="74" height="74" rx="14" fill="#fff"/><rect x="248" y="441" width="30" height="100" rx="7" fill="#8a9290"/><rect x="361" y="441" width="30" height="100" rx="7" fill="#8a9290"/><path d="M320 350v55c0 52 73 47 73 6" fill="none" stroke="#455b5c" stroke-width="14" stroke-linecap="round"/><rect x="382" y="392" width="29" height="45" rx="7" fill="#455b5c"/></g>'),
     sample: true,
   },
   {
@@ -169,7 +169,7 @@ const sampleListings = [
     description: "מטען לרכב עם שני חיבורים USB-C ו-USB-A לטעינת שני מכשירים בו־זמנית.",
     phone: "",
     photo: "https://images.unsplash.com/photo-1583863788434-e58a36330cf0?auto=format&fit=crop&w=900&h=900&q=85",
-    categoryPhoto: sampleProductImage("#e5eee9", '<rect x="190" y="205" width="260" height="240" rx="38" fill="#293b3c"/><rect x="230" y="250" width="180" height="150" rx="22" fill="#faf8ef"/>'),
+    categoryPhoto: sampleProductImage("#f0ece5", '<rect x="190" y="205" width="260" height="240" rx="38" fill="#293b3c"/><rect x="230" y="250" width="180" height="150" rx="22" fill="#faf8ef"/>'),
     sample: true,
   },
   {
@@ -181,7 +181,7 @@ const sampleListings = [
     description: "משטח טעינה אלחוטי מגנטי לאייפון בקצב 15W, עם פלט USB-C וממשק שולחני קומפקטי.",
     phone: "",
     photo: "https://images.unsplash.com/photo-1583863788434-e58a36330cf0?auto=format&fit=crop&w=900&h=900&q=85",
-    categoryPhoto: sampleProductImage("#e5eee9", '<circle cx="320" cy="320" r="180" fill="#faf8ef" stroke="#455b5c" stroke-width="24"/><circle cx="320" cy="320" r="115" fill="#dce5df"/>'),
+    categoryPhoto: sampleProductImage("#f0ece5", '<circle cx="320" cy="320" r="180" fill="#faf8ef" stroke="#455b5c" stroke-width="24"/><circle cx="320" cy="320" r="115" fill="#dce5df"/>'),
     sample: true,
   },
   {
@@ -193,7 +193,7 @@ const sampleListings = [
     description: "מתאם חשמל 12V במתח משתנה עם ראשי מתאמים למצלמות, פסי לד ומכשירי בית.",
     phone: "",
     photo: "https://images.unsplash.com/photo-1583863788434-e58a36330cf0?auto=format&fit=crop&w=900&h=900&q=85",
-    categoryPhoto: sampleProductImage("#eaf2ff", '<rect x="190" y="200" width="260" height="230" rx="30" fill="#455b5c"/><path d="M320 430v78" stroke="#455b5c" stroke-width="22"/>'),
+    categoryPhoto: sampleProductImage("#eadfd5", '<rect x="190" y="200" width="260" height="230" rx="30" fill="#455b5c"/><path d="M320 430v78" stroke="#455b5c" stroke-width="22"/>'),
     sample: true,
   },
   {
@@ -205,7 +205,7 @@ const sampleListings = [
     description: "מפצל USB 4 יציאות לשולחן עבודה, מתאים לעכברים, מקלדות, כוננים ודיסקים ניידים.",
     phone: "",
     photo: "https://images.unsplash.com/photo-1557432397-a7b7a1edcd7b?auto=format&fit=crop&w=900&h=900&q=85",
-    categoryPhoto: sampleProductImage("#dde8e5", '<rect x="130" y="250" width="380" height="140" rx="30" fill="#455b5c"/><g fill="#d5aa72"><rect x="170" y="310" width="40" height="20"/><rect x="250" y="310" width="40" height="20"/><rect x="330" y="310" width="40" height="20"/><rect x="410" y="310" width="40" height="20"/></g>'),
+    categoryPhoto: sampleProductImage("#e9e2da", '<rect x="130" y="250" width="380" height="140" rx="30" fill="#455b5c"/><g fill="#d5aa72"><rect x="170" y="310" width="40" height="20"/><rect x="250" y="310" width="40" height="20"/><rect x="330" y="310" width="40" height="20"/><rect x="410" y="310" width="40" height="20"/></g>'),
     sample: true,
   },
   {
@@ -217,7 +217,7 @@ const sampleListings = [
     description: "מגבר אות לבית לסיוע במתים עם קליטה חלשה, עם התקנה פשוטה באמצעות אפליקציה.",
     phone: "",
     photo: "https://images.unsplash.com/photo-1557432397-a7b7a1edcd7b?auto=format&fit=crop&w=900&h=900&q=85",
-    categoryPhoto: sampleProductImage("#dde8e5", '<rect x="210" y="260" width="220" height="160" rx="24" fill="#faf8ef"/><circle cx="320" cy="340" r="35" fill="#455b5c"/><path d="M250 230c45-45 95-45 140 0M220 190c70-70 130-70 200 0" fill="none" stroke="#455b5c" stroke-width="18"/>'),
+    categoryPhoto: sampleProductImage("#e9e2da", '<rect x="210" y="260" width="220" height="160" rx="24" fill="#faf8ef"/><circle cx="320" cy="340" r="35" fill="#455b5c"/><path d="M250 230c45-45 95-45 140 0M220 190c70-70 130-70 200 0" fill="none" stroke="#455b5c" stroke-width="18"/>'),
     sample: true,
   },
 ];
