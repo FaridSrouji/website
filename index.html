@@ -23,6 +23,10 @@
         <a href="#professionals">מציאת בעל מקצוע</a>
         <a href="#how-it-works">איך זה עובד?</a>
       </nav>
+      <button class="cart-button" id="cart-button" type="button" aria-label="פתיחת עגלת הקניות">
+        <span aria-hidden="true">🛒</span>
+        <span class="cart-count" id="cart-count">0</span>
+      </button>
       <a class="header-cta" href="#publish">פרסום שירות <span aria-hidden="true">↖</span></a>
     </header>
 
@@ -305,6 +309,40 @@
     <dialog class="detail-dialog" id="detail-dialog" aria-label="פרטי מודעה">
       <button class="detail-close" type="button" aria-label="סגירה">×</button>
       <div id="detail-content"></div>
+    </dialog>
+    <dialog class="cart-dialog" id="cart-dialog" aria-labelledby="cart-title">
+      <div class="cart-heading">
+        <div>
+          <span class="eyebrow">עגלה</span>
+          <h2 id="cart-title">המוצרים שבחרתם</h2>
+        </div>
+        <button class="cart-close" type="button" aria-label="סגירת העגלה">×</button>
+      </div>
+      <div id="cart-items"></div>
+      <div class="cart-footer" id="cart-footer">
+        <strong>סה״כ <span id="cart-total">₪0</span></strong>
+        <button class="publish-button" id="checkout-button" type="button">להמשך לתשלום <span aria-hidden="true">←</span></button>
+      </div>
+    </dialog>
+    <dialog class="checkout-dialog" id="checkout-dialog" aria-labelledby="checkout-title">
+      <div class="cart-heading">
+        <div>
+          <span class="eyebrow">תשלום</span>
+          <h2 id="checkout-title">סיכום ותשלום</h2>
+        </div>
+        <button class="checkout-close" type="button" aria-label="סגירת התשלום">×</button>
+      </div>
+      <p class="checkout-demo-notice">מצב הדגמה: לא יתבצע חיוב, לא נאספים פרטי כרטיס וההזמנה לא תישלח למוכר.</p>
+      <div id="checkout-summary"></div>
+      <form id="checkout-form">
+        <fieldset class="payment-methods">
+          <legend>אמצעי תשלום להדגמה</legend>
+          <label><input type="radio" name="paymentMethod" value="card" checked /> כרטיס אשראי (הדגמה בלבד)</label>
+          <label><input type="radio" name="paymentMethod" value="transfer" /> העברה בנקאית (הדגמה בלבד)</label>
+        </fieldset>
+        <p class="checkout-status" id="checkout-status" role="status" aria-live="polite" hidden></p>
+        <button class="publish-button" id="complete-checkout" type="submit">הדגמת תשלום <span aria-hidden="true">←</span></button>
+      </form>
     </dialog>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
   </body>
