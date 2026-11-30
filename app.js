@@ -18,6 +18,14 @@ const itemCategories = {
   other: "אחר",
 };
 
+const productTypes = {
+  cables: "כבלים וטעינה",
+  batteries: "סוללות",
+  remotes: "שלטים",
+  chargers: "מטענים",
+  other: "אביזרי חשמל נוספים",
+};
+
 const sampleProductImage = (background, drawing) =>
   `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><rect width="640" height="640" fill="${background}"/>${drawing}</svg>`)}`;
 
@@ -25,41 +33,49 @@ const sampleListings = [
   {
     id: "sample-item-1",
     title: "כבל טעינה USB-C",
+    type: "cables",
     category: "electronics",
     price: 35,
     description: "כבל טעינה USB-C באורך מטר, מתאים לטעינה ולהעברת נתונים. דוגמה למודעת אביזר חשמלי.",
     phone: "",
-    photo: sampleProductImage("#f1e4d7", '<path d="M158 352c12-105 93-164 180-115 79 44 14 153 94 174 38 10 69-9 83-42" fill="none" stroke="#293b3c" stroke-width="24" stroke-linecap="round"/><rect x="118" y="316" width="70" height="84" rx="14" fill="#455b5c"/><rect x="103" y="338" width="22" height="40" rx="5" fill="#d5aa72"/><rect x="492" y="334" width="64" height="72" rx="14" fill="#455b5c"/><rect x="545" y="349" width="27" height="42" rx="6" fill="#d5aa72"/>'),
+    photo: "https://images.unsplash.com/photo-1572721546624-05bf65ad7679?auto=format&fit=crop&w=900&h=900&q=85",
+    categoryPhoto: sampleProductImage("#f1e4d7", '<path d="M158 352c12-105 93-164 180-115 79 44 14 153 94 174 38 10 69-9 83-42" fill="none" stroke="#293b3c" stroke-width="24" stroke-linecap="round"/><rect x="118" y="316" width="70" height="84" rx="14" fill="#455b5c"/><rect x="103" y="338" width="22" height="40" rx="5" fill="#d5aa72"/><rect x="492" y="334" width="64" height="72" rx="14" fill="#455b5c"/><rect x="545" y="349" width="27" height="42" rx="6" fill="#d5aa72"/>'),
     sample: true,
   },
   {
     id: "sample-item-2",
-    title: "סוללות AA — מארז 4",
+    title: "סוללת AA",
+    type: "batteries",
     category: "electronics",
-    price: 25,
-    description: "מארז של ארבע סוללות AA לשלטים, צעצועים ומכשירים ביתיים. פרטי הקשר בדוגמה אינם פעילים.",
+    price: 8,
+    description: "סוללת AA למכשירים ביתיים. תמונת המוצר והמחיר להמחשה.",
     phone: "",
-    photo: sampleProductImage("#e9e9d8", '<g transform="rotate(-13 320 320)"><rect x="183" y="162" width="112" height="315" rx="24" fill="#d4d8c8"/><rect x="183" y="162" width="112" height="48" rx="20" fill="#a8b09f"/><rect x="207" y="146" width="64" height="22" rx="7" fill="#818b7e"/><rect x="345" y="162" width="112" height="315" rx="24" fill="#d4d8c8"/><rect x="345" y="162" width="112" height="48" rx="20" fill="#a8b09f"/><rect x="369" y="146" width="64" height="22" rx="7" fill="#818b7e"/><rect x="202" y="270" width="74" height="96" rx="9" fill="#c56c3b"/><rect x="364" y="270" width="74" height="96" rx="9" fill="#c56c3b"/></g>'),
+    photo: "https://images.unsplash.com/photo-1591964006776-90b32e88f5ec?auto=format&fit=crop&w=900&h=900&q=85",
+    categoryPhoto: sampleProductImage("#e9e9d8", '<g transform="rotate(-13 320 320)"><rect x="183" y="162" width="112" height="315" rx="24" fill="#d4d8c8"/><rect x="183" y="162" width="112" height="48" rx="20" fill="#a8b09f"/><rect x="207" y="146" width="64" height="22" rx="7" fill="#818b7e"/><rect x="345" y="162" width="112" height="315" rx="24" fill="#d4d8c8"/><rect x="345" y="162" width="112" height="48" rx="20" fill="#a8b09f"/><rect x="369" y="146" width="64" height="22" rx="7" fill="#818b7e"/><rect x="202" y="270" width="74" height="96" rx="9" fill="#c56c3b"/><rect x="364" y="270" width="74" height="96" rx="9" fill="#c56c3b"/></g>'),
     sample: true,
   },
   {
     id: "sample-item-3",
     title: "שלט אוניברסלי לטלוויזיה",
+    type: "remotes",
     category: "electronics",
     price: 65,
     description: "שלט אוניברסלי לטלוויזיה, עם כפתורי הפעלה, עוצמת קול ובחירת ערוצים. דוגמה למוצר חשמלי.",
     phone: "",
-    photo: sampleProductImage("#e4e6ed", '<g transform="rotate(10 320 320)"><rect x="230" y="92" width="180" height="456" rx="76" fill="#252a31"/><circle cx="320" cy="167" r="24" fill="#c85d48"/><circle cx="275" cy="222" r="17" fill="#8496a7"/><circle cx="320" cy="222" r="17" fill="#8496a7"/><circle cx="365" cy="222" r="17" fill="#8496a7"/><circle cx="275" cy="279" r="17" fill="#d0d2d2"/><circle cx="320" cy="279" r="17" fill="#d0d2d2"/><circle cx="365" cy="279" r="17" fill="#d0d2d2"/><circle cx="275" cy="336" r="17" fill="#d0d2d2"/><circle cx="320" cy="336" r="17" fill="#d0d2d2"/><circle cx="365" cy="336" r="17" fill="#d0d2d2"/><circle cx="275" cy="393" r="17" fill="#d0d2d2"/><circle cx="320" cy="393" r="17" fill="#d0d2d2"/><circle cx="365" cy="393" r="17" fill="#d0d2d2"/><rect x="276" y="447" width="88" height="18" rx="9" fill="#8496a7"/></g>'),
+    photo: "https://images.unsplash.com/photo-1776107463916-082a1ed448aa?auto=format&fit=crop&w=900&h=900&q=85",
+    categoryPhoto: sampleProductImage("#e4e6ed", '<g transform="rotate(10 320 320)"><rect x="230" y="92" width="180" height="456" rx="76" fill="#252a31"/><circle cx="320" cy="167" r="24" fill="#c85d48"/><circle cx="275" cy="222" r="17" fill="#8496a7"/><circle cx="320" cy="222" r="17" fill="#8496a7"/><circle cx="365" cy="222" r="17" fill="#8496a7"/><circle cx="275" cy="279" r="17" fill="#d0d2d2"/><circle cx="320" cy="279" r="17" fill="#d0d2d2"/><circle cx="365" cy="279" r="17" fill="#d0d2d2"/><circle cx="275" cy="336" r="17" fill="#d0d2d2"/><circle cx="320" cy="336" r="17" fill="#d0d2d2"/><circle cx="365" cy="336" r="17" fill="#d0d2d2"/><circle cx="275" cy="393" r="17" fill="#d0d2d2"/><circle cx="320" cy="393" r="17" fill="#d0d2d2"/><circle cx="365" cy="393" r="17" fill="#d0d2d2"/><rect x="276" y="447" width="88" height="18" rx="9" fill="#8496a7"/></g>'),
     sample: true,
   },
   {
     id: "sample-item-4",
     title: "מטען קיר USB",
+    type: "chargers",
     category: "electronics",
     price: 45,
     description: "מטען קיר קומפקטי עם חיבור USB לטעינת מכשירים. תמונת המוצר והמחיר להמחשה.",
     phone: "",
-    photo: sampleProductImage("#e5eee9", '<g transform="rotate(-9 320 320)"><rect x="208" y="178" width="224" height="270" rx="34" fill="#faf8ef"/><rect x="250" y="220" width="140" height="130" rx="20" fill="#d9e1d9"/><rect x="283" y="250" width="74" height="74" rx="14" fill="#fff"/><rect x="248" y="441" width="30" height="100" rx="7" fill="#8a9290"/><rect x="361" y="441" width="30" height="100" rx="7" fill="#8a9290"/><path d="M320 350v55c0 52 73 47 73 6" fill="none" stroke="#455b5c" stroke-width="14" stroke-linecap="round"/><rect x="382" y="392" width="29" height="45" rx="7" fill="#455b5c"/></g>'),
+    photo: "https://images.unsplash.com/photo-1583863788434-e58a36330cf0?auto=format&fit=crop&w=900&h=900&q=85",
+    categoryPhoto: sampleProductImage("#e5eee9", '<g transform="rotate(-9 320 320)"><rect x="208" y="178" width="224" height="270" rx="34" fill="#faf8ef"/><rect x="250" y="220" width="140" height="130" rx="20" fill="#d9e1d9"/><rect x="283" y="250" width="74" height="74" rx="14" fill="#fff"/><rect x="248" y="441" width="30" height="100" rx="7" fill="#8a9290"/><rect x="361" y="441" width="30" height="100" rx="7" fill="#8a9290"/><path d="M320 350v55c0 52 73 47 73 6" fill="none" stroke="#455b5c" stroke-width="14" stroke-linecap="round"/><rect x="382" y="392" width="29" height="45" rx="7" fill="#455b5c"/></g>'),
     sample: true,
   },
 ];
@@ -144,6 +160,9 @@ const formMessage = document.querySelector("#form-message");
 const toast = document.querySelector("#toast");
 const listingForm = document.querySelector("#listing-form");
 const listingGrid = document.querySelector("#listing-grid");
+const productCategoryGrid = document.querySelector("#product-category-grid");
+const productListView = document.querySelector("#product-list-view");
+const productTypeTitle = document.querySelector("#product-type-title");
 const listingMessage = document.querySelector("#listing-message");
 const listingPhotoInput = listingForm.elements.photo;
 const itemCategoryFilter = document.querySelector("#item-category-filter");
@@ -154,6 +173,7 @@ const detailDialog = document.querySelector("#detail-dialog");
 const detailContent = document.querySelector("#detail-content");
 const sampleIds = new Set(sampleProfessionals.map((professional) => professional.id));
 let contactMethod = contactMethodFilter.value;
+let selectedProductType = null;
 let toastTimeout;
 
 function setActiveView(view) {
@@ -221,6 +241,7 @@ function isListing(value) {
     typeof value.title === "string" &&
     value.title.length > 0 &&
     value.title.length <= 70 &&
+    (value.type === undefined || Object.hasOwn(productTypes, value.type)) &&
     Object.hasOwn(itemCategories, value.category) &&
     typeof value.price === "number" &&
     Number.isFinite(value.price) &&
@@ -243,7 +264,10 @@ function loadListings() {
     if (!Array.isArray(parsed) || !parsed.every(isListing)) {
       throw new Error("Saved Jarmas listings have an invalid format.");
     }
-    return parsed;
+    return parsed.map((listing) => ({
+      ...listing,
+      type: listing.type || "other",
+    }));
   } catch (error) {
     console.error("Could not load the saved Jarmas listings.", error);
     return [];
@@ -363,7 +387,7 @@ function showListingDetails(listing) {
     <div class="detail-layout">
       <img class="detail-image" src="${escapeHTML(listing.photo)}" alt="תמונה של ${escapeHTML(listing.title)}" />
       <div class="detail-copy">
-        <span class="eyebrow">${escapeHTML(itemCategories[listing.category])}${listing.sample ? " · דוגמה" : ""}</span>
+        <span class="eyebrow">${escapeHTML(productTypes[listing.type] || itemCategories[listing.category])}${listing.sample ? " · דוגמה" : ""}</span>
         <h2 id="detail-title">${escapeHTML(listing.title)}</h2>
         <strong class="detail-price">${new Intl.NumberFormat("he-IL", { style: "currency", currency: "ILS" }).format(listing.price)}</strong>
         <p class="detail-description">${escapeHTML(listing.description)}</p>
@@ -414,8 +438,47 @@ function getContactDetails(phone) {
 }
 
 function getVisibleListings() {
-  const category = itemCategoryFilter.value;
-  return [...listings, ...sampleListings].filter((listing) => category === "all" || listing.category === category);
+  if (!selectedProductType) return [];
+  return [...listings, ...sampleListings].filter((listing) => listing.type === selectedProductType);
+}
+
+function renderProductCategories() {
+  const allListings = [...listings, ...sampleListings];
+  productCategoryGrid.innerHTML = Object.entries(productTypes).map(([type, label]) => {
+    const products = allListings.filter((listing) => listing.type === type);
+    if (products.length === 0) return "";
+    const artwork = sampleListings.find((listing) => listing.type === type)?.categoryPhoto || products[0].photo;
+    return `
+      <article class="product-category-card">
+        <button class="product-category-button" type="button" data-product-type="${type}" aria-label="הצגת ${escapeHTML(label)} — ${products.length} מוצרים">
+          <img class="product-category-photo" src="${escapeHTML(artwork)}" alt="" loading="lazy" />
+          <span class="product-category-overlay">
+            <span class="product-category-title">${escapeHTML(label)}</span>
+            <span class="product-category-count">${products.length} ${products.length === 1 ? "מוצר" : "מוצרים"}</span>
+          </span>
+        </button>
+      </article>
+    `;
+  }).join("");
+}
+
+function showProductType(type) {
+  if (!Object.hasOwn(productTypes, type)) return;
+  selectedProductType = type;
+  itemCategoryFilter.value = type;
+  productTypeTitle.textContent = productTypes[type];
+  productCategoryGrid.hidden = true;
+  productListView.hidden = false;
+  renderListings();
+}
+
+function showProductCategories() {
+  selectedProductType = null;
+  itemCategoryFilter.value = "all";
+  productCategoryGrid.hidden = false;
+  productListView.hidden = true;
+  renderProductCategories();
+  renderListings();
 }
 
 function renderListings() {
@@ -428,7 +491,7 @@ function renderListings() {
           ${listing.sample ? '<span class="listing-sample-label">דוגמה</span>' : ""}
           <span class="listing-card-title">${escapeHTML(listing.title)}</span>
           <strong>${new Intl.NumberFormat("he-IL", { style: "currency", currency: "ILS" }).format(listing.price)}</strong>
-          <span class="listing-category">${escapeHTML(itemCategories[listing.category])}</span>
+          <span class="listing-category">${escapeHTML(productTypes[listing.type] || itemCategories[listing.category])}</span>
         </span>
         <span class="card-open-hint">לפרטים <span aria-hidden="true">↖</span></span>
       </button>
@@ -440,8 +503,6 @@ function renderListings() {
   `).join("");
   const emptyState = document.querySelector("#listing-empty-state");
   emptyState.hidden = visibleListings.length > 0;
-  emptyState.querySelector("h3").textContent = "אין מוצרים מהסוג הזה כרגע.";
-  emptyState.querySelector("p").textContent = "בחרו סוג מוצר אחר כדי לראות מודעות נוספות.";
   document.querySelector("#listing-count").textContent = `${visibleListings.length} ${visibleListings.length === 1 ? "מוצר" : "מוצרים"}`;
 }
 
@@ -494,7 +555,7 @@ listingGrid.addEventListener("click", (event) => {
   if (actionButton.dataset.listingAction === "edit") {
     editingListingId = listing.id;
     listingForm.elements.title.value = listing.title;
-    listingForm.elements.category.value = listing.category;
+    listingForm.elements.type.value = listing.type || "other";
     listingForm.elements.price.value = String(listing.price);
     listingForm.elements.phone.value = listing.phone;
     listingForm.elements.description.value = listing.description;
@@ -515,6 +576,7 @@ listingGrid.addEventListener("click", (event) => {
     listings = nextListings;
     if (editingListingId === listing.id) resetListingForm();
     renderListings();
+    renderProductCategories();
     showToast("המודעה נמחקה.");
   }
 });
@@ -523,13 +585,13 @@ listingForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   const data = new FormData(listingForm);
   const title = String(data.get("title") || "").trim();
-  const category = String(data.get("category") || "");
+  const type = String(data.get("type") || "");
   const price = Number(data.get("price"));
   const phone = String(data.get("phone") || "").replace(/[\s()-]/g, "");
   const description = String(data.get("description") || "").trim();
   const photoFile = listingPhotoInput.files[0];
   const previousListing = listings.find((listing) => listing.id === editingListingId);
-  if (!title || title.length > 70 || !Object.hasOwn(itemCategories, category) ||
+  if (!title || title.length > 70 || !Object.hasOwn(productTypes, type) ||
       !Number.isFinite(price) || price <= 0 || price > 10000000 ||
       !/^0(?:[23489]\d{7}|[57]\d{8})$/.test(phone) || !description || description.length > 300 ||
       (!photoFile && !previousListing)) {
@@ -544,7 +606,8 @@ listingForm.addEventListener("submit", async (event) => {
     const listing = {
       id: previousListing?.id || `item-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`,
       title,
-      category,
+      type,
+      category: "electronics",
       price,
       phone,
       description,
@@ -558,7 +621,8 @@ listingForm.addEventListener("submit", async (event) => {
     resetListingForm();
     showListingMessage("המודעה נשמרה בדפדפן הזה.", true);
     showToast(previousListing ? "פרטי המוצר עודכנו." : "המוצר נוסף למודעות.");
-    renderListings();
+    renderProductCategories();
+    showProductType(type);
     setActiveView("marketplace");
     document.querySelector("#featured-showcase").scrollIntoView({ behavior: "smooth" });
   } catch (error) {
@@ -571,9 +635,21 @@ listingForm.addEventListener("submit", async (event) => {
 
 document.querySelector("#cancel-listing-edit").addEventListener("click", resetListingForm);
 
+productCategoryGrid.addEventListener("click", (event) => {
+  const button = event.target.closest("[data-product-type]");
+  if (!button) return;
+  showProductType(button.dataset.productType);
+});
+
+document.querySelector("#product-category-back").addEventListener("click", showProductCategories);
+
 itemCategoryFilter.addEventListener("change", () => {
-  renderListings();
   setActiveView("marketplace");
+  if (itemCategoryFilter.value === "all") {
+    showProductCategories();
+  } else {
+    showProductType(itemCategoryFilter.value);
+  }
   document.querySelector("#featured-showcase").scrollIntoView({ behavior: "smooth" });
 });
 
@@ -683,4 +759,5 @@ publishForm.addEventListener("submit", async (event) => {
 });
 
 renderProfessionals();
+showProductCategories();
 renderListings();

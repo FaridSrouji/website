@@ -2,9 +2,9 @@
 
 A Hebrew, right-to-left home-services directory prototype. Homeowners can search sample profiles by service and city. A professional can publish a profile with a photo, Israeli phone number, service category, city, and description; published profiles include a tap-to-call link.
 
-Square, photo-led cards open detail views for professionals and marketplace items. The marketplace includes illustrative electrical and electronic products, such as a USB cable, batteries, a TV remote, and a USB charger; real listings show seller contact options, while examples are clearly marked and have no real seller contact details. Professional details show service information and contact options.
+Square, photo-led cards open detail views for professionals and marketplace items. The marketplace starts with illustrated category tiles for cables and charging, batteries, remotes, and chargers; a tile for other electrical accessories appears when listings in that category exist. Selecting a category opens square product-photo listings with prices and details; sample listings use Unsplash photos and have no real seller contact details. Professional details show service information and contact options.
 
-The marketplace lets visitors post products with a category, photo, price, description, and contact number, and edit or delete those listings from the same browser. The three quick-start selectors filter products and service professionals and choose a contact method.
+The marketplace lets visitors post electrical accessories with a category, photo, price, description, and contact number, and edit or delete those listings from the same browser. The three quick-start selectors open product categories, filter service professionals, and choose a contact method. Older browser-saved listings without a product type remain available under “other electrical accessories.”
 
 ## Run locally
 

@@ -60,12 +60,20 @@
           </div>
         </div>
         <div class="featured-view" data-featured-view="marketplace">
-          <div class="listing-grid" id="listing-grid" aria-live="polite"></div>
-          <div class="empty-state" id="listing-empty-state" hidden>
-            <span aria-hidden="true">⌕</span>
-            <h3>אין מוצרים מהסוג הזה כרגע.</h3>
-            <p>בחרו סוג מוצר אחר כדי לראות מודעות נוספות.</p>
-          </div>
+          <div class="product-category-grid" id="product-category-grid"></div>
+          <section class="product-list-view" id="product-list-view" aria-labelledby="product-type-title" hidden>
+            <div class="product-list-heading">
+              <button class="product-back-button" id="product-category-back" type="button">→ לכל סוגי המוצרים</button>
+              <h2 id="product-type-title"></h2>
+              <span class="results-count" id="listing-count" aria-live="polite"></span>
+            </div>
+            <div class="listing-grid" id="listing-grid" aria-live="polite"></div>
+            <div class="empty-state" id="listing-empty-state" hidden>
+              <span aria-hidden="true">⌕</span>
+              <h3>אין מוצרים בסוג הזה כרגע.</h3>
+              <p>פרסמו את המוצר הראשון מסוג זה.</p>
+            </div>
+          </section>
         </div>
       </section>
 
@@ -82,13 +90,11 @@
               <label class="step-select-label" for="item-category-filter">סוג המוצר למכירה</label>
               <select class="step-select" id="item-category-filter">
                 <option value="all">כל סוגי המוצרים</option>
-                <option value="furniture">ריהוט</option>
-                <option value="electronics">אלקטרוניקה</option>
-                <option value="appliances">מוצרי חשמל</option>
-                <option value="home-garden">לבית ולגינה</option>
-                <option value="tools">כלי עבודה</option>
-                <option value="clothing">ביגוד ואביזרים</option>
-                <option value="other">אחר</option>
+                <option value="cables">כבלים וטעינה</option>
+                <option value="batteries">סוללות</option>
+                <option value="remotes">שלטים</option>
+                <option value="chargers">מטענים</option>
+                <option value="other">אביזרי חשמל נוספים</option>
               </select>
             </div>
           </article>
@@ -131,7 +137,6 @@
             <h2 id="marketplace-title">מוצרים <span>למכירה.</span></h2>
             <p class="directory-intro">עיינו בדוגמאות, פתחו מוצר לפרטים, או פרסמו מודעה משלכם.</p>
           </div>
-          <span class="results-count" id="listing-count" aria-live="polite"></span>
         </div>
         <div class="marketplace-layout">
           <form class="listing-form" id="listing-form">
@@ -141,18 +146,16 @@
             </div>
             <div class="form-grid">
               <label class="form-field form-field-wide">שם המוצר
-                <input name="title" type="text" maxlength="70" placeholder="לדוגמה: שולחן אוכל מעץ" required />
+                <input name="title" type="text" maxlength="70" placeholder="לדוגמה: כבל טעינה USB-C" required />
               </label>
-              <label class="form-field form-field-wide">סוג המוצר
-                <select name="category" required>
-                  <option value="" disabled selected>בחרו סוג מוצר</option>
-                  <option value="furniture">ריהוט</option>
-                  <option value="electronics">אלקטרוניקה</option>
-                  <option value="appliances">מוצרי חשמל</option>
-                  <option value="home-garden">לבית ולגינה</option>
-                  <option value="tools">כלי עבודה</option>
-                  <option value="clothing">ביגוד ואביזרים</option>
-                  <option value="other">אחר</option>
+              <label class="form-field form-field-wide">סוג הפריט
+                <select name="type" required>
+                  <option value="" disabled selected>בחרו סוג פריט</option>
+                  <option value="cables">כבלים וטעינה</option>
+                  <option value="batteries">סוללות</option>
+                  <option value="remotes">שלטים</option>
+                  <option value="chargers">מטענים</option>
+                  <option value="other">אביזרי חשמל נוספים</option>
                 </select>
               </label>
               <label class="form-field">מחיר (₪)
