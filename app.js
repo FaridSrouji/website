@@ -18,6 +18,49 @@ const itemCategories = {
   other: "אחר",
 };
 
+const sampleListings = [
+  {
+    id: "sample-item-1",
+    title: "כיסא עץ בסגנון וינטג׳",
+    category: "furniture",
+    price: 280,
+    description: "כיסא עץ מלא במצב טוב, עם גימור טבעי. דוגמה למודעה עם מחיר, תמונה ופרטי מוצר.",
+    phone: "",
+    photo: "https://images.unsplash.com/photo-1503602642458-232111445657?auto=format&fit=crop&w=900&h=900&q=85",
+    sample: true,
+  },
+  {
+    id: "sample-item-2",
+    title: "מנורת שולחן מעוצבת",
+    category: "home-garden",
+    price: 160,
+    description: "מנורת שולחן בגוון חם, מתאימה לפינת עבודה או לחדר השינה. דוגמה למוצר לבית.",
+    phone: "",
+    photo: "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=900&h=900&q=85",
+    sample: true,
+  },
+  {
+    id: "sample-item-3",
+    title: "מצלמה קומפקטית",
+    category: "electronics",
+    price: 540,
+    description: "מצלמה קומפקטית לטיולים ולצילום יומיומי. דוגמה למודעת אלקטרוניקה.",
+    phone: "",
+    photo: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=900&h=900&q=85",
+    sample: true,
+  },
+  {
+    id: "sample-item-4",
+    title: "ערכת כלי עבודה לבית",
+    category: "tools",
+    price: 220,
+    description: "ערכת כלים שימושית לעבודות ותיקונים קטנים בבית. דוגמה למוצר שמוצע למכירה.",
+    phone: "",
+    photo: "https://images.unsplash.com/photo-1530124566582-a618bc2615dc?auto=format&fit=crop&w=900&h=900&q=85",
+    sample: true,
+  },
+];
+
 const storageKey = "fixgo-professionals";
 const listingsStorageKey = "fixgo-listings";
 const sampleProfessionals = [
@@ -115,6 +158,7 @@ function setActiveView(view) {
     const isActive = button.dataset.view === view;
     button.setAttribute("aria-pressed", String(isActive));
     document.querySelector(`#${button.dataset.view}`).hidden = !isActive;
+    document.querySelector(`[data-featured-view="${button.dataset.view}"]`).hidden = !isActive;
   }
 }
 
@@ -300,16 +344,22 @@ function showProfessionalDetails(professional) {
 }
 
 function showListingDetails(listing) {
-  const contactDetails = getContactDetails(listing.phone);
+  let contact;
+  if (listing.sample) {
+    contact = `<button class="contact-button sample-contact" type="button" disabled><span aria-hidden="true">☎</span> מודעת דוגמה — אין פרטי מוכר</button>`;
+  } else {
+    const contactDetails = getContactDetails(listing.phone);
+    contact = `<a class="contact-button" href="${escapeHTML(contactDetails.href)}"${contactDetails.external ? ' target="_blank" rel="noopener noreferrer"' : ""}><span aria-hidden="true">☎</span> ${contactDetails.label} עם המוכר</a>`;
+  }
   openDetail(`
     <div class="detail-layout">
       <img class="detail-image" src="${escapeHTML(listing.photo)}" alt="תמונה של ${escapeHTML(listing.title)}" />
       <div class="detail-copy">
-        <span class="eyebrow">${escapeHTML(itemCategories[listing.category])}</span>
+        <span class="eyebrow">${escapeHTML(itemCategories[listing.category])}${listing.sample ? " · דוגמה" : ""}</span>
         <h2 id="detail-title">${escapeHTML(listing.title)}</h2>
         <strong class="detail-price">${new Intl.NumberFormat("he-IL", { style: "currency", currency: "ILS" }).format(listing.price)}</strong>
         <p class="detail-description">${escapeHTML(listing.description)}</p>
-        <a class="contact-button" href="${escapeHTML(contactDetails.href)}"${contactDetails.external ? ' target="_blank" rel="noopener noreferrer"' : ""}><span aria-hidden="true">☎</span> ${contactDetails.label} עם המוכר</a>
+        ${contact}
       </div>
     </div>
   `);
@@ -357,7 +407,7 @@ function getContactDetails(phone) {
 
 function getVisibleListings() {
   const category = itemCategoryFilter.value;
-  return listings.filter((listing) => category === "all" || listing.category === category);
+  return [...listings, ...sampleListings].filter((listing) => category === "all" || listing.category === category);
 }
 
 function renderListings() {
@@ -367,22 +417,23 @@ function renderListings() {
       <button class="listing-open-button" type="button" data-listing-open="${escapeHTML(listing.id)}" aria-label="לפרטים על ${escapeHTML(listing.title)}">
         <img class="listing-photo" src="${escapeHTML(listing.photo)}" alt="" loading="lazy" />
         <span class="listing-card-overlay">
+          ${listing.sample ? '<span class="listing-sample-label">דוגמה</span>' : ""}
           <span class="listing-card-title">${escapeHTML(listing.title)}</span>
           <strong>${new Intl.NumberFormat("he-IL", { style: "currency", currency: "ILS" }).format(listing.price)}</strong>
           <span class="listing-category">${escapeHTML(itemCategories[listing.category])}</span>
         </span>
         <span class="card-open-hint">לפרטים <span aria-hidden="true">↖</span></span>
       </button>
-      <div class="listing-actions">
+      ${listing.sample ? "" : `<div class="listing-actions">
         <button type="button" class="text-button" data-listing-action="edit" data-listing-id="${escapeHTML(listing.id)}">עריכת מודעה</button>
         <button type="button" class="text-button listing-delete" data-listing-action="delete" data-listing-id="${escapeHTML(listing.id)}">מחיקת מודעה</button>
-      </div>
+      </div>`}
     </article>
   `).join("");
   const emptyState = document.querySelector("#listing-empty-state");
   emptyState.hidden = visibleListings.length > 0;
-  emptyState.querySelector("h3").textContent = listings.length > 0 ? "אין מוצרים מהסוג הזה כרגע." : "אין עדיין מוצרים למכירה.";
-  emptyState.querySelector("p").textContent = listings.length > 0 ? "בחרו סוג מוצר אחר כדי לראות מודעות נוספות." : "יש לכם משהו למכור? הוסיפו את המוצר הראשון.";
+  emptyState.querySelector("h3").textContent = "אין מוצרים מהסוג הזה כרגע.";
+  emptyState.querySelector("p").textContent = "בחרו סוג מוצר אחר כדי לראות מודעות נוספות.";
   document.querySelector("#listing-count").textContent = `${visibleListings.length} ${visibleListings.length === 1 ? "מוצר" : "מוצרים"}`;
 }
 
@@ -425,7 +476,7 @@ listingGrid.addEventListener("click", (event) => {
   if (!actionButton) {
     const openButton = event.target.closest("[data-listing-open]");
     if (!openButton) return;
-    const listing = listings.find((entry) => entry.id === openButton.dataset.listingOpen);
+    const listing = [...listings, ...sampleListings].find((entry) => entry.id === openButton.dataset.listingOpen);
     if (listing) showListingDetails(listing);
     return;
   }
@@ -500,6 +551,8 @@ listingForm.addEventListener("submit", async (event) => {
     showListingMessage("המודעה נשמרה בדפדפן הזה.", true);
     showToast(previousListing ? "פרטי המוצר עודכנו." : "המוצר נוסף למודעות.");
     renderListings();
+    setActiveView("marketplace");
+    document.querySelector("#featured-showcase").scrollIntoView({ behavior: "smooth" });
   } catch (error) {
     console.error("Could not publish the Jarmas product listing.", error);
     showListingMessage(error instanceof Error ? error.message : "לא ניתן לשמור את המודעה.");
@@ -513,7 +566,7 @@ document.querySelector("#cancel-listing-edit").addEventListener("click", resetLi
 itemCategoryFilter.addEventListener("change", () => {
   renderListings();
   setActiveView("marketplace");
-  document.querySelector("#marketplace").scrollIntoView({ behavior: "smooth" });
+  document.querySelector("#featured-showcase").scrollIntoView({ behavior: "smooth" });
 });
 
 providerCategoryFilter.addEventListener("change", () => {
@@ -523,7 +576,7 @@ providerCategoryFilter.addEventListener("change", () => {
   });
   renderProfessionals();
   setActiveView("professionals");
-  document.querySelector("#professionals").scrollIntoView({ behavior: "smooth" });
+  document.querySelector("#featured-showcase").scrollIntoView({ behavior: "smooth" });
 });
 
 contactMethodFilter.addEventListener("change", () => {
@@ -536,7 +589,7 @@ document.querySelector("#search-form").addEventListener("submit", (event) => {
   event.preventDefault();
   renderProfessionals();
   setActiveView("professionals");
-  document.querySelector("#professionals").scrollIntoView({ behavior: "smooth" });
+  document.querySelector("#featured-showcase").scrollIntoView({ behavior: "smooth" });
 });
 
 for (const input of [searchQuery, cityFilter]) {
@@ -549,6 +602,8 @@ categoryFilter.addEventListener("change", () => {
     chip.classList.toggle("active", chip.dataset.category === categoryFilter.value);
   });
   renderProfessionals();
+  setActiveView("professionals");
+  document.querySelector("#featured-showcase").scrollIntoView({ behavior: "smooth" });
 });
 
 document.querySelectorAll(".category-chip").forEach((button) => {
@@ -557,6 +612,8 @@ document.querySelectorAll(".category-chip").forEach((button) => {
     providerCategoryFilter.value = button.dataset.category;
     document.querySelectorAll(".category-chip").forEach((chip) => chip.classList.toggle("active", chip === button));
     renderProfessionals();
+    setActiveView("professionals");
+    document.querySelector("#featured-showcase").scrollIntoView({ behavior: "smooth" });
   });
 });
 
@@ -567,6 +624,8 @@ document.querySelector("#clear-search").addEventListener("click", () => {
   providerCategoryFilter.value = "all";
   document.querySelectorAll(".category-chip").forEach((chip) => chip.classList.toggle("active", chip.dataset.category === "all"));
   renderProfessionals();
+  setActiveView("professionals");
+  document.querySelector("#featured-showcase").scrollIntoView({ behavior: "smooth" });
 });
 
 publishForm.addEventListener("submit", async (event) => {
@@ -606,7 +665,7 @@ publishForm.addEventListener("submit", async (event) => {
     showToast("הפרופיל שלכם נוסף לרשימת בעלי המקצוע.");
     renderProfessionals();
     setActiveView("professionals");
-    document.querySelector("#professionals").scrollIntoView({ behavior: "smooth" });
+    document.querySelector("#featured-showcase").scrollIntoView({ behavior: "smooth" });
   } catch (error) {
     console.error("Could not publish the Jarmas profile photo.", error);
     showFormMessage(error instanceof Error ? error.message : "לא ניתן לפרסם את הפרופיל.");

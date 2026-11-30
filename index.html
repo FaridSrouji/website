@@ -27,6 +27,30 @@
     </header>
 
     <main>
+      <div class="view-switch" role="group" aria-label="בחירת אזור באתר">
+        <button class="view-switch-button" type="button" data-view="professionals" aria-pressed="true">מציאת בעל מקצוע</button>
+        <button class="view-switch-button" type="button" data-view="marketplace" aria-pressed="false">מוצרים למכירה</button>
+      </div>
+      <section class="featured-showcase" id="featured-showcase" aria-label="דוגמאות ומודעות">
+        <div class="featured-view" data-featured-view="professionals">
+          <div class="professional-grid" id="professional-grid" aria-live="polite"></div>
+          <div class="empty-state" id="empty-state" hidden>
+            <span aria-hidden="true">⌕</span>
+            <h3>לא מצאנו התאמה הפעם.</h3>
+            <p>נסו אזור אחר או חיפוש כללי יותר.</p>
+            <button type="button" class="text-button" id="clear-search">ניקוי החיפוש</button>
+          </div>
+        </div>
+        <div class="featured-view" data-featured-view="marketplace" hidden>
+          <div class="listing-grid" id="listing-grid" aria-live="polite"></div>
+          <div class="empty-state" id="listing-empty-state" hidden>
+            <span aria-hidden="true">⌕</span>
+            <h3>אין מוצרים מהסוג הזה כרגע.</h3>
+            <p>בחרו סוג מוצר אחר כדי לראות מודעות נוספות.</p>
+          </div>
+        </div>
+      </section>
+
       <section class="hero">
         <div class="hero-content">
           <span class="eyebrow"><span class="eyebrow-dot"></span> תיקונים בבית, בלי כאב ראש</span>
@@ -100,29 +124,16 @@
         </div>
       </section>
 
-      <div class="view-switch" role="group" aria-label="בחירת אזור באתר">
-        <button class="view-switch-button" type="button" data-view="professionals" aria-pressed="true">מציאת בעל מקצוע</button>
-        <button class="view-switch-button" type="button" data-view="marketplace" aria-pressed="false">מוצרים למכירה</button>
-      </div>
-
       <section class="marketplace-section" id="marketplace" aria-labelledby="marketplace-title" hidden>
         <div class="marketplace-heading">
           <div>
             <span class="eyebrow">קונים ומוכרים בקהילה</span>
             <h2 id="marketplace-title">מוצרים <span>למכירה.</span></h2>
-            <p class="directory-intro">מצאתם משהו? דברו ישירות עם המוכר.</p>
+            <p class="directory-intro">עיינו בדוגמאות, פתחו מוצר לפרטים, או פרסמו מודעה משלכם.</p>
           </div>
           <span class="results-count" id="listing-count" aria-live="polite"></span>
         </div>
         <div class="marketplace-layout">
-          <div class="listing-column">
-            <div class="listing-grid" id="listing-grid" aria-live="polite"></div>
-            <div class="empty-state" id="listing-empty-state">
-              <span aria-hidden="true">⌕</span>
-              <h3>אין עדיין מוצרים למכירה.</h3>
-              <p>יש לכם משהו למכור? הוסיפו את המוצר הראשון.</p>
-            </div>
-          </div>
           <form class="listing-form" id="listing-form">
             <div class="form-heading">
               <div><span class="eyebrow">מוכרים משהו?</span><h3 id="listing-form-title">פרסום מוצר</h3></div>
@@ -214,13 +225,6 @@
           <button class="category-chip" type="button" data-category="air-conditioning">מיזוג אוויר</button>
         </div>
 
-        <div class="professional-grid" id="professional-grid" aria-live="polite"></div>
-        <div class="empty-state" id="empty-state" hidden>
-          <span aria-hidden="true">⌕</span>
-          <h3>לא מצאנו התאמה הפעם.</h3>
-          <p>נסו אזור אחר או חיפוש כללי יותר.</p>
-          <button type="button" class="text-button" id="clear-search">ניקוי החיפוש</button>
-        </div>
       </section>
 
       <section class="publish-section" id="publish" aria-labelledby="publish-title">
