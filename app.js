@@ -160,10 +160,15 @@ function setActiveView(view) {
   for (const button of viewSwitchButtons) {
     const isActive = button.dataset.view === view;
     button.setAttribute("aria-pressed", String(isActive));
-    document.querySelector(`#${button.dataset.view}`).hidden = !isActive;
-    document.querySelector(`[data-featured-view="${button.dataset.view}"]`).hidden = !isActive;
   }
+  for (const featuredView of document.querySelectorAll("[data-featured-view]")) {
+    featuredView.hidden = featuredView.dataset.featuredView !== view;
+  }
+  document.querySelector("#marketplace").hidden = view !== "marketplace";
+  document.querySelector("#professionals").hidden = view !== "professionals";
 }
+
+setActiveView("marketplace");
 
 for (const button of viewSwitchButtons) {
   button.addEventListener("click", () => setActiveView(button.dataset.view));

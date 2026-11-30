@@ -22,9 +22,9 @@ button { color: inherit; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; clip-path: inset(50%); }
 
 .site-header { position: relative; z-index: 2; height: 78px; display: flex; align-items: center; justify-content: space-between; padding: 0 max(7vw, 28px); border-bottom: 1px solid #eef0ec; background: #fff; }
-.brand { display: inline-flex; align-items: center; gap: 9px; direction: ltr; font-size: 24px; font-weight: 800; letter-spacing: -.8px; }
+.brand { position: absolute; left: 50%; display: inline-flex; align-items: center; gap: 11px; direction: ltr; font-size: clamp(30px, 3vw, 38px); font-weight: 800; letter-spacing: -1px; transform: translateX(-50%); }
 .brand > span:last-child > span { color: var(--green); }
-.brand-mark { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 10px 10px 10px 3px; background: var(--green); color: #fff !important; font-size: 20px; font-weight: 800; }
+.brand-mark { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 12px 12px 12px 4px; background: var(--green); color: #fff !important; font-size: 27px; font-weight: 800; }
 .main-nav { display: flex; align-items: center; gap: 34px; }
 .main-nav a { color: #5e6a63; font-size: 13px; font-weight: 500; transition: color .2s; }
 .main-nav a:hover, .main-nav a:focus-visible { color: var(--green); }
@@ -196,8 +196,8 @@ h1, h2, h3, p { margin-top: 0; }
 }
 @media (max-width: 680px) {
   .site-header { height: 66px; padding-inline: 5vw; }
-  .brand { font-size: 21px; }
-  .brand-mark { width: 28px; height: 28px; font-size: 18px; }
+  .brand { font-size: 27px; }
+  .brand-mark { width: 34px; height: 34px; font-size: 22px; }
   .main-nav { display: none; }
   .header-cta { padding: 8px 10px; font-size: 10px; }
   .hero { min-height: 0; grid-template-columns: 1fr; gap: 28px; padding: 44px 7vw 73px; }

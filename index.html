@@ -28,8 +28,8 @@
 
     <main>
       <div class="view-switch" role="group" aria-label="בחירת אזור באתר">
-        <button class="view-switch-button" type="button" data-view="professionals" aria-pressed="true">מציאת בעל מקצוע</button>
-        <button class="view-switch-button" type="button" data-view="marketplace" aria-pressed="false">מוצרים למכירה</button>
+        <button class="view-switch-button" type="button" data-view="professionals" aria-pressed="false">מציאת בעל מקצוע</button>
+        <button class="view-switch-button" type="button" data-view="marketplace" aria-pressed="true">מוצרים למכירה</button>
       </div>
       <section class="hero">
         <div class="hero-content">
@@ -50,7 +50,7 @@
       </section>
 
       <section class="featured-showcase" id="featured-showcase" aria-label="דוגמאות ומודעות">
-        <div class="featured-view" data-featured-view="professionals">
+        <div class="featured-view" data-featured-view="professionals" hidden>
           <div class="professional-grid" id="professional-grid" aria-live="polite"></div>
           <div class="empty-state" id="empty-state" hidden>
             <span aria-hidden="true">⌕</span>
@@ -59,7 +59,7 @@
             <button type="button" class="text-button" id="clear-search">ניקוי החיפוש</button>
           </div>
         </div>
-        <div class="featured-view" data-featured-view="marketplace" hidden>
+        <div class="featured-view" data-featured-view="marketplace">
           <div class="listing-grid" id="listing-grid" aria-live="polite"></div>
           <div class="empty-state" id="listing-empty-state" hidden>
             <span aria-hidden="true">⌕</span>
@@ -124,7 +124,7 @@
         </div>
       </section>
 
-      <section class="marketplace-section" id="marketplace" aria-labelledby="marketplace-title" hidden>
+      <section class="marketplace-section" id="marketplace" aria-labelledby="marketplace-title">
         <div class="marketplace-heading">
           <div>
             <span class="eyebrow">קונים ומוכרים בקהילה</span>
@@ -178,7 +178,7 @@
         </div>
       </section>
 
-      <section class="directory-section" id="professionals" aria-labelledby="directory-title">
+      <section class="directory-section" id="professionals" aria-labelledby="directory-title" hidden>
         <div class="directory-heading">
           <div>
             <span class="eyebrow">אנשים טובים, עבודה טובה</span>
