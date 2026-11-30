@@ -31,6 +31,10 @@ if (requestedProductType && Object.hasOwn(productTypes, requestedProductType)) {
   document.body.classList.add("product-type-page");
   document.title = `${productTypes[requestedProductType]} | Jarmas`;
 }
+const requestedListingId = new URLSearchParams(window.location.search).get("editListing");
+const activeViewStorageKey = window.matchMedia("(max-width: 680px)").matches
+  ? "jarmas-active-view-mobile"
+  : "jarmas-active-view-desktop";
 
 const sampleProductImage = (background, drawing) =>
   `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><rect width="640" height="640" fill="${background}"/>${drawing}</svg>`)}`;
@@ -182,7 +186,26 @@ let contactMethod = contactMethodFilter.value;
 let selectedProductType = null;
 let toastTimeout;
 
-function setActiveView(view) {
+function loadSavedActiveView() {
+  try {
+    const savedView = localStorage.getItem(activeViewStorageKey);
+    return savedView === "professionals" ? "professionals" : "marketplace";
+  } catch (error) {
+    console.error("Could not load the saved Jarmas section preference.", error);
+    return "marketplace";
+  }
+}
+
+function saveActiveView(view) {
+  try {
+    localStorage.setItem(activeViewStorageKey, view);
+  } catch (error) {
+    console.error("Could not save the Jarmas section preference.", error);
+  }
+}
+
+function setActiveView(view, persist = true) {
+  if (persist) saveActiveView(view);
   document.querySelector("#professionals-hero").hidden = view !== "professionals";
   document.querySelector("#marketplace-hero").hidden = view !== "marketplace";
   for (const button of viewSwitchButtons) {
@@ -196,7 +219,11 @@ function setActiveView(view) {
   document.querySelector("#professionals").hidden = view !== "professionals";
 }
 
-setActiveView("marketplace");
+const isProductPage = requestedProductType !== null && Object.hasOwn(productTypes, requestedProductType);
+const initialView = isProductPage || requestedListingId
+  ? "marketplace"
+  : loadSavedActiveView();
+setActiveView(initialView, false);
 
 for (const button of viewSwitchButtons) {
   button.addEventListener("click", () => setActiveView(button.dataset.view));
@@ -763,7 +790,6 @@ if (requestedProductType && Object.hasOwn(productTypes, requestedProductType)) {
 } else {
   showProductCategories();
 }
-const requestedListingId = new URLSearchParams(window.location.search).get("editListing");
 if (requestedListingId) {
   const listingToEdit = listings.find((listing) => listing.id === requestedListingId);
   if (!listingToEdit) {

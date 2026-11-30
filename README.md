@@ -6,6 +6,8 @@ The marketplace has its own product-focused introduction. Square, photo-led card
 
 The marketplace lets visitors post electrical accessories with a category, photo, price, description, and contact number, and edit or delete those listings from the same browser. The three quick-start selectors open product categories, filter service professionals, and choose a contact method. Older browser-saved listings without a product type remain available under “other electrical accessories.”
 
+The selected section is remembered separately for mobile and desktop in each browser.
+
 ## Run locally
 
 From this directory, open `index.html` in a browser, or start a static server:
