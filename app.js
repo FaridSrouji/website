@@ -29,7 +29,7 @@ const sampleProfessionals = [
     phone: "",
     description: "תיקון נזילות, פתיחת סתימות והתקנת ברזים. שירות אדיב והגעה בתיאום.",
     services: ["תיקוני צנרת", "ברזים", "פתיחת סתימות"],
-    photo: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=240&h=240&q=80",
+    photo: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=900&h=900&q=85",
     sample: true,
   },
   {
@@ -40,7 +40,7 @@ const sampleProfessionals = [
     phone: "",
     description: "צביעת דירות וחדרים, תיקוני קירות ועבודה נקייה ומדויקת.",
     services: ["צביעת דירות", "תיקוני קיר", "צביעת חדרים"],
-    photo: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=240&h=240&q=80",
+    photo: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=900&h=900&q=85",
     sample: true,
   },
   {
@@ -51,7 +51,7 @@ const sampleProfessionals = [
     phone: "",
     description: "התקנות ותיקוני חשמל לבית, גופי תאורה ושקעים. רישיון בתוקף.",
     services: ["תיקוני חשמל", "גופי תאורה", "שקעים"],
-    photo: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=240&h=240&q=80",
+    photo: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=900&h=900&q=85",
     sample: true,
   },
   {
@@ -62,7 +62,7 @@ const sampleProfessionals = [
     phone: "",
     description: "תליית מדפים, הרכבת רהיטים ותיקונים קטנים בבית. מגיעה עם כל הכלים.",
     services: ["הרכבת רהיטים", "תליית מדפים", "תיקונים"],
-    photo: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=240&h=240&q=80",
+    photo: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=900&h=900&q=85",
     sample: true,
   },
   {
@@ -73,7 +73,7 @@ const sampleProfessionals = [
     phone: "",
     description: "תיקוני נגרות בבית, חידוש דלתות, התקנת פרזול ופתרונות אחסון.",
     services: ["תיקוני נגרות", "דלתות", "פרזול"],
-    photo: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=240&h=240&q=80",
+    photo: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=900&h=900&q=85",
     sample: true,
   },
   {
@@ -84,7 +84,7 @@ const sampleProfessionals = [
     phone: "",
     description: "ניקוי מזגנים, תחזוקה שוטפת ואיתור תקלות לפני הקיץ.",
     services: ["ניקוי מזגנים", "תחזוקה", "איתור תקלות"],
-    photo: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=240&h=240&q=80",
+    photo: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=900&h=900&q=85",
     sample: true,
   },
 ];
@@ -104,6 +104,8 @@ const itemCategoryFilter = document.querySelector("#item-category-filter");
 const providerCategoryFilter = document.querySelector("#provider-category-filter");
 const contactMethodFilter = document.querySelector("#contact-method-filter");
 const viewSwitchButtons = document.querySelectorAll(".view-switch-button");
+const detailDialog = document.querySelector("#detail-dialog");
+const detailContent = document.querySelector("#detail-content");
 const sampleIds = new Set(sampleProfessionals.map((professional) => professional.id));
 let contactMethod = contactMethodFilter.value;
 let toastTimeout;
@@ -154,7 +156,7 @@ function loadProfessionals() {
     }
     return [...parsed, ...sampleProfessionals.filter((sample) => !parsed.some((entry) => entry.id === sample.id))];
   } catch (error) {
-    console.error("Could not load the saved FixGo directory.", error);
+    console.error("Could not load the saved Jarmas directory.", error);
     return [...sampleProfessionals];
   }
 }
@@ -187,11 +189,11 @@ function loadListings() {
     if (saved === null) return [];
     const parsed = JSON.parse(saved);
     if (!Array.isArray(parsed) || !parsed.every(isListing)) {
-      throw new Error("Saved FixGo listings have an invalid format.");
+      throw new Error("Saved Jarmas listings have an invalid format.");
     }
     return parsed;
   } catch (error) {
-    console.error("Could not load the saved FixGo listings.", error);
+    console.error("Could not load the saved Jarmas listings.", error);
     return [];
   }
 }
@@ -204,7 +206,7 @@ function saveListings(nextListings) {
     localStorage.setItem(listingsStorageKey, JSON.stringify(nextListings));
     return true;
   } catch (error) {
-    console.error("Could not save FixGo listings in this browser.", error);
+    console.error("Could not save Jarmas listings in this browser.", error);
     showListingMessage("לא ניתן לשמור את המוצר בדפדפן הזה. ייתכן שהאחסון מלא; נסו תמונה קטנה יותר.");
     return false;
   }
@@ -215,7 +217,7 @@ function saveProfessionals(nextProfessionals) {
     localStorage.setItem(storageKey, JSON.stringify(nextProfessionals));
     return true;
   } catch (error) {
-    console.error("Could not save the FixGo directory in this browser.", error);
+    console.error("Could not save the Jarmas directory in this browser.", error);
     showFormMessage("לא ניתן לשמור את הפרופיל בדפדפן הזה. ייתכן שהאחסון מלא; נסו תמונה קטנה יותר.");
     return false;
   }
@@ -252,33 +254,78 @@ function getVisibleProfessionals() {
 function renderProfessionals() {
   const visible = getVisibleProfessionals();
   grid.innerHTML = visible.map((professional) => {
-    const image = professional.photo
-      ? `<img class="profile-photo" src="${escapeHTML(professional.photo)}" alt="תמונת פרופיל של ${escapeHTML(professional.name)}" loading="lazy" />`
-      : `<div class="profile-photo profile-placeholder" aria-hidden="true">${escapeHTML(professional.name.slice(0, 1))}</div>`;
     const sample = sampleIds.has(professional.id);
-    const contactDetails = getContactDetails(professional.phone);
-    const contact = sample
-      ? `<button class="contact-button sample-contact" type="button" disabled title="כרטיס זה הוא דוגמה ללא מספר טלפון"><span aria-hidden="true">☎</span> פרופיל לדוגמה — ללא טלפון</button>`
-      : `<a class="contact-button" href="${escapeHTML(contactDetails.href)}"${contactDetails.external ? ' target="_blank" rel="noopener noreferrer"' : ""}><span aria-hidden="true">☎</span> ${contactDetails.label} ל-${escapeHTML(professional.name)}</a>`;
     return `
       <article class="professional-card">
-        <div class="professional-top">
-          ${image}
-          <div class="professional-identity">
-            <h3 class="professional-name">${escapeHTML(professional.name)}${sample ? '<span class="sample-label">דוגמה</span>' : ""}</h3>
-            <div class="professional-category">${escapeHTML(categories[professional.category])}</div>
-            <div class="professional-city"><span aria-hidden="true">⌖</span>${escapeHTML(professional.city)}</div>
-          </div>
-        </div>
-        <p class="card-description">${escapeHTML(professional.description)}</p>
-        <div class="card-services">${professional.services.map((service) => `<span class="service-tag">${escapeHTML(service)}</span>`).join("")}</div>
-        ${contact}
+        <button class="professional-card-button" type="button" data-professional-id="${escapeHTML(professional.id)}" aria-label="לפרטים על ${escapeHTML(professional.name)}">
+          <img class="professional-photo" src="${escapeHTML(professional.photo)}" alt="" loading="lazy" />
+          <span class="professional-card-overlay">
+            <span class="professional-name">${escapeHTML(professional.name)}${sample ? '<span class="sample-label">דוגמה</span>' : ""}</span>
+            <span class="professional-category">${escapeHTML(categories[professional.category])}</span>
+            <span class="professional-city"><span aria-hidden="true">⌖</span>${escapeHTML(professional.city)}</span>
+          </span>
+          <span class="card-open-hint">לפרטים <span aria-hidden="true">↖</span></span>
+        </button>
       </article>
     `;
   }).join("");
   document.querySelector("#empty-state").hidden = visible.length > 0;
   document.querySelector("#results-count").textContent = `${visible.length} ${visible.length === 1 ? "בעל/ת מקצוע" : "בעלי ובעלות מקצוע"}`;
 }
+
+function openDetail(content) {
+  detailContent.innerHTML = content;
+  detailDialog.showModal();
+}
+
+function showProfessionalDetails(professional) {
+  const sample = sampleIds.has(professional.id);
+  const contactDetails = getContactDetails(professional.phone);
+  const contact = sample
+    ? `<button class="contact-button sample-contact" type="button" disabled><span aria-hidden="true">☎</span> פרופיל לדוגמה — ללא טלפון</button>`
+    : `<a class="contact-button" href="${escapeHTML(contactDetails.href)}"${contactDetails.external ? ' target="_blank" rel="noopener noreferrer"' : ""}><span aria-hidden="true">☎</span> ${contactDetails.label} ל-${escapeHTML(professional.name)}</a>`;
+  openDetail(`
+    <div class="detail-layout">
+      <img class="detail-image" src="${escapeHTML(professional.photo)}" alt="תמונת פרופיל של ${escapeHTML(professional.name)}" />
+      <div class="detail-copy">
+        <span class="eyebrow">${escapeHTML(categories[professional.category])}</span>
+        <h2 id="detail-title">${escapeHTML(professional.name)}</h2>
+        <p class="detail-location"><span aria-hidden="true">⌖</span>${escapeHTML(professional.city)}</p>
+        <p class="detail-description">${escapeHTML(professional.description)}</p>
+        <div class="card-services">${professional.services.map((service) => `<span class="service-tag">${escapeHTML(service)}</span>`).join("")}</div>
+        ${contact}
+      </div>
+    </div>
+  `);
+}
+
+function showListingDetails(listing) {
+  const contactDetails = getContactDetails(listing.phone);
+  openDetail(`
+    <div class="detail-layout">
+      <img class="detail-image" src="${escapeHTML(listing.photo)}" alt="תמונה של ${escapeHTML(listing.title)}" />
+      <div class="detail-copy">
+        <span class="eyebrow">${escapeHTML(itemCategories[listing.category])}</span>
+        <h2 id="detail-title">${escapeHTML(listing.title)}</h2>
+        <strong class="detail-price">${new Intl.NumberFormat("he-IL", { style: "currency", currency: "ILS" }).format(listing.price)}</strong>
+        <p class="detail-description">${escapeHTML(listing.description)}</p>
+        <a class="contact-button" href="${escapeHTML(contactDetails.href)}"${contactDetails.external ? ' target="_blank" rel="noopener noreferrer"' : ""}><span aria-hidden="true">☎</span> ${contactDetails.label} עם המוכר</a>
+      </div>
+    </div>
+  `);
+}
+
+grid.addEventListener("click", (event) => {
+  const button = event.target.closest("[data-professional-id]");
+  if (!button) return;
+  const professional = professionals.find((entry) => entry.id === button.dataset.professionalId);
+  if (professional) showProfessionalDetails(professional);
+});
+
+document.querySelector(".detail-close").addEventListener("click", () => detailDialog.close());
+detailDialog.addEventListener("click", (event) => {
+  if (event.target === detailDialog) detailDialog.close();
+});
 
 function showFormMessage(message, isSuccess = false) {
   formMessage.textContent = message;
@@ -315,27 +362,23 @@ function getVisibleListings() {
 
 function renderListings() {
   const visibleListings = getVisibleListings();
-  listingGrid.innerHTML = visibleListings.map((listing) => {
-    const contactDetails = getContactDetails(listing.phone);
-    return `
+  listingGrid.innerHTML = visibleListings.map((listing) => `
     <article class="listing-card">
-      <img class="listing-photo" src="${escapeHTML(listing.photo)}" alt="תמונה של ${escapeHTML(listing.title)}" loading="lazy" />
-      <div class="listing-card-content">
-        <div class="listing-card-heading">
-          <h3>${escapeHTML(listing.title)}</h3>
+      <button class="listing-open-button" type="button" data-listing-open="${escapeHTML(listing.id)}" aria-label="לפרטים על ${escapeHTML(listing.title)}">
+        <img class="listing-photo" src="${escapeHTML(listing.photo)}" alt="" loading="lazy" />
+        <span class="listing-card-overlay">
+          <span class="listing-card-title">${escapeHTML(listing.title)}</span>
           <strong>${new Intl.NumberFormat("he-IL", { style: "currency", currency: "ILS" }).format(listing.price)}</strong>
-        </div>
-        <span class="listing-category">${escapeHTML(itemCategories[listing.category])}</span>
-        <p class="listing-description">${escapeHTML(listing.description)}</p>
-        <a class="contact-button" href="${escapeHTML(contactDetails.href)}"${contactDetails.external ? ' target="_blank" rel="noopener noreferrer"' : ""}><span aria-hidden="true">☎</span> ${contactDetails.label} עם המוכר</a>
-        <div class="listing-actions">
-          <button type="button" class="text-button" data-listing-action="edit" data-listing-id="${escapeHTML(listing.id)}">עריכת מודעה</button>
-          <button type="button" class="text-button listing-delete" data-listing-action="delete" data-listing-id="${escapeHTML(listing.id)}">מחיקת מודעה</button>
-        </div>
+          <span class="listing-category">${escapeHTML(itemCategories[listing.category])}</span>
+        </span>
+        <span class="card-open-hint">לפרטים <span aria-hidden="true">↖</span></span>
+      </button>
+      <div class="listing-actions">
+        <button type="button" class="text-button" data-listing-action="edit" data-listing-id="${escapeHTML(listing.id)}">עריכת מודעה</button>
+        <button type="button" class="text-button listing-delete" data-listing-action="delete" data-listing-id="${escapeHTML(listing.id)}">מחיקת מודעה</button>
       </div>
     </article>
-  `;
-  }).join("");
+  `).join("");
   const emptyState = document.querySelector("#listing-empty-state");
   emptyState.hidden = visibleListings.length > 0;
   emptyState.querySelector("h3").textContent = listings.length > 0 ? "אין מוצרים מהסוג הזה כרגע." : "אין עדיין מוצרים למכירה.";
@@ -378,12 +421,18 @@ async function optimizePhoto(file) {
 }
 
 listingGrid.addEventListener("click", (event) => {
-  const button = event.target.closest("button[data-listing-action]");
-  if (!button) return;
-  const listing = listings.find((entry) => entry.id === button.dataset.listingId);
+  const actionButton = event.target.closest("button[data-listing-action]");
+  if (!actionButton) {
+    const openButton = event.target.closest("[data-listing-open]");
+    if (!openButton) return;
+    const listing = listings.find((entry) => entry.id === openButton.dataset.listingOpen);
+    if (listing) showListingDetails(listing);
+    return;
+  }
+  const listing = listings.find((entry) => entry.id === actionButton.dataset.listingId);
   if (!listing) return;
 
-  if (button.dataset.listingAction === "edit") {
+  if (actionButton.dataset.listingAction === "edit") {
     editingListingId = listing.id;
     listingForm.elements.title.value = listing.title;
     listingForm.elements.category.value = listing.category;
@@ -401,7 +450,7 @@ listingGrid.addEventListener("click", (event) => {
     return;
   }
 
-  if (button.dataset.listingAction === "delete" && window.confirm(`למחוק את המודעה "${listing.title}"?`)) {
+  if (actionButton.dataset.listingAction === "delete" && window.confirm(`למחוק את המודעה "${listing.title}"?`)) {
     const nextListings = listings.filter((entry) => entry.id !== listing.id);
     if (!saveListings(nextListings)) return;
     listings = nextListings;
@@ -452,7 +501,7 @@ listingForm.addEventListener("submit", async (event) => {
     showToast(previousListing ? "פרטי המוצר עודכנו." : "המוצר נוסף למודעות.");
     renderListings();
   } catch (error) {
-    console.error("Could not publish the FixGo product listing.", error);
+    console.error("Could not publish the Jarmas product listing.", error);
     showListingMessage(error instanceof Error ? error.message : "לא ניתן לשמור את המודעה.");
   } finally {
     submitButton.disabled = false;
@@ -559,7 +608,7 @@ publishForm.addEventListener("submit", async (event) => {
     setActiveView("professionals");
     document.querySelector("#professionals").scrollIntoView({ behavior: "smooth" });
   } catch (error) {
-    console.error("Could not publish the FixGo profile photo.", error);
+    console.error("Could not publish the Jarmas profile photo.", error);
     showFormMessage(error instanceof Error ? error.message : "לא ניתן לפרסם את הפרופיל.");
   } finally {
     submitButton.disabled = false;

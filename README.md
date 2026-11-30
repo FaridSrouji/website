@@ -1,6 +1,8 @@
-# FixGo
+# Jarmas
 
 A Hebrew, right-to-left home-services directory prototype. Homeowners can search sample profiles by service and city. A professional can publish a profile with a photo, Israeli phone number, service category, city, and description; published profiles include a tap-to-call link.
+
+Square, photo-led cards open detail views for professionals and marketplace items. Item details show the price and seller contact options; professional details show their service information and contact options.
 
 The marketplace lets visitors post products with a category, photo, price, description, and contact number, and edit or delete those listings from the same browser. The three quick-start selectors filter products and service professionals and choose a contact method.
 
@@ -20,4 +22,4 @@ The GitHub Actions workflow in `.github/workflows/deploy.yml` deploys this stati
 
 ## Demo limitations
 
-The sample profiles and their photos are illustrative and have no phone numbers. New profiles, marketplace listings, and photos are stored in the current browser only; they are not published to a shared server or visible to other visitors. The directory does not verify identities, qualifications, licenses, insurance, or reviews. Before using FixGo with real people, add a backend, secure accounts and listing ownership, consent-based publishing, photo and phone-number privacy controls, moderation, and a process for reporting or removing listings.
+The sample profiles and their photos are illustrative and have no phone numbers. New profiles, marketplace listings, and photos are stored in the current browser only; they are not published to a shared server or visible to other visitors. The directory does not verify identities, qualifications, licenses, insurance, or reviews. Before using Jarmas with real people, add a backend, secure accounts and listing ownership, consent-based publishing, photo and phone-number privacy controls, moderation, and a process for reporting or removing listings.
