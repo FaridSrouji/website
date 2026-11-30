@@ -31,7 +31,7 @@
         <button class="view-switch-button" type="button" data-view="professionals" aria-pressed="false">מציאת בעל מקצוע</button>
         <button class="view-switch-button" type="button" data-view="marketplace" aria-pressed="true">מוצרים למכירה</button>
       </div>
-      <section class="hero">
+      <section class="hero" id="professionals-hero" hidden>
         <div class="hero-content">
           <span class="eyebrow"><span class="eyebrow-dot"></span> תיקונים בבית, בלי כאב ראש</span>
           <h1>הבית צריך תיקון?<br />יש לנו <span>מי שיטפל.</span></h1>
@@ -49,6 +49,25 @@
         <div class="hero-index" aria-hidden="true"><span>01</span><i></i><span>מתקנים. חוזרים להרגיש בבית.</span></div>
       </section>
 
+      <section class="hero marketplace-hero" id="marketplace-hero" hidden>
+        <div class="hero-content">
+          <span class="eyebrow"><span class="eyebrow-dot"></span> קונים ומוכרים מוצרים לבית</span>
+          <h1>מחפשים משהו לבית?<br />מוצאים את <span>מה שצריך.</span></h1>
+          <p>כבלים, סוללות, שלטים ומטענים — עיינו במוצרים, בדקו מחירים ופנו ישירות למוכר.</p>
+          <a class="primary-button" href="#featured-showcase">לצפייה בקטגוריות <span aria-hidden="true">←</span></a>
+          <div class="hero-trust"><span aria-hidden="true">✳</span> מוצרים שימושיים. מחירים ברורים. קשר ישיר.</div>
+        </div>
+        <div class="hero-art marketplace-hero-art" aria-label="קטגוריות של מוצרים למכירה">
+          <div class="marketplace-category-art-grid">
+            <div class="marketplace-category-art-card"><span aria-hidden="true">🔌</span><strong>כבלים</strong></div>
+            <div class="marketplace-category-art-card"><span aria-hidden="true">🔋</span><strong>סוללות</strong></div>
+            <div class="marketplace-category-art-card"><span aria-hidden="true">🎛️</span><strong>שלטים</strong></div>
+            <div class="marketplace-category-art-card"><span aria-hidden="true">⚡</span><strong>מטענים</strong></div>
+          </div>
+        </div>
+        <div class="hero-index" aria-hidden="true"><span>01</span><i></i><span>מוצאים את הפריטים שחוסכים זמן.</span></div>
+      </section>
+
       <section class="featured-showcase" id="featured-showcase" aria-label="דוגמאות ומודעות">
         <div class="featured-view" data-featured-view="professionals" hidden>
           <div class="professional-grid" id="professional-grid" aria-live="polite"></div>
@@ -63,7 +82,7 @@
           <div class="product-category-grid" id="product-category-grid"></div>
           <section class="product-list-view" id="product-list-view" aria-labelledby="product-type-title" hidden>
             <div class="product-list-heading">
-              <button class="product-back-button" id="product-category-back" type="button">→ לכל סוגי המוצרים</button>
+              <a class="product-back-button" href="index.html">→ לכל סוגי המוצרים</a>
               <h2 id="product-type-title"></h2>
               <span class="results-count" id="listing-count" aria-live="polite"></span>
             </div>

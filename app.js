@@ -26,6 +26,12 @@ const productTypes = {
   other: "אביזרי חשמל נוספים",
 };
 
+const requestedProductType = new URLSearchParams(window.location.search).get("productType");
+if (requestedProductType && Object.hasOwn(productTypes, requestedProductType)) {
+  document.body.classList.add("product-type-page");
+  document.title = `${productTypes[requestedProductType]} | Jarmas`;
+}
+
 const sampleProductImage = (background, drawing) =>
   `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><rect width="640" height="640" fill="${background}"/>${drawing}</svg>`)}`;
 
@@ -177,6 +183,8 @@ let selectedProductType = null;
 let toastTimeout;
 
 function setActiveView(view) {
+  document.querySelector("#professionals-hero").hidden = view !== "professionals";
+  document.querySelector("#marketplace-hero").hidden = view !== "marketplace";
   for (const button of viewSwitchButtons) {
     const isActive = button.dataset.view === view;
     button.setAttribute("aria-pressed", String(isActive));
@@ -450,13 +458,13 @@ function renderProductCategories() {
     const artwork = sampleListings.find((listing) => listing.type === type)?.categoryPhoto || products[0].photo;
     return `
       <article class="product-category-card">
-        <button class="product-category-button" type="button" data-product-type="${type}" aria-label="הצגת ${escapeHTML(label)} — ${products.length} מוצרים">
+        <a class="product-category-button" href="index.html?productType=${type}" aria-label="הצגת ${escapeHTML(label)} — ${products.length} מוצרים">
           <img class="product-category-photo" src="${escapeHTML(artwork)}" alt="" loading="lazy" />
           <span class="product-category-overlay">
             <span class="product-category-title">${escapeHTML(label)}</span>
             <span class="product-category-count">${products.length} ${products.length === 1 ? "מוצר" : "מוצרים"}</span>
           </span>
-        </button>
+        </a>
       </article>
     `;
   }).join("");
@@ -516,6 +524,23 @@ function resetListingForm() {
   showListingMessage("");
 }
 
+function beginListingEdit(listing) {
+  editingListingId = listing.id;
+  listingForm.elements.title.value = listing.title;
+  listingForm.elements.type.value = listing.type || "other";
+  listingForm.elements.price.value = String(listing.price);
+  listingForm.elements.phone.value = listing.phone;
+  listingForm.elements.description.value = listing.description;
+  listingPhotoInput.value = "";
+  listingPhotoInput.required = false;
+  document.querySelector("#listing-form-title").textContent = "עריכת מוצר";
+  document.querySelector("#listing-submit").innerHTML = 'שמירת שינויים <span aria-hidden="true">←</span>';
+  document.querySelector("#cancel-listing-edit").hidden = false;
+  showListingMessage("אפשר לבחור תמונה חדשה או להשאיר את התמונה הקיימת.");
+  listingForm.scrollIntoView({ behavior: "smooth", block: "center" });
+  listingForm.elements.title.focus();
+}
+
 async function optimizePhoto(file) {
   if (!file || !["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
     throw new Error("יש לבחור תמונת JPEG, PNG או WebP.");
@@ -553,20 +578,7 @@ listingGrid.addEventListener("click", (event) => {
   if (!listing) return;
 
   if (actionButton.dataset.listingAction === "edit") {
-    editingListingId = listing.id;
-    listingForm.elements.title.value = listing.title;
-    listingForm.elements.type.value = listing.type || "other";
-    listingForm.elements.price.value = String(listing.price);
-    listingForm.elements.phone.value = listing.phone;
-    listingForm.elements.description.value = listing.description;
-    listingPhotoInput.value = "";
-    listingPhotoInput.required = false;
-    document.querySelector("#listing-form-title").textContent = "עריכת מוצר";
-    document.querySelector("#listing-submit").innerHTML = 'שמירת שינויים <span aria-hidden="true">←</span>';
-    document.querySelector("#cancel-listing-edit").hidden = false;
-    showListingMessage("אפשר לבחור תמונה חדשה או להשאיר את התמונה הקיימת.");
-    listingForm.scrollIntoView({ behavior: "smooth", block: "center" });
-    listingForm.elements.title.focus();
+    window.location.href = `index.html?editListing=${encodeURIComponent(listing.id)}#marketplace`;
     return;
   }
 
@@ -619,12 +631,7 @@ listingForm.addEventListener("submit", async (event) => {
     if (!saveListings(nextListings)) return;
     listings = nextListings;
     resetListingForm();
-    showListingMessage("המודעה נשמרה בדפדפן הזה.", true);
-    showToast(previousListing ? "פרטי המוצר עודכנו." : "המוצר נוסף למודעות.");
-    renderProductCategories();
-    showProductType(type);
-    setActiveView("marketplace");
-    document.querySelector("#featured-showcase").scrollIntoView({ behavior: "smooth" });
+    window.location.href = `index.html?productType=${type}`;
   } catch (error) {
     console.error("Could not publish the Jarmas product listing.", error);
     showListingMessage(error instanceof Error ? error.message : "לא ניתן לשמור את המודעה.");
@@ -635,20 +642,12 @@ listingForm.addEventListener("submit", async (event) => {
 
 document.querySelector("#cancel-listing-edit").addEventListener("click", resetListingForm);
 
-productCategoryGrid.addEventListener("click", (event) => {
-  const button = event.target.closest("[data-product-type]");
-  if (!button) return;
-  showProductType(button.dataset.productType);
-});
-
-document.querySelector("#product-category-back").addEventListener("click", showProductCategories);
-
 itemCategoryFilter.addEventListener("change", () => {
   setActiveView("marketplace");
   if (itemCategoryFilter.value === "all") {
     showProductCategories();
   } else {
-    showProductType(itemCategoryFilter.value);
+    window.location.href = `index.html?productType=${itemCategoryFilter.value}`;
   }
   document.querySelector("#featured-showcase").scrollIntoView({ behavior: "smooth" });
 });
@@ -759,5 +758,18 @@ publishForm.addEventListener("submit", async (event) => {
 });
 
 renderProfessionals();
-showProductCategories();
-renderListings();
+if (requestedProductType && Object.hasOwn(productTypes, requestedProductType)) {
+  showProductType(requestedProductType);
+} else {
+  showProductCategories();
+}
+const requestedListingId = new URLSearchParams(window.location.search).get("editListing");
+if (requestedListingId) {
+  const listingToEdit = listings.find((listing) => listing.id === requestedListingId);
+  if (!listingToEdit) {
+    showListingMessage("לא ניתן למצוא את המודעה לעריכה.");
+  } else {
+    setActiveView("marketplace");
+    beginListingEdit(listingToEdit);
+  }
+}
