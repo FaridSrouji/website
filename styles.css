@@ -135,9 +135,47 @@ body.product-type-page .featured-showcase { min-height: calc(100vh - 78px); padd
 .professional-card-overlay .rating-summary { color: #fff3e9; }
 .rating-summary { display: inline-flex; align-items: center; gap: 5px; color: var(--muted); font-size: 10px; line-height: 1.5; }
 .rating-stars { color: #c45b2e; letter-spacing: 1px; }
+.card-rating-badge {
+  position: absolute;
+  z-index: 3;
+  top: 12px;
+  left: 12px;
+  min-width: 128px;
+  display: grid;
+  justify-items: start;
+  gap: 2px;
+  border: 1px solid #ffffffaa;
+  border-radius: 5px;
+  padding: 8px 10px 7px;
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 8px 22px #111a1426;
+  direction: ltr;
+  text-align: left;
+  pointer-events: none;
+}
+.card-rating-badge .rating-stars {
+  color: #d49a28;
+  font-size: clamp(24px, 2.1vw, 34px);
+  line-height: 1;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+.card-rating-badge strong {
+  color: var(--ink);
+  font-size: 12px;
+  direction: rtl;
+  line-height: 1.2;
+}
+.card-rating-badge .rating-count {
+  color: var(--muted);
+  font-size: 9px;
+  direction: rtl;
+}
 .listing-rating { min-height: 32px; display: flex; align-items: center; padding: 4px 12px; }
 .listing-sample-label { width: fit-content; margin-bottom: 2px; padding: 3px 7px; border-radius: 2px; background: #fffcf8; color: var(--accent-dark); font-size: 9px; font-weight: 700; }
 .card-open-hint { position: absolute; top: 13px; left: 13px; display: inline-flex; align-items: center; gap: 8px; padding: 7px 10px; border: 1px solid #ffffff70; border-radius: 3px; background: #18211bb8; color: #fff; font-size: 10px; font-weight: 600; opacity: .88; transition: background .2s, opacity .2s, transform .2s; }
+.listing-open-button .card-open-hint { left: auto; right: 13px; }
 .listing-open-button:hover .listing-photo, .professional-card-button:hover .professional-photo { transform: scale(1.045); }
 .listing-open-button:hover .card-open-hint, .professional-card-button:hover .card-open-hint, .listing-open-button:focus-visible .card-open-hint, .professional-card-button:focus-visible .card-open-hint { background: var(--accent-dark); opacity: 1; transform: translateY(-2px); }
 .listing-open-button:focus-visible, .professional-card-button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }

@@ -411,11 +411,14 @@ function renderProfessionals() {
       <article class="professional-card">
         <button class="professional-card-button" type="button" data-professional-id="${escapeHTML(professional.id)}" aria-label="לפרטים על ${escapeHTML(professional.name)}">
           <img class="professional-photo" src="${escapeHTML(professional.photo)}" alt="" loading="lazy" />
+          <span class="card-rating-badge" data-rating-summary data-rating-target-type="professional" data-rating-target-id="${escapeHTML(professional.id)}">
+            <span class="rating-stars" aria-label="0 מתוך 5">☆☆☆☆☆</span>
+            <strong>0.0 / 5</strong>
+          </span>
           <span class="professional-card-overlay">
             <span class="professional-name">${escapeHTML(professional.name)}${sample ? '<span class="sample-label">דוגמה</span>' : ""}</span>
             <span class="professional-category">${escapeHTML(categories[professional.category])}</span>
             <span class="professional-city"><span aria-hidden="true">⌖</span>${escapeHTML(professional.city)}</span>
-            <span class="rating-summary" data-rating-summary data-rating-target-type="professional" data-rating-target-id="${escapeHTML(professional.id)}">דירוגים מאומתים יוצגו לאחר חיבור</span>
           </span>
           <span class="card-open-hint">לפרטים <span aria-hidden="true">↖</span></span>
         </button>
@@ -782,6 +785,10 @@ function renderListings() {
     <article class="listing-card">
       <button class="listing-open-button" type="button" data-listing-open="${escapeHTML(listing.id)}" aria-label="לפרטים על ${escapeHTML(listing.title)}">
         <img class="listing-photo" src="${escapeHTML(listing.photo)}" alt="" loading="lazy" />
+        <span class="card-rating-badge" data-rating-summary data-rating-target-type="product" data-rating-target-id="${escapeHTML(listing.id)}">
+          <span class="rating-stars" aria-label="0 מתוך 5">☆☆☆☆☆</span>
+          <strong>0.0 / 5</strong>
+        </span>
         <span class="listing-card-overlay">
           ${listing.sample ? '<span class="listing-sample-label">דוגמה</span>' : ""}
           <span class="listing-card-title">${escapeHTML(listing.title)}</span>
@@ -790,9 +797,6 @@ function renderListings() {
         </span>
         <span class="card-open-hint">לפרטים <span aria-hidden="true">↖</span></span>
       </button>
-      <div class="listing-rating">
-        <span class="rating-summary" data-rating-summary data-rating-target-type="product" data-rating-target-id="${escapeHTML(listing.id)}">דירוגים מאומתים יוצגו לאחר חיבור</span>
-      </div>
       <div class="listing-actions">
         <button type="button" class="listing-buy-button" data-add-to-cart="${escapeHTML(listing.id)}">הוספה לעגלה</button>
         ${listing.sample || !catalogContext.isAdmin ? "" : `

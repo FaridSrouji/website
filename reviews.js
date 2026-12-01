@@ -183,7 +183,7 @@ function showAccountMessage(message, isSuccess = false) {
 
 function setRatingSummaries(message) {
   for (const summary of document.querySelectorAll("[data-rating-summary]")) {
-    summary.textContent = message;
+    summary.innerHTML = message;
   }
 }
 
@@ -193,7 +193,7 @@ async function loadRatingSummaries() {
     .select("target_type,target_id,review_count,average_rating");
   if (error) {
     console.error("Could not load verified Jarmas ratings.", error);
-    setRatingSummaries("הדירוגים אינם זמינים כרגע.");
+    setRatingSummaries('<span class="rating-stars" aria-label="0 מתוך 5">☆☆☆☆☆</span><strong>0.0 / 5</strong>');
     return;
   }
 
@@ -204,12 +204,12 @@ async function loadRatingSummaries() {
     const key = `${summary.dataset.ratingTargetType}:${summary.dataset.ratingTargetId}`;
     const result = summaries.get(key);
     if (!result) {
-      summary.textContent = "אין עדיין דירוגים מאומתים";
+      summary.innerHTML = '<span class="rating-stars" aria-label="0 מתוך 5">☆☆☆☆☆</span><strong>0.0 / 5</strong>';
       continue;
     }
     const rating = Number(result.average_rating);
     const stars = "★".repeat(Math.round(rating)) + "☆".repeat(5 - Math.round(rating));
-    summary.innerHTML = `<span class="rating-stars" aria-label="ממוצע ${rating} מתוך 5">${stars}</span> ${rating.toFixed(1)} · ${result.review_count} דירוגים`;
+    summary.innerHTML = `<span class="rating-stars" aria-label="ממוצע ${rating} מתוך 5">${stars}</span><strong>${rating.toFixed(1)} / 5</strong><span class="rating-count">${result.review_count} דירוגים</span>`;
   }
 }
 
