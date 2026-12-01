@@ -15,6 +15,157 @@ let backendReady = false;
 let adminAccess = false;
 let adminPage = 1;
 
+function getAccountContext() {
+  return {
+    configured: Boolean(config?.url && config?.anonKey),
+    ready: backendReady,
+    userId: currentUser?.id || null,
+    isProfessional: currentUser?.user_metadata?.account_type === "professional",
+    isAdmin: adminAccess,
+  };
+}
+
+function announceAccountContext() {
+  window.dispatchEvent(new CustomEvent("jarmas:auth", {
+    detail: getAccountContext(),
+  }));
+}
+
+function mapMarketplaceItem(row) {
+  return {
+    id: row.id,
+    ownerId: row.owner_id,
+    title: row.title,
+    type: row.type,
+    category: row.category,
+    price: Number(row.price),
+    phone: row.phone,
+    description: row.description,
+    photo: row.photo_data_url,
+  };
+}
+
+function mapProfessionalProfile(row) {
+  return {
+    id: row.id,
+    ownerId: row.owner_id,
+    name: row.name,
+    category: row.category,
+    city: row.city,
+    phone: row.phone,
+    description: row.description,
+    services: row.services,
+    photo: row.photo_data_url,
+  };
+}
+
+async function loadCatalog() {
+  if (!client) return;
+  const [itemsResult, professionalsResult] = await Promise.all([
+    client.from("marketplace_items").select("*").order("created_at", { ascending: false }),
+    client.from("professional_profiles").select("*").order("created_at", { ascending: false }),
+  ]);
+  if (itemsResult.error || professionalsResult.error) {
+    const error = itemsResult.error || professionalsResult.error;
+    console.error("Could not load Jarmas catalog from Supabase.", error);
+    window.dispatchEvent(new CustomEvent("jarmas:catalog-error", { detail: { error } }));
+    return;
+  }
+  window.dispatchEvent(new CustomEvent("jarmas:catalog-loaded", {
+    detail: {
+      listings: itemsResult.data.map(mapMarketplaceItem),
+      professionals: professionalsResult.data.map(mapProfessionalProfile),
+    },
+  }));
+}
+
+async function saveMarketplaceItem(item) {
+  if (!client || !currentUser || !adminAccess) {
+    throw new Error("רק מנהל אתר מחובר יכול לנהל מוצרים.");
+  }
+  const values = {
+    title: item.title,
+    type: item.type,
+    category: item.category,
+    price: item.price,
+    phone: item.phone,
+    description: item.description,
+    photo_data_url: item.photo,
+    updated_at: new Date().toISOString(),
+  };
+  const query = item.id
+    ? client.from("marketplace_items").update(values).eq("id", item.id)
+    : client.from("marketplace_items").insert({ ...values, owner_id: currentUser.id });
+  const { data, error } = await query.select("*").single();
+  if (error) throw error;
+  await loadCatalog();
+  return mapMarketplaceItem(data);
+}
+
+async function deleteMarketplaceItem(itemId) {
+  if (!client || !currentUser || !adminAccess) {
+    throw new Error("רק מנהל אתר מחובר יכול לנהל מוצרים.");
+  }
+  const { data, error } = await client
+    .from("marketplace_items")
+    .delete()
+    .eq("id", itemId)
+    .select("id")
+    .single();
+  if (error) throw error;
+  await loadCatalog();
+  return data;
+}
+
+async function saveProfessionalProfile(profile) {
+  if (!client || !currentUser || !getAccountContext().isProfessional) {
+    throw new Error("יש להתחבר לחשבון בעל/ת מקצוע כדי לנהל פרופיל.");
+  }
+  const { data, error } = await client
+    .from("professional_profiles")
+    .upsert({
+      owner_id: currentUser.id,
+      name: profile.name,
+      category: profile.category,
+      city: profile.city,
+      phone: profile.phone,
+      description: profile.description,
+      services: profile.services,
+      photo_data_url: profile.photo,
+      updated_at: new Date().toISOString(),
+    }, { onConflict: "owner_id" })
+    .select("*")
+    .single();
+  if (error) throw error;
+  await loadCatalog();
+  return mapProfessionalProfile(data);
+}
+
+async function deleteProfessionalProfile(profileId) {
+  if (!client || !currentUser || !getAccountContext().isProfessional) {
+    throw new Error("יש להתחבר לחשבון בעל/ת מקצוע כדי לנהל פרופיל.");
+  }
+  const { data, error } = await client
+    .from("professional_profiles")
+    .delete()
+    .eq("id", profileId)
+    .eq("owner_id", currentUser.id)
+    .select("id")
+    .single();
+  if (error) throw error;
+  await loadCatalog();
+  return data;
+}
+
+window.JARMAS_CATALOG = {
+  getContext: getAccountContext,
+  reload: loadCatalog,
+  saveItem: saveMarketplaceItem,
+  deleteItem: deleteMarketplaceItem,
+  saveProfessional: saveProfessionalProfile,
+  deleteProfessional: deleteProfessionalProfile,
+};
+
 function escapeHTML(value) {
   return String(value).replace(/[&<>"']/g, (character) => ({
     "&": "&amp;",
@@ -270,11 +421,13 @@ async function refreshAdminAccess() {
   });
   if (error) {
     console.error("Could not check Jarmas admin access.", error);
+    announceAccountContext();
     return;
   }
   if (currentUser?.id !== userId) return;
   adminAccess = data?.isAdmin === true;
   adminButton.hidden = !adminAccess;
+  announceAccountContext();
 }
 
 function recordAnonymousVisit() {
@@ -424,6 +577,7 @@ async function loadAdminDashboard(page = 1) {
 
 async function initialize() {
   if (!config?.url || !config?.anonKey) {
+    announceAccountContext();
     setRatingSummaries("דירוגים מאומתים יופיעו לאחר חיבור Supabase.");
     document.querySelectorAll("[data-rating-form-slot]").forEach((slot) => {
       slot.innerHTML = '<p class="rating-notice">שליחת דירוג תתאפשר לאחר חיבור Supabase, אימות תשלום והזמנה מאומתת.</p>';
@@ -452,8 +606,10 @@ async function initialize() {
   const { data } = await client.auth.getSession();
   currentUser = data.session?.user || null;
   updateAccountControls();
+  announceAccountContext();
   void refreshAdminAccess();
   recordAnonymousVisit();
+  await loadCatalog();
   await loadRatingSummaries();
   await renderRatingForms();
 
@@ -465,7 +621,9 @@ async function initialize() {
       clearAdminUsers();
     }
     updateAccountControls();
+    announceAccountContext();
     void refreshAdminAccess();
+    void loadCatalog();
     void loadRatingSummaries();
     void renderRatingForms();
   });
@@ -478,11 +636,14 @@ function updateAccountControls() {
   accountForm.elements.password.required = !currentUser;
   accountForm.querySelector(".account-password-field").hidden = Boolean(currentUser);
   accountForm.querySelector(".account-email-field").hidden = Boolean(currentUser);
+  accountForm.querySelector(".account-type-field").hidden = Boolean(currentUser);
   accountForm.querySelector('button[type="submit"]').hidden = Boolean(currentUser);
   document.querySelector("#account-signup").hidden = Boolean(currentUser);
   document.querySelector("#account-signout").hidden = !currentUser;
   document.querySelector("#orders-button").hidden = !currentUser;
   adminButton.hidden = !currentUser || !adminAccess;
+  document.querySelector("#account-become-professional").hidden =
+    !currentUser || getAccountContext().isProfessional;
   accountButton.textContent = currentUser ? "החשבון שלי" : "התחברות";
 }
 
@@ -531,6 +692,9 @@ document.querySelector("#account-signup").addEventListener("click", async () => 
   const { error } = await client.auth.signUp({
     email: String(formData.get("email") || ""),
     password: String(formData.get("password") || ""),
+    options: {
+      data: { account_type: String(formData.get("accountType") || "customer") },
+    },
   });
   showAccountMessage(error ? error.message : "בדקו את האימייל לאישור פתיחת החשבון.", !error);
 });
@@ -539,6 +703,22 @@ document.querySelector("#account-signout").addEventListener("click", async () =>
   if (!client) return;
   const { error } = await client.auth.signOut();
   showAccountMessage(error ? error.message : "התנתקתם מהחשבון.", !error);
+});
+
+document.querySelector("#account-become-professional").addEventListener("click", async () => {
+  if (!client || !currentUser) return;
+  const { data, error } = await client.auth.updateUser({
+    data: { account_type: "professional" },
+  });
+  if (error) {
+    showAccountMessage(error.message || "לא ניתן להפעיל חשבון בעל/ת מקצוע.");
+    return;
+  }
+  currentUser = data.user;
+  updateAccountControls();
+  announceAccountContext();
+  await loadCatalog();
+  showAccountMessage("חשבון בעל/ת מקצוע הופעל. כעת אפשר ליצור ולנהל את הפרופיל שלכם.", true);
 });
 
 detailContent.addEventListener("submit", async (event) => {

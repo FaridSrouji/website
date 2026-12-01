@@ -16,7 +16,7 @@
   </head>
   <body>
     <header class="site-header">
-      <a class="brand" href="#" aria-label="Jarmas — לדף הבית">
+      <a class="brand" href="index.html" aria-label="Jarmas — לדף הבית">
         <span class="brand-mark" aria-hidden="true">J</span>
         <span>J<span>armas</span></span>
       </a>
@@ -161,15 +161,19 @@
       <section class="marketplace-section" id="marketplace" aria-labelledby="marketplace-title">
         <div class="marketplace-heading">
           <div>
-            <span class="eyebrow">קונים ומוכרים בקהילה</span>
+            <span class="eyebrow">הקטלוג שלנו</span>
             <h2 id="marketplace-title">מוצרים <span>למכירה.</span></h2>
-            <p class="directory-intro">עיינו בדוגמאות, פתחו מוצר לפרטים, או פרסמו מודעה משלכם.</p>
+            <p class="directory-intro">עיינו במוצרים הזמינים. הוספה, עדכון והסרה של מוצרים מתבצעים על ידי מנהל האתר בלבד.</p>
           </div>
         </div>
         <div class="marketplace-layout">
-          <form class="listing-form" id="listing-form">
+          <div class="catalog-access-message" id="product-admin-required">
+            <p>ניהול מוצרים זמין למנהל האתר בלבד.</p>
+            <button class="text-button" type="button" data-open-account>התחברות לחשבון מנהל</button>
+          </div>
+          <form class="listing-form" id="listing-form" hidden>
             <div class="form-heading">
-              <div><span class="eyebrow">מוכרים משהו?</span><h3 id="listing-form-title">פרסום מוצר</h3></div>
+              <div><span class="eyebrow">ניהול הקטלוג</span><h3 id="listing-form-title">הוספת מוצר</h3></div>
               <span class="form-step">01 / 01</span>
             </div>
             <div class="form-grid">
@@ -204,7 +208,7 @@
               <button class="publish-button" type="submit" id="listing-submit">פרסום המוצר <span aria-hidden="true">←</span></button>
               <button class="cancel-edit-button" type="button" id="cancel-listing-edit" hidden>ביטול עריכה</button>
             </div>
-            <p class="privacy-note">המודעות נשמרות בדפדפן הזה בלבד. אל תעלו מידע אישי רגיש.</p>
+            <p class="privacy-note">מוצרים נשמרים בקטלוג המשותף לאחר התחברות מנהל. תמונות אינן מיועדות למידע אישי רגיש.</p>
           </form>
         </div>
       </section>
@@ -262,10 +266,14 @@
         <div class="publish-copy">
           <span class="eyebrow">בעלי ובעלות מקצוע, נעים להכיר</span>
           <h2 id="publish-title">העבודה שלכם<br />מגיעה <span>לעוד בתים.</span></h2>
-          <p>יוצרים פרופיל קצר עם תמונה, אזור ושירותים. לקוחות מתעניינים יוכלו להכיר אתכם וליצור קשר ישירות.</p>
+          <p>צרו חשבון בעל/ת מקצוע כדי ליצור פרופיל, לעדכן אותו או להסירו. לקוחות יוכלו להכיר אתכם וליצור קשר ישירות.</p>
           <div class="publish-note"><span aria-hidden="true">✳</span> בלי עמלות על פניות. בלי מתווכים.</div>
         </div>
-        <form class="publish-form" id="publish-form">
+        <div class="catalog-access-message" id="professional-account-required">
+          <p>כדי ליצור או לנהל פרופיל, התחברו לחשבון בעל/ת מקצוע.</p>
+          <button class="text-button" type="button" data-open-account>התחברות או הרשמה</button>
+        </div>
+        <form class="publish-form" id="publish-form" hidden>
           <div class="form-heading">
             <div><span class="eyebrow">מתחילים כאן</span><h3>פרסום בעל מקצוע</h3></div>
             <span class="form-step">01 / 01</span>
@@ -301,13 +309,13 @@
           </div>
           <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
           <button class="publish-button" type="submit">פרסום הפרופיל <span aria-hidden="true">←</span></button>
-          <p class="privacy-note">בגרסת ההדגמה, הפרופיל ותמונתו נשמרים בדפדפן הזה בלבד. אל תעלו מידע אישי רגיש.</p>
+          <p class="privacy-note">הפרופיל נשמר בחשבון בעל/ת המקצוע בקטלוג המשותף. אל תעלו מידע אישי רגיש.</p>
         </form>
       </section>
     </main>
 
     <footer class="site-footer">
-      <a class="brand footer-brand" href="#" aria-label="Jarmas — לדף הבית"><span class="brand-mark" aria-hidden="true">J</span><span>J<span>armas</span></span></a>
+      <a class="brand footer-brand" href="index.html" aria-label="Jarmas — לדף הבית"><span class="brand-mark" aria-hidden="true">J</span><span>J<span>armas</span></span></a>
       <p>עוזרים לבית להרגיש שוב כמו בית. נתוני כניסות אנונימיים נמחקים בביקור הבא לאחר 90 יום; אימיילים נראים רק למנהל האתר.</p>
       <span>Jarmas © 2026</span>
     </footer>
@@ -323,6 +331,12 @@
       <form id="account-form">
         <label class="form-field account-email-field">כתובת אימייל<input name="email" type="email" autocomplete="email" required /></label>
         <label class="form-field account-password-field">סיסמה<input name="password" type="password" minlength="8" autocomplete="current-password" required /></label>
+        <label class="form-field account-type-field">סוג החשבון בהרשמה
+          <select name="accountType">
+            <option value="customer" selected>חשבון לקוח</option>
+            <option value="professional">חשבון בעל/ת מקצוע</option>
+          </select>
+        </label>
         <p class="form-message" id="account-message" role="status" aria-live="polite"></p>
         <div class="account-actions">
           <button class="publish-button" type="submit">התחברות</button>
@@ -330,6 +344,7 @@
           <button class="text-button" id="account-signout" type="button" hidden>התנתקות</button>
           <button class="text-button" id="orders-button" type="button" hidden>ההזמנות שלי</button>
           <button class="text-button" id="admin-dashboard-button" type="button" hidden>לוח ניהול האתר</button>
+          <button class="text-button" id="account-become-professional" type="button" hidden>הפעלת חשבון בעל/ת מקצוע</button>
         </div>
       </form>
       <p class="privacy-note">דירוגים מתאפשרים רק לאחר אימות הזמנה ששולמה; דירוג לבעל מקצוע דורש גם השלמת השירות.</p>

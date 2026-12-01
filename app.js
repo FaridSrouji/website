@@ -32,9 +32,6 @@ if (requestedProductType && Object.hasOwn(productTypes, requestedProductType)) {
   document.title = `${productTypes[requestedProductType]} | Jarmas`;
 }
 const requestedListingId = new URLSearchParams(window.location.search).get("editListing");
-const activeViewStorageKey = window.matchMedia("(max-width: 680px)").matches
-  ? "jarmas-active-view-mobile"
-  : "jarmas-active-view-desktop";
 
 const sampleProductImage = (background, drawing) =>
   `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><rect width="640" height="640" fill="${background}"/>${drawing}</svg>`)}`;
@@ -207,8 +204,6 @@ const sampleListings = [
   },
 ].map((listing) => ({ ...listing, photo: listing.categoryPhoto }));
 
-const storageKey = "fixgo-professionals";
-const listingsStorageKey = "fixgo-listings";
 const sampleProfessionals = [
   {
     id: "sample-1",
@@ -303,26 +298,7 @@ let contactMethod = contactMethodFilter.value;
 let selectedProductType = null;
 let toastTimeout;
 
-function loadSavedActiveView() {
-  try {
-    const savedView = localStorage.getItem(activeViewStorageKey);
-    return savedView === "professionals" ? "professionals" : "marketplace";
-  } catch (error) {
-    console.error("Could not load the saved Jarmas section preference.", error);
-    return "marketplace";
-  }
-}
-
-function saveActiveView(view) {
-  try {
-    localStorage.setItem(activeViewStorageKey, view);
-  } catch (error) {
-    console.error("Could not save the Jarmas section preference.", error);
-  }
-}
-
-function setActiveView(view, persist = true) {
-  if (persist) saveActiveView(view);
+function setActiveView(view) {
   document.querySelector("#professionals-hero").hidden = view !== "professionals";
   document.querySelector("#marketplace-hero").hidden = view !== "marketplace";
   for (const button of viewSwitchButtons) {
@@ -339,8 +315,8 @@ function setActiveView(view, persist = true) {
 const isProductPage = requestedProductType !== null && Object.hasOwn(productTypes, requestedProductType);
 const initialView = isProductPage || requestedListingId
   ? "marketplace"
-  : loadSavedActiveView();
-setActiveView(initialView, false);
+  : "professionals";
+setActiveView(initialView);
 
 for (const button of viewSwitchButtons) {
   button.addEventListener("click", () => setActiveView(button.dataset.view));
@@ -355,79 +331,19 @@ for (const link of document.querySelectorAll('a[href="#marketplace"], a[href="#p
   });
 }
 
-function isProfessional(value) {
-  return value &&
-    typeof value.id === "string" &&
-    typeof value.name === "string" &&
-    Object.hasOwn(categories, value.category) &&
-    typeof value.city === "string" &&
-    typeof value.phone === "string" &&
-    typeof value.description === "string" &&
-    Array.isArray(value.services) &&
-    value.services.every((service) => typeof service === "string") &&
-    typeof value.photo === "string" &&
-    (value.photo.startsWith("data:image/jpeg;base64,") ||
-      value.photo.startsWith("https://images.unsplash.com/"));
-}
+let professionals = [...sampleProfessionals];
 
-function loadProfessionals() {
-  try {
-    const saved = localStorage.getItem(storageKey);
-    if (saved === null) return [...sampleProfessionals];
-    const parsed = JSON.parse(saved);
-    if (!Array.isArray(parsed) || !parsed.every(isProfessional)) {
-      throw new Error("Saved professional directory has an invalid format.");
-    }
-    return [...parsed, ...sampleProfessionals.filter((sample) => !parsed.some((entry) => entry.id === sample.id))];
-  } catch (error) {
-    console.error("Could not load the saved Jarmas directory.", error);
-    return [...sampleProfessionals];
-  }
-}
-
-let professionals = loadProfessionals();
-
-function isListing(value) {
-  return value &&
-    typeof value.id === "string" &&
-    typeof value.title === "string" &&
-    value.title.length > 0 &&
-    value.title.length <= 70 &&
-    (value.type === undefined || Object.hasOwn(productTypes, value.type)) &&
-    Object.hasOwn(itemCategories, value.category) &&
-    typeof value.price === "number" &&
-    Number.isFinite(value.price) &&
-    value.price > 0 &&
-    value.price <= 10000000 &&
-    typeof value.phone === "string" &&
-    /^0(?:[23489]\d{7}|[57]\d{8})$/.test(value.phone) &&
-    typeof value.description === "string" &&
-    value.description.length > 0 &&
-    value.description.length <= 300 &&
-    typeof value.photo === "string" &&
-    value.photo.startsWith("data:image/jpeg;base64,");
-}
-
-function loadListings() {
-  try {
-    const saved = localStorage.getItem(listingsStorageKey);
-    if (saved === null) return [];
-    const parsed = JSON.parse(saved);
-    if (!Array.isArray(parsed) || !parsed.every(isListing)) {
-      throw new Error("Saved Jarmas listings have an invalid format.");
-    }
-    return parsed.map((listing) => ({
-      ...listing,
-      type: listing.type || "other",
-    }));
-  } catch (error) {
-    console.error("Could not load the saved Jarmas listings.", error);
-    return [];
-  }
-}
-
-let listings = loadListings();
+let listings = [];
 let editingListingId = null;
+let catalogContext = window.JARMAS_CATALOG?.getContext() || {
+  configured: false,
+  ready: false,
+  userId: null,
+  isProfessional: false,
+  isAdmin: false,
+};
+let ownProfessionalProfile = null;
+let catalogLoaded = false;
 const cartStorageKey = "fixgo-cart";
 let cart = loadCart();
 
@@ -448,28 +364,6 @@ function saveCart() {
     console.error("Could not save the Jarmas shopping cart.", error);
   }
   updateCartCount();
-}
-
-function saveListings(nextListings) {
-  try {
-    localStorage.setItem(listingsStorageKey, JSON.stringify(nextListings));
-    return true;
-  } catch (error) {
-    console.error("Could not save Jarmas listings in this browser.", error);
-    showListingMessage("לא ניתן לשמור את המוצר בדפדפן הזה. ייתכן שהאחסון מלא; נסו תמונה קטנה יותר.");
-    return false;
-  }
-}
-
-function saveProfessionals(nextProfessionals) {
-  try {
-    localStorage.setItem(storageKey, JSON.stringify(nextProfessionals));
-    return true;
-  } catch (error) {
-    console.error("Could not save the Jarmas directory in this browser.", error);
-    showFormMessage("לא ניתן לשמור את הפרופיל בדפדפן הזה. ייתכן שהאחסון מלא; נסו תמונה קטנה יותר.");
-    return false;
-  }
 }
 
 function escapeHTML(value) {
@@ -542,6 +436,9 @@ function ratingPanel(targetType, targetId) {
 
 function showProfessionalDetails(professional) {
   const sample = sampleIds.has(professional.id);
+  const canManage = !sample &&
+    catalogContext.isProfessional &&
+    professional.ownerId === catalogContext.userId;
   const contactDetails = getContactDetails(professional.phone);
   const contact = sample
     ? `<button class="contact-button sample-contact" type="button" disabled><span aria-hidden="true">☎</span> פרופיל לדוגמה — ללא טלפון</button>`
@@ -557,6 +454,12 @@ function showProfessionalDetails(professional) {
         <div class="card-services">${professional.services.map((service) => `<span class="service-tag">${escapeHTML(service)}</span>`).join("")}</div>
         ${ratingPanel("professional", professional.id)}
         ${contact}
+        ${canManage ? `
+          <div class="profile-management-actions">
+            <button class="text-button" type="button" data-profile-action="edit" data-profile-id="${escapeHTML(professional.id)}">עריכת הפרופיל</button>
+            <button class="text-button listing-delete" type="button" data-profile-action="delete" data-profile-id="${escapeHTML(professional.id)}">הסרת הפרופיל</button>
+          </div>
+        ` : ""}
       </div>
     </div>
   `);
@@ -597,11 +500,132 @@ document.querySelector(".detail-close").addEventListener("click", () => detailDi
 detailDialog.addEventListener("click", (event) => {
   if (event.target === detailDialog) detailDialog.close();
 });
+detailContent.addEventListener("click", async (event) => {
+  const action = event.target.closest("[data-profile-action]");
+  if (!action) return;
+  const profile = professionals.find((entry) => entry.id === action.dataset.profileId) ||
+    ownProfessionalProfile;
+  if (action.dataset.profileAction === "edit" && profile?.ownerId === catalogContext.userId) {
+    fillProfessionalForm(profile);
+    detailDialog.close();
+    publishForm.scrollIntoView({ behavior: "smooth", block: "center" });
+    publishForm.elements.name.focus();
+    return;
+  }
+  if (
+    action.dataset.profileAction === "delete" &&
+    profile?.ownerId === catalogContext.userId &&
+    window.confirm("להסיר את פרופיל בעל/ת המקצוע מהאתר?")
+  ) {
+    try {
+      await window.JARMAS_CATALOG.deleteProfessional(profile.id);
+      detailDialog.close();
+      clearProfessionalForm();
+      showFormMessage("הפרופיל הוסר מהאתר.", true);
+    } catch (error) {
+      console.error("Could not remove the Jarmas professional profile.", error);
+      showFormMessage(error instanceof Error ? error.message : "לא ניתן להסיר את הפרופיל.");
+    }
+  }
+});
 
 function showFormMessage(message, isSuccess = false) {
   formMessage.textContent = message;
   formMessage.classList.toggle("success", isSuccess);
 }
+
+function fillProfessionalForm(profile) {
+  ownProfessionalProfile = profile;
+  publishForm.elements.name.value = profile.name;
+  publishForm.elements.category.value = profile.category;
+  publishForm.elements.city.value = profile.city;
+  publishForm.elements.phone.value = profile.phone;
+  publishForm.elements.description.value = profile.description;
+  publishForm.elements.photo.value = "";
+  publishForm.elements.photo.required = false;
+  publishForm.querySelector("h3").textContent = "עדכון פרופיל בעל מקצוע";
+  publishForm.querySelector('button[type="submit"]').textContent = "שמירת שינויים";
+  showFormMessage("הפרופיל שלכם נטען. עדכנו את הפרטים ושמרו.");
+}
+
+function clearProfessionalForm() {
+  ownProfessionalProfile = null;
+  publishForm.reset();
+  publishForm.elements.photo.required = true;
+  publishForm.querySelector("h3").textContent = "פרסום בעל מקצוע";
+  publishForm.querySelector('button[type="submit"]').textContent = "יצירת פרופיל";
+}
+
+function updateCatalogPermissions(context) {
+  if (context) catalogContext = context;
+  const canManageItems = catalogContext.ready && catalogContext.isAdmin;
+  const canManageProfile = catalogContext.ready && catalogContext.isProfessional;
+  listingForm.hidden = !canManageItems;
+  document.querySelector("#product-admin-required").hidden = canManageItems;
+  publishForm.hidden = !canManageProfile;
+  document.querySelector("#professional-account-required").hidden = canManageProfile;
+
+  if (!catalogContext.configured) {
+    document.querySelector("#product-admin-required p").textContent =
+      "ניהול מוצרים יתאפשר לאחר חיבור Supabase והתחברות מנהל האתר.";
+    document.querySelector("#professional-account-required p").textContent =
+      "יצירה וניהול של פרופיל יתאפשרו לאחר חיבור Supabase והרשמה לחשבון בעל/ת מקצוע.";
+  } else if (catalogContext.ready && catalogContext.isProfessional && !ownProfessionalProfile) {
+    document.querySelector("#professional-account-required p").textContent =
+      "התחברו עם חשבון בעל/ת מקצוע כדי ליצור ולנהל את הפרופיל שלכם.";
+  } else if (catalogContext.ready && !catalogContext.isProfessional) {
+    document.querySelector("#professional-account-required p").textContent =
+      "כדי ליצור או לנהל פרופיל, התחברו לחשבון בעל/ת מקצוע.";
+  }
+  renderProfessionals();
+  renderListings();
+  if (canManageItems && catalogLoaded && requestedListingId) {
+    const listing = listings.find((entry) => entry.id === requestedListingId);
+    if (listing && editingListingId !== listing.id) beginListingEdit(listing);
+  }
+}
+
+window.addEventListener("jarmas:auth", (event) => {
+  const previousUserId = catalogContext.userId;
+  updateCatalogPermissions(event.detail);
+  if (previousUserId !== catalogContext.userId) {
+    clearProfessionalForm();
+  }
+  const profile = professionals.find((entry) => entry.ownerId === catalogContext.userId);
+  if (profile && catalogContext.isProfessional) fillProfessionalForm(profile);
+});
+
+window.addEventListener("jarmas:catalog-loaded", (event) => {
+  catalogLoaded = true;
+  listings = event.detail.listings;
+  professionals = [
+    ...event.detail.professionals,
+    ...sampleProfessionals.filter((sample) =>
+      !event.detail.professionals.some((entry) => entry.id === sample.id)
+    ),
+  ];
+  const profile = professionals.find((entry) => entry.ownerId === catalogContext.userId);
+  if (profile && catalogContext.isProfessional) fillProfessionalForm(profile);
+  else clearProfessionalForm();
+  renderProfessionals();
+  renderListings();
+  if (requestedListingId) {
+    const listingToEdit = listings.find((entry) => entry.id === requestedListingId);
+    if (listingToEdit && catalogContext.isAdmin && editingListingId !== listingToEdit.id) {
+      beginListingEdit(listingToEdit);
+    }
+  }
+});
+
+window.addEventListener("jarmas:catalog-error", (event) => {
+  const message = event.detail.error?.message || "לא ניתן לטעון מוצרים ופרופילים.";
+  showListingMessage(message);
+  showFormMessage(message);
+});
+
+document.querySelectorAll("[data-open-account]").forEach((button) => {
+  button.addEventListener("click", () => document.querySelector("#account-button").click());
+});
 
 function showToast(message) {
   toast.textContent = message;
@@ -762,7 +786,7 @@ function renderListings() {
       </div>
       <div class="listing-actions">
         <button type="button" class="listing-buy-button" data-add-to-cart="${escapeHTML(listing.id)}">הוספה לעגלה</button>
-        ${listing.sample ? "" : `
+        ${listing.sample || !catalogContext.isAdmin ? "" : `
         <button type="button" class="text-button" data-listing-action="edit" data-listing-id="${escapeHTML(listing.id)}">עריכת מודעה</button>
         <button type="button" class="text-button listing-delete" data-listing-action="delete" data-listing-id="${escapeHTML(listing.id)}">מחיקת מודעה</button>`}
       </div>
@@ -778,13 +802,14 @@ function resetListingForm() {
   listingForm.reset();
   editingListingId = null;
   listingPhotoInput.required = true;
-  document.querySelector("#listing-form-title").textContent = "פרסום מוצר";
-  document.querySelector("#listing-submit").innerHTML = 'פרסום המוצר <span aria-hidden="true">←</span>';
+  document.querySelector("#listing-form-title").textContent = "הוספת מוצר";
+  document.querySelector("#listing-submit").innerHTML = 'הוספת המוצר <span aria-hidden="true">←</span>';
   document.querySelector("#cancel-listing-edit").hidden = true;
   showListingMessage("");
 }
 
 function beginListingEdit(listing) {
+  if (!catalogContext.isAdmin) return;
   editingListingId = listing.id;
   listingForm.elements.title.value = listing.title;
   listingForm.elements.type.value = listing.type || "other";
@@ -822,10 +847,14 @@ async function optimizePhoto(file) {
   context.fillRect(0, 0, canvas.width, canvas.height);
   context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
   bitmap.close();
-  return canvas.toDataURL("image/jpeg", 0.78);
+  const photo = canvas.toDataURL("image/jpeg", 0.78);
+  if (photo.length > 500000) {
+    throw new Error("התמונה גדולה מדי לאחר הכיווץ. בחרו תמונה קטנה יותר.");
+  }
+  return photo;
 }
 
-listingGrid.addEventListener("click", (event) => {
+listingGrid.addEventListener("click", async (event) => {
   const cartButton = event.target.closest("[data-add-to-cart]");
   if (cartButton) {
     addToCart(cartButton.dataset.addToCart);
@@ -840,7 +869,7 @@ listingGrid.addEventListener("click", (event) => {
     return;
   }
   const listing = listings.find((entry) => entry.id === actionButton.dataset.listingId);
-  if (!listing) return;
+  if (!listing || !catalogContext.isAdmin) return;
 
   if (actionButton.dataset.listingAction === "edit") {
     window.location.href = `index.html?editListing=${encodeURIComponent(listing.id)}#marketplace`;
@@ -848,18 +877,23 @@ listingGrid.addEventListener("click", (event) => {
   }
 
   if (actionButton.dataset.listingAction === "delete" && window.confirm(`למחוק את המודעה "${listing.title}"?`)) {
-    const nextListings = listings.filter((entry) => entry.id !== listing.id);
-    if (!saveListings(nextListings)) return;
-    listings = nextListings;
-    if (editingListingId === listing.id) resetListingForm();
-    renderListings();
-    renderProductCategories();
-    showToast("המודעה נמחקה.");
+    try {
+      await window.JARMAS_CATALOG.deleteItem(listing.id);
+      if (editingListingId === listing.id) resetListingForm();
+      showToast("המוצר הוסר מהקטלוג.");
+    } catch (error) {
+      console.error("Could not remove the Jarmas marketplace item.", error);
+      showListingMessage(error instanceof Error ? error.message : "לא ניתן להסיר את המוצר.");
+    }
   }
 });
 
 listingForm.addEventListener("submit", async (event) => {
   event.preventDefault();
+  if (!catalogContext.ready || !catalogContext.isAdmin) {
+    showListingMessage("הוספה ועדכון של מוצרים זמינים למנהל אתר מחובר בלבד.");
+    return;
+  }
   const data = new FormData(listingForm);
   const title = String(data.get("title") || "").trim();
   const type = String(data.get("type") || "");
@@ -881,7 +915,7 @@ listingForm.addEventListener("submit", async (event) => {
   try {
     const photo = photoFile ? await optimizePhoto(photoFile) : previousListing.photo;
     const listing = {
-      id: previousListing?.id || `item-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`,
+      id: previousListing?.id || null,
       title,
       type,
       category: "electronics",
@@ -890,11 +924,7 @@ listingForm.addEventListener("submit", async (event) => {
       description,
       photo,
     };
-    const nextListings = previousListing
-      ? listings.map((entry) => entry.id === previousListing.id ? listing : entry)
-      : [listing, ...listings];
-    if (!saveListings(nextListings)) return;
-    listings = nextListings;
+    await window.JARMAS_CATALOG.saveItem(listing);
     resetListingForm();
     window.location.href = `index.html?productType=${type}`;
   } catch (error) {
@@ -1031,6 +1061,10 @@ document.querySelector("#clear-search").addEventListener("click", () => {
 
 publishForm.addEventListener("submit", async (event) => {
   event.preventDefault();
+  if (!catalogContext.ready || !catalogContext.isProfessional) {
+    showFormMessage("יש להתחבר לחשבון בעל/ת מקצוע כדי ליצור או לעדכן פרופיל.");
+    return;
+  }
   const data = new FormData(publishForm);
   const name = String(data.get("name") || "").trim();
   const category = String(data.get("category") || "");
@@ -1040,16 +1074,17 @@ publishForm.addEventListener("submit", async (event) => {
   const photoFile = publishForm.elements.photo.files[0];
   if (!name || name.length > 60 || !Object.hasOwn(categories, category) ||
       !city || city.length > 50 || !/^0(?:[23489]\d{7}|[57]\d{8})$/.test(phone) ||
-      !description || description.length > 240) {
+      !description || description.length > 240 || (!photoFile && !ownProfessionalProfile)) {
     showFormMessage("בדקו את הפרטים ואת מספר הטלפון הישראלי.");
     return;
   }
   const submitButton = publishForm.querySelector('button[type="submit"]');
   submitButton.disabled = true;
   try {
-    const photo = await optimizePhoto(photoFile);
+    const photo = photoFile
+      ? await optimizePhoto(photoFile)
+      : ownProfessionalProfile.photo;
     const professional = {
-      id: `pro-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`,
       name,
       category,
       city,
@@ -1058,18 +1093,14 @@ publishForm.addEventListener("submit", async (event) => {
       services: [categories[category]],
       photo,
     };
-    const nextProfessionals = [professional, ...professionals];
-    if (!saveProfessionals(nextProfessionals)) return;
-    professionals = nextProfessionals;
-    publishForm.reset();
-    showFormMessage("הפרופיל פורסם ונשמר בדפדפן הזה.", true);
-    showToast("הפרופיל שלכם נוסף לרשימת בעלי המקצוע.");
-    renderProfessionals();
+    await window.JARMAS_CATALOG.saveProfessional(professional);
+    showFormMessage("הפרופיל נשמר בחשבון שלכם.", true);
+    showToast(ownProfessionalProfile ? "הפרופיל עודכן." : "הפרופיל נוסף לרשימת בעלי המקצוע.");
     setActiveView("professionals");
     document.querySelector("#featured-showcase").scrollIntoView({ behavior: "smooth" });
   } catch (error) {
-    console.error("Could not publish the Jarmas profile photo.", error);
-    showFormMessage(error instanceof Error ? error.message : "לא ניתן לפרסם את הפרופיל.");
+    console.error("Could not save the Jarmas professional profile.", error);
+    showFormMessage(error instanceof Error ? error.message : "לא ניתן לשמור את הפרופיל.");
   } finally {
     submitButton.disabled = false;
   }
@@ -1082,12 +1113,5 @@ if (requestedProductType && Object.hasOwn(productTypes, requestedProductType)) {
 } else {
   showProductCategories();
 }
-if (requestedListingId) {
-  const listingToEdit = listings.find((listing) => listing.id === requestedListingId);
-  if (!listingToEdit) {
-    showListingMessage("לא ניתן למצוא את המודעה לעריכה.");
-  } else {
-    setActiveView("marketplace");
-    beginListingEdit(listingToEdit);
-  }
-}
+updateCatalogPermissions(window.JARMAS_CATALOG?.getContext());
+if (window.JARMAS_CATALOG) void window.JARMAS_CATALOG.reload();

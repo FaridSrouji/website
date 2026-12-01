@@ -67,17 +67,67 @@ create table if not exists public.admin_users (
   created_at timestamptz not null default now()
 );
 
+create table if not exists public.marketplace_items (
+  id uuid primary key default gen_random_uuid(),
+  owner_id uuid not null references auth.users(id) on delete restrict,
+  title text not null check (char_length(title) between 1 and 70),
+  type text not null check (type in ('cables', 'batteries', 'remotes', 'chargers', 'other')),
+  category text not null default 'electronics' check (category = 'electronics'),
+  price numeric(10, 2) not null check (price > 0 and price <= 10000000),
+  phone text not null check (phone ~ '^0([23489][0-9]{7}|[57][0-9]{8})$'),
+  description text not null check (char_length(description) between 1 and 300),
+  photo_data_url text not null check (char_length(photo_data_url) <= 500000),
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+create table if not exists public.professional_profiles (
+  id uuid primary key default gen_random_uuid(),
+  owner_id uuid not null unique references auth.users(id) on delete cascade,
+  name text not null check (char_length(name) between 1 and 60),
+  category text not null check (category in ('plumbing', 'electrical', 'painting', 'handyman', 'carpentry', 'cleaning', 'air-conditioning')),
+  city text not null check (char_length(city) between 1 and 50),
+  phone text not null check (phone ~ '^0([23489][0-9]{7}|[57][0-9]{8})$'),
+  description text not null check (char_length(description) between 1 and 240),
+  services text[] not null default '{}',
+  photo_data_url text not null check (char_length(photo_data_url) <= 500000),
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+create index if not exists marketplace_items_created_at_idx
+  on public.marketplace_items (created_at desc);
+create index if not exists professional_profiles_category_city_idx
+  on public.professional_profiles (category, city);
+
 alter table public.orders enable row level security;
 alter table public.order_items enable row level security;
 alter table public.payment_appeals enable row level security;
 alter table public.reviews enable row level security;
 alter table public.site_visits enable row level security;
 alter table public.admin_users enable row level security;
+alter table public.marketplace_items enable row level security;
+alter table public.professional_profiles enable row level security;
 
+create or replace function public.is_site_admin()
+returns boolean
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select exists (
+    select 1 from public.admin_users
+    where user_id = (select auth.uid())
+  );
+$$;
+
+drop policy if exists "Customers can read their own orders" on public.orders;
 create policy "Customers can read their own orders"
   on public.orders for select to authenticated
   using (buyer_id = (select auth.uid()));
 
+drop policy if exists "Customers can read items from their own orders" on public.order_items;
 create policy "Customers can read items from their own orders"
   on public.order_items for select to authenticated
   using (
@@ -88,10 +138,12 @@ create policy "Customers can read items from their own orders"
     )
   );
 
+drop policy if exists "Customers can read their own appeals" on public.payment_appeals;
 create policy "Customers can read their own appeals"
   on public.payment_appeals for select to authenticated
   using (customer_id = (select auth.uid()));
 
+drop policy if exists "Customers can request an appeal for their own paid service order" on public.payment_appeals;
 create policy "Customers can request an appeal for their own paid service order"
   on public.payment_appeals for insert to authenticated
   with check (
@@ -106,11 +158,12 @@ create policy "Customers can request an appeal for their own paid service order"
     )
   );
 
+drop policy if exists "Reviewers can read their own reviews" on public.reviews;
 create policy "Reviewers can read their own reviews"
   on public.reviews for select to authenticated
   using (reviewer_id = (select auth.uid()));
 
-create view public.review_summaries
+create or replace view public.review_summaries
 as
   select
     target_type,
@@ -122,6 +175,7 @@ as
 
 grant select on public.review_summaries to anon, authenticated;
 
+drop policy if exists "Verified customers can submit one review per order target" on public.reviews;
 create policy "Verified customers can submit one review per order target"
   on public.reviews for insert to authenticated
   with check (
@@ -153,6 +207,69 @@ create policy "Verified customers can submit one review per order target"
           )
         )
     )
+  );
+
+drop policy if exists "Anyone can browse marketplace items" on public.marketplace_items;
+create policy "Anyone can browse marketplace items"
+  on public.marketplace_items for select to anon, authenticated
+  using (true);
+
+drop policy if exists "Only admins can add marketplace items" on public.marketplace_items;
+create policy "Only admins can add marketplace items"
+  on public.marketplace_items for insert to authenticated
+  with check (owner_id = (select auth.uid()) and public.is_site_admin());
+
+drop policy if exists "Only admins can update marketplace items" on public.marketplace_items;
+create policy "Only admins can update marketplace items"
+  on public.marketplace_items for update to authenticated
+  using (public.is_site_admin())
+  with check (public.is_site_admin());
+
+drop policy if exists "Only admins can remove marketplace items" on public.marketplace_items;
+create policy "Only admins can remove marketplace items"
+  on public.marketplace_items for delete to authenticated
+  using (public.is_site_admin());
+
+drop policy if exists "Anyone can browse professional profiles" on public.professional_profiles;
+create policy "Anyone can browse professional profiles"
+  on public.professional_profiles for select to anon, authenticated
+  using (true);
+
+drop policy if exists "Professionals can create their own profile" on public.professional_profiles;
+create policy "Professionals can create their own profile"
+  on public.professional_profiles for insert to authenticated
+  with check (
+    owner_id = (select auth.uid())
+    and ((select auth.jwt()) -> 'user_metadata' ->> 'account_type') = 'professional'
+  );
+
+drop policy if exists "Professionals can update their own profile" on public.professional_profiles;
+create policy "Professionals can update their own profile"
+  on public.professional_profiles for update to authenticated
+  using (
+    (
+      owner_id = (select auth.uid())
+      and ((select auth.jwt()) -> 'user_metadata' ->> 'account_type') = 'professional'
+    )
+    or public.is_site_admin()
+  )
+  with check (
+    (
+      owner_id = (select auth.uid())
+      and ((select auth.jwt()) -> 'user_metadata' ->> 'account_type') = 'professional'
+    )
+    or public.is_site_admin()
+  );
+
+drop policy if exists "Professionals can delete their own profile" on public.professional_profiles;
+create policy "Professionals can delete their own profile"
+  on public.professional_profiles for delete to authenticated
+  using (
+    (
+      owner_id = (select auth.uid())
+      and ((select auth.jwt()) -> 'user_metadata' ->> 'account_type') = 'professional'
+    )
+    or public.is_site_admin()
   );
 
 create or replace function public.admin_visit_metrics(days_back integer default 14)
@@ -197,11 +314,17 @@ revoke update, delete on public.payment_appeals from anon, authenticated;
 revoke update, delete on public.reviews from anon, authenticated;
 revoke all on public.orders, public.order_items, public.payment_appeals, public.reviews from anon, authenticated;
 revoke all on public.site_visits, public.admin_users from public, anon, authenticated;
+revoke all on public.marketplace_items, public.professional_profiles from public, anon, authenticated;
 revoke all on function public.admin_visit_metrics(integer) from public, anon, authenticated;
 revoke all on function public.admin_registered_user_count() from public, anon, authenticated;
+revoke all on function public.is_site_admin() from public, anon, authenticated;
 grant select on public.orders, public.order_items, public.payment_appeals, public.reviews to authenticated;
 grant insert on public.payment_appeals, public.reviews to authenticated;
 grant all on public.orders, public.order_items, public.payment_appeals, public.reviews to service_role;
 grant all on public.site_visits, public.admin_users to service_role;
+grant select on public.marketplace_items, public.professional_profiles to anon, authenticated;
+grant insert, update, delete on public.marketplace_items, public.professional_profiles to authenticated;
+grant all on public.marketplace_items, public.professional_profiles to service_role;
 grant execute on function public.admin_visit_metrics(integer) to service_role;
 grant execute on function public.admin_registered_user_count() to service_role;
+grant execute on function public.is_site_admin() to authenticated;
