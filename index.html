@@ -105,59 +105,6 @@
         </div>
       </section>
 
-      <section class="how-section" id="how-it-works" aria-labelledby="how-title">
-        <div class="section-title">
-          <span class="eyebrow">פשוט להתחיל</span>
-          <h2 id="how-title">שלוש צעדים. <span>בית מסודר.</span></h2>
-        </div>
-        <div class="steps">
-          <article class="step">
-            <span class="step-number">01</span>
-            <div class="step-content">
-              <h3>מחפשים</h3>
-              <label class="step-select-label" for="item-category-filter">סוג המוצר למכירה</label>
-              <select class="step-select" id="item-category-filter">
-                <option value="all">כל סוגי המוצרים</option>
-                <option value="cables">כבלים וטעינה</option>
-                <option value="batteries">סוללות</option>
-                <option value="remotes">שלטים</option>
-                <option value="chargers">מטענים</option>
-                <option value="other">אביזרי חשמל נוספים</option>
-              </select>
-            </div>
-          </article>
-          <article class="step">
-            <span class="step-number">02</span>
-            <div class="step-content">
-              <h3>מכירים</h3>
-              <label class="step-select-label" for="provider-category-filter">איזה בעל/ת מקצוע צריך/ה?</label>
-              <select class="step-select" id="provider-category-filter">
-                <option value="all">כל סוגי השירותים</option>
-                <option value="plumbing">אינסטלציה</option>
-                <option value="electrical">חשמל</option>
-                <option value="painting">צביעה</option>
-                <option value="handyman">הנדימן ותיקונים</option>
-                <option value="carpentry">נגרות</option>
-                <option value="cleaning">ניקיון</option>
-                <option value="air-conditioning">מיזוג אוויר</option>
-              </select>
-            </div>
-          </article>
-          <article class="step">
-            <span class="step-number">03</span>
-            <div class="step-content">
-              <h3>מדברים</h3>
-              <label class="step-select-label" for="contact-method-filter">איך תרצו ליצור קשר?</label>
-              <select class="step-select" id="contact-method-filter">
-                <option value="call">שיחת טלפון</option>
-                <option value="whatsapp">WhatsApp</option>
-                <option value="sms">הודעת SMS</option>
-              </select>
-            </div>
-          </article>
-        </div>
-      </section>
-
       <section class="marketplace-section" id="marketplace" aria-labelledby="marketplace-title">
         <div class="marketplace-heading">
           <div>
@@ -213,6 +160,59 @@
         </div>
       </section>
 
+      <section class="how-section" id="how-it-works" aria-labelledby="how-title" data-view-section="marketplace" hidden>
+        <div class="section-title">
+          <span class="eyebrow">פשוט להתחיל</span>
+          <h2 id="how-title">שלוש צעדים. <span>בית מסודר.</span></h2>
+        </div>
+        <div class="steps">
+          <article class="step">
+            <span class="step-number">01</span>
+            <div class="step-content">
+              <h3>מחפשים</h3>
+              <label class="step-select-label" for="item-category-filter">סוג המוצר למכירה</label>
+              <select class="step-select" id="item-category-filter">
+                <option value="all">כל סוגי המוצרים</option>
+                <option value="cables">כבלים וטעינה</option>
+                <option value="batteries">סוללות</option>
+                <option value="remotes">שלטים</option>
+                <option value="chargers">מטענים</option>
+                <option value="other">אביזרי חשמל נוספים</option>
+              </select>
+            </div>
+          </article>
+          <article class="step">
+            <span class="step-number">02</span>
+            <div class="step-content">
+              <h3>מכירים</h3>
+              <label class="step-select-label" for="provider-category-filter">איזה בעל/ת מקצוע צריך/ה?</label>
+              <select class="step-select" id="provider-category-filter">
+                <option value="all">כל סוגי השירותים</option>
+                <option value="plumbing">אינסטלציה</option>
+                <option value="electrical">חשמל</option>
+                <option value="painting">צביעה</option>
+                <option value="handyman">הנדימן ותיקונים</option>
+                <option value="carpentry">נגרות</option>
+                <option value="cleaning">ניקיון</option>
+                <option value="air-conditioning">מיזוג אוויר</option>
+              </select>
+            </div>
+          </article>
+          <article class="step">
+            <span class="step-number">03</span>
+            <div class="step-content">
+              <h3>מדברים</h3>
+              <label class="step-select-label" for="contact-method-filter">איך תרצו ליצור קשר?</label>
+              <select class="step-select" id="contact-method-filter">
+                <option value="call">שיחת טלפון</option>
+                <option value="whatsapp">WhatsApp</option>
+                <option value="sms">הודעת SMS</option>
+              </select>
+            </div>
+          </article>
+        </div>
+      </section>
+
       <section class="directory-section" id="professionals" aria-labelledby="directory-title" hidden>
         <div class="directory-heading">
           <div>
@@ -262,7 +262,7 @@
 
       </section>
 
-      <section class="publish-section" id="publish" aria-labelledby="publish-title">
+      <section class="publish-section" id="publish" aria-labelledby="publish-title" data-view-section="professionals" hidden>
         <div class="publish-copy">
           <span class="eyebrow">בעלי ובעלות מקצוע, נעים להכיר</span>
           <h2 id="publish-title">העבודה שלכם<br />מגיעה <span>לעוד בתים.</span></h2>

@@ -270,6 +270,7 @@ body.product-type-page .featured-showcase { min-height: calc(100vh - 78px); padd
 .appeal-message { min-height: 16px; margin: 0; color: var(--accent-dark); font-size: 10px; }
 
 .publish-section { display: grid; grid-template-columns: .8fr 1.2fr; align-items: start; gap: 9%; padding: 80px 13vw 88px; background: #fff3e9; }
+.publish-section[hidden] { display: none; }
 .publish-copy { position: sticky; top: 35px; padding-top: 10px; }
 .publish-copy h2 { margin: 12px 0; font-size: clamp(35px, 4vw, 49px); font-weight: 600; line-height: 1.22; }
 .publish-copy > p { max-width: 370px; color: #6f7b72; font-size: 13px; line-height: 1.9; }

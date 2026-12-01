@@ -308,6 +308,9 @@ function setActiveView(view) {
   for (const featuredView of document.querySelectorAll("[data-featured-view]")) {
     featuredView.hidden = featuredView.dataset.featuredView !== view;
   }
+  for (const section of document.querySelectorAll("[data-view-section]")) {
+    section.hidden = section.dataset.viewSection !== view;
+  }
   document.querySelector("#marketplace").hidden = view !== "marketplace";
   document.querySelector("#professionals").hidden = view !== "professionals";
 }
@@ -330,6 +333,12 @@ for (const link of document.querySelectorAll('a[href="#marketplace"], a[href="#p
     document.querySelector(`#${view}`).scrollIntoView({ behavior: "smooth" });
   });
 }
+
+document.querySelector('a[href="#how-it-works"]').addEventListener("click", (event) => {
+  event.preventDefault();
+  setActiveView("marketplace");
+  document.querySelector("#how-it-works").scrollIntoView({ behavior: "smooth" });
+});
 
 let professionals = [...sampleProfessionals];
 
