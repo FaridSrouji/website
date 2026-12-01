@@ -33,6 +33,8 @@ button { color: inherit; }
 .brand { position: absolute; left: 50%; display: inline-flex; align-items: center; gap: 11px; direction: ltr; font-size: clamp(30px, 3vw, 38px); font-weight: 800; letter-spacing: -1px; transform: translateX(-50%); }
 .brand > span:last-child > span { color: var(--accent); }
 .brand-mark { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 12px 12px 12px 4px; background: var(--accent); color: #fff !important; font-size: 27px; font-weight: 800; }
+.whale-mark { display: block; width: 82%; height: 82%; overflow: visible; fill: currentColor; }
+.whale-eye { fill: var(--accent-dark); }
 .main-nav { display: flex; align-items: center; gap: 34px; }
 .main-nav a { color: #625a54; font-size: 13px; font-weight: 500; transition: color .2s; }
 .main-nav a:hover, .main-nav a:focus-visible { color: var(--accent-dark); }
