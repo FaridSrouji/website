@@ -33,3 +33,19 @@ The sample profiles and their photos are illustrative and have no phone numbers.
 This is not a live payment integration. The current checkout remains a demo and does not create orders. Product publishing and service profiles are still browser-local, and there is not yet a PayPlus checkout or signed payment callback to create trusted order records. Until those flows are implemented and tested with a PayPlus merchant account, no review can be treated as verified and no real payment should be collected.
 
 To prepare the review backend, create a Supabase project, run `supabase/schema.sql` in its SQL editor, deploy the two functions, and set the Edge Function secret `SITE_ORIGIN` to `https://faridsrouji.github.io`. Put only the Supabase project URL and public anon key in `supabase-config.js`; never put the service-role key or PayPlus secrets in browser files or GitHub Pages. Configure Supabase Auth's site URL and redirect URLs for the deployed site. A production rollout also needs shared server-backed product/professional listings, a PayPlus checkout and verified callback, and an admin process for appeal resolution.
+
+## Login, admin dashboard, and anonymous analytics
+
+The login/register form and admin dashboard require the same Supabase project. After running `supabase/schema.sql`, deploy the `record-visit` and `admin-dashboard` Edge Functions in addition to the two review functions. Set the Edge Function secret `SITE_ORIGIN` to the site's origin (`https://faridsrouji.github.io`, without `/website`). Supabase provides the project URL and keys to its Edge Functions; the service-role key must remain server-side. Add the project URL and public anon key to `supabase-config.js`, and configure Supabase Auth's site URL and redirect URLs for `https://faridsrouji.github.io/website/`.
+
+To create an administrator securely, register the intended account through the website and confirm its email. In the Supabase SQL editor, grant that specific account admin access using its registered email:
+
+```sql
+insert into public.admin_users (user_id)
+select id from auth.users where email = 'admin@example.com'
+on conflict (user_id) do nothing;
+```
+
+Replace the example address with the intended administrator's email. The admin role is stored in a private table; the browser never receives a service-role key, and the dashboard Edge Function checks that role before returning registered-user email addresses. Do not make `admin_users` publicly readable.
+
+The dashboard reports anonymous browser sessions and client-measured load duration for the previous 14 days, along with registered-user counts and a paginated account list. The session identifier is random, stored only in the current browser tab session, and contains no name, email, IP address, or user agent; each analytics request prunes visit records older than 90 days. These counts are approximate and the public visit endpoint can be manipulated; they are not audit or billing data. GitHub Pages does not expose server CPU, memory, or server load, so the dashboard only reports Supabase endpoint health and browser-observed load time. The site's footer discloses the retention period and that account emails are visible to configured administrators.

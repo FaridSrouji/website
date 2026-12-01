@@ -5,10 +5,15 @@ const accountMessage = document.querySelector("#account-message");
 const ordersDialog = document.querySelector("#orders-dialog");
 const ordersList = document.querySelector("#orders-list");
 const detailContent = document.querySelector("#detail-content");
+const adminButton = document.querySelector("#admin-dashboard-button");
+const adminDialog = document.querySelector("#admin-dialog");
+const adminStatus = document.querySelector("#admin-status");
 const config = window.JARMAS_SUPABASE_CONFIG;
 let client;
 let currentUser;
 let backendReady = false;
+let adminAccess = false;
+let adminPage = 1;
 
 function escapeHTML(value) {
   return String(value).replace(/[&<>"']/g, (character) => ({
@@ -249,6 +254,174 @@ async function submitAppeal(form) {
   await loadOrders();
 }
 
+function showAdminStatus(message, state) {
+  adminStatus.textContent = message;
+  adminStatus.dataset.state = state;
+}
+
+async function refreshAdminAccess() {
+  adminAccess = false;
+  adminButton.hidden = true;
+  if (!client || !currentUser) return;
+
+  const userId = currentUser.id;
+  const { data, error } = await client.functions.invoke("admin-dashboard", {
+    body: { action: "check" },
+  });
+  if (error) {
+    console.error("Could not check Jarmas admin access.", error);
+    return;
+  }
+  if (currentUser?.id !== userId) return;
+  adminAccess = data?.isAdmin === true;
+  adminButton.hidden = !adminAccess;
+}
+
+function recordAnonymousVisit() {
+  let sessionId;
+  try {
+    sessionId = sessionStorage.getItem("jarmas-anonymous-visit");
+    if (!sessionId || !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(sessionId)) {
+      sessionId = crypto.randomUUID();
+      sessionStorage.setItem("jarmas-anonymous-visit", sessionId);
+    }
+  } catch (error) {
+    console.error("Could not create an anonymous analytics session.", error);
+    return;
+  }
+
+  const saveVisit = async () => {
+    const navigation = performance.getEntriesByType("navigation")[0];
+    const measuredMs = navigation?.loadEventEnd > 0
+      ? navigation.loadEventEnd - navigation.startTime
+      : performance.now();
+    const loadDurationMs = Math.max(0, Math.min(120000, Math.round(measuredMs)));
+    const { error } = await client.functions.invoke("record-visit", {
+      body: { sessionId, loadDurationMs },
+    });
+    if (error) console.error("Could not record anonymous site visit.", error);
+  };
+
+  if (document.readyState === "complete") {
+    void saveVisit();
+  } else {
+    window.addEventListener("load", () => void saveVisit(), { once: true });
+  }
+}
+
+function formatAdminDate(value) {
+  if (!value) return "—";
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "—";
+  return new Intl.DateTimeFormat("he-IL", {
+    dateStyle: "medium",
+    ...(value.includes("T") ? { timeStyle: "short" } : {}),
+  }).format(date);
+}
+
+function renderAdminChart(metrics) {
+  const svg = document.querySelector("#admin-visits-chart");
+  const namespace = "http://www.w3.org/2000/svg";
+  svg.replaceChildren();
+  const baseline = 174;
+  const plotHeight = 132;
+  const maxVisits = Math.max(1, ...metrics.map((entry) => entry.visits));
+  const step = 620 / Math.max(metrics.length, 1);
+
+  const axis = document.createElementNS(namespace, "line");
+  axis.setAttribute("x1", "40");
+  axis.setAttribute("x2", "660");
+  axis.setAttribute("y1", String(baseline));
+  axis.setAttribute("y2", String(baseline));
+  axis.setAttribute("stroke", "#ece1d8");
+  svg.append(axis);
+
+  metrics.forEach((entry, index) => {
+    const height = entry.visits === 0 ? 1 : Math.max(3, (entry.visits / maxVisits) * plotHeight);
+    const x = 40 + step * index + (step - 22) / 2;
+    const bar = document.createElementNS(namespace, "rect");
+    bar.setAttribute("x", String(x));
+    bar.setAttribute("y", String(baseline - height));
+    bar.setAttribute("width", "22");
+    bar.setAttribute("height", String(height));
+    bar.setAttribute("rx", "3");
+    bar.setAttribute("fill", "#c45b2e");
+    svg.append(bar);
+
+    const value = document.createElementNS(namespace, "text");
+    value.setAttribute("x", String(x + 11));
+    value.setAttribute("y", String(Math.max(16, baseline - height - 6)));
+    value.setAttribute("text-anchor", "middle");
+    value.setAttribute("font-size", "9");
+    value.setAttribute("fill", "#756b64");
+    value.textContent = String(entry.visits);
+    svg.append(value);
+
+    const date = document.createElementNS(namespace, "text");
+    date.setAttribute("x", String(x + 11));
+    date.setAttribute("y", "199");
+    date.setAttribute("text-anchor", "middle");
+    date.setAttribute("font-size", "8");
+    date.setAttribute("fill", "#756b64");
+    date.textContent = String(entry.day).slice(5, 10).split("-").reverse().join("/");
+    svg.append(date);
+  });
+}
+
+function renderAdminUsers(users) {
+  const body = document.querySelector("#admin-users");
+  body.replaceChildren();
+  if (users.length === 0) {
+    const row = body.insertRow();
+    const cell = row.insertCell();
+    cell.colSpan = 3;
+    cell.textContent = "לא נמצאו חשבונות בעמוד הזה.";
+    return;
+  }
+
+  for (const user of users) {
+    const row = body.insertRow();
+    row.insertCell().textContent = user.email || "—";
+    row.insertCell().textContent = formatAdminDate(user.createdAt);
+    row.insertCell().textContent = formatAdminDate(user.lastSignInAt);
+  }
+}
+
+function clearAdminUsers() {
+  document.querySelector("#admin-users").replaceChildren();
+}
+
+async function loadAdminDashboard(page = 1) {
+  if (!client || !currentUser || !adminAccess) return;
+  const userId = currentUser.id;
+  adminPage = page;
+  showAdminStatus("טוענים נתוני מערכת…", "loading");
+  const { data, error } = await client.functions.invoke("admin-dashboard", {
+    body: { action: "dashboard", page },
+  });
+  if (currentUser?.id !== userId || !adminAccess) return;
+  if (error || data?.status !== "ok") {
+    console.error("Could not load Jarmas admin dashboard.", error || data);
+    clearAdminUsers();
+    showAdminStatus(data?.error || error?.message || "לא ניתן לטעון נתוני מערכת כרגע.", "error");
+    return;
+  }
+
+  const formatNumber = new Intl.NumberFormat("he-IL");
+  document.querySelector("#admin-visit-total").textContent = formatNumber.format(data.totalVisits);
+  document.querySelector("#admin-user-total").textContent = formatNumber.format(data.totalUsers);
+  document.querySelector("#admin-load-average").textContent = data.averageLoadMs === null
+    ? "אין נתונים"
+    : `${formatNumber.format(data.averageLoadMs)} מ״ש`;
+  renderAdminChart(data.metrics);
+  renderAdminUsers(data.users);
+  document.querySelector("#admin-user-page").textContent =
+    `עמוד ${data.page} מתוך ${data.totalPages}`;
+  document.querySelector("#admin-users-previous").disabled = data.page <= 1;
+  document.querySelector("#admin-users-next").disabled = data.page >= data.totalPages;
+  showAdminStatus(`שירותי Supabase תקינים · עודכן ${formatAdminDate(data.generatedAt)}`, "ok");
+}
+
 async function initialize() {
   if (!config?.url || !config?.anonKey) {
     setRatingSummaries("דירוגים מאומתים יופיעו לאחר חיבור Supabase.");
@@ -279,12 +452,20 @@ async function initialize() {
   const { data } = await client.auth.getSession();
   currentUser = data.session?.user || null;
   updateAccountControls();
+  void refreshAdminAccess();
+  recordAnonymousVisit();
   await loadRatingSummaries();
   await renderRatingForms();
 
   client.auth.onAuthStateChange((_event, session) => {
     currentUser = session?.user || null;
+    adminAccess = false;
+    if (!currentUser && adminDialog.open) {
+      adminDialog.close();
+      clearAdminUsers();
+    }
     updateAccountControls();
+    void refreshAdminAccess();
     void loadRatingSummaries();
     void renderRatingForms();
   });
@@ -301,6 +482,7 @@ function updateAccountControls() {
   document.querySelector("#account-signup").hidden = Boolean(currentUser);
   document.querySelector("#account-signout").hidden = !currentUser;
   document.querySelector("#orders-button").hidden = !currentUser;
+  adminButton.hidden = !currentUser || !adminAccess;
   accountButton.textContent = currentUser ? "החשבון שלי" : "התחברות";
 }
 
@@ -312,6 +494,20 @@ accountDialog.addEventListener("click", (event) => {
 document.querySelector("#orders-button").addEventListener("click", async () => {
   await loadOrders();
   ordersDialog.showModal();
+});
+adminButton.addEventListener("click", () => {
+  adminDialog.showModal();
+  void loadAdminDashboard();
+});
+document.querySelector(".admin-close").addEventListener("click", () => adminDialog.close());
+adminDialog.addEventListener("click", (event) => {
+  if (event.target === adminDialog) adminDialog.close();
+});
+document.querySelector("#admin-users-previous").addEventListener("click", () => {
+  if (adminPage > 1) void loadAdminDashboard(adminPage - 1);
+});
+document.querySelector("#admin-users-next").addEventListener("click", () => {
+  void loadAdminDashboard(adminPage + 1);
 });
 document.querySelector(".orders-close").addEventListener("click", () => ordersDialog.close());
 ordersDialog.addEventListener("click", (event) => {

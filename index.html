@@ -25,12 +25,14 @@
         <a href="#professionals">מציאת בעל מקצוע</a>
         <a href="#how-it-works">איך זה עובד?</a>
       </nav>
-      <button class="account-button" id="account-button" type="button">התחברות</button>
-      <button class="cart-button" id="cart-button" type="button" aria-label="פתיחת עגלת הקניות">
-        <span aria-hidden="true">🛒</span>
-        <span class="cart-count" id="cart-count">0</span>
-      </button>
-      <a class="header-cta" href="#publish">פרסום שירות <span aria-hidden="true">↖</span></a>
+      <div class="header-actions">
+        <button class="account-button" id="account-button" type="button">התחברות</button>
+        <button class="cart-button" id="cart-button" type="button" aria-label="פתיחת עגלת הקניות">
+          <span aria-hidden="true">🛒</span>
+          <span class="cart-count" id="cart-count">0</span>
+        </button>
+        <a class="header-cta" href="#publish" aria-label="פרסום שירות"><span class="header-cta-label">פרסום שירות</span><span aria-hidden="true">↖</span></a>
+      </div>
     </header>
 
     <main>
@@ -306,7 +308,7 @@
 
     <footer class="site-footer">
       <a class="brand footer-brand" href="#" aria-label="Jarmas — לדף הבית"><span class="brand-mark" aria-hidden="true">J</span><span>J<span>armas</span></span></a>
-      <p>עוזרים לבית להרגיש שוב כמו בית.</p>
+      <p>עוזרים לבית להרגיש שוב כמו בית. נתוני כניסות אנונימיים נמחקים בביקור הבא לאחר 90 יום; אימיילים נראים רק למנהל האתר.</p>
       <span>Jarmas © 2026</span>
     </footer>
     <dialog class="detail-dialog" id="detail-dialog" aria-label="פרטי מודעה">
@@ -327,9 +329,43 @@
           <button class="text-button" id="account-signup" type="button">יצירת חשבון</button>
           <button class="text-button" id="account-signout" type="button" hidden>התנתקות</button>
           <button class="text-button" id="orders-button" type="button" hidden>ההזמנות שלי</button>
+          <button class="text-button" id="admin-dashboard-button" type="button" hidden>לוח ניהול האתר</button>
         </div>
       </form>
       <p class="privacy-note">דירוגים מתאפשרים רק לאחר אימות הזמנה ששולמה; דירוג לבעל מקצוע דורש גם השלמת השירות.</p>
+    </dialog>
+    <dialog class="admin-dialog" id="admin-dialog" aria-labelledby="admin-title">
+      <div class="cart-heading">
+        <div><span class="eyebrow">ניהול האתר</span><h2 id="admin-title">סטטוס ושימוש</h2></div>
+        <button class="admin-close" type="button" aria-label="סגירה">×</button>
+      </div>
+      <p class="admin-status" id="admin-status" role="status" aria-live="polite">טוענים נתוני אתר…</p>
+      <div class="admin-metrics">
+        <article><span>כניסות ב־14 הימים האחרונים</span><strong id="admin-visit-total">—</strong></article>
+        <article><span>חשבונות רשומים</span><strong id="admin-user-total">—</strong></article>
+        <article><span>זמן טעינה ממוצע שנמדד בדפדפנים</span><strong id="admin-load-average">—</strong></article>
+      </div>
+      <section class="admin-chart-section" aria-labelledby="admin-chart-title">
+        <h3 id="admin-chart-title">כניסות אנונימיות לפי יום</h3>
+        <svg id="admin-visits-chart" class="admin-visits-chart" viewBox="0 0 700 220" role="img" aria-label="תרשים כניסות ל־14 הימים האחרונים"></svg>
+      </section>
+      <section class="admin-users-section" aria-labelledby="admin-users-title">
+        <div class="admin-users-heading">
+          <h3 id="admin-users-title">חשבונות שנרשמו</h3>
+          <span id="admin-user-page"></span>
+        </div>
+        <div class="admin-table-scroll">
+          <table class="admin-users-table">
+            <thead><tr><th>אימייל</th><th>נרשם/ה בתאריך</th><th>כניסה אחרונה</th></tr></thead>
+            <tbody id="admin-users"></tbody>
+          </table>
+        </div>
+        <div class="admin-pagination">
+          <button class="text-button" id="admin-users-previous" type="button" disabled>הקודם</button>
+          <button class="text-button" id="admin-users-next" type="button" disabled>הבא</button>
+        </div>
+      </section>
+      <p class="privacy-note">הכניסות נספרות כפעילויות דפדפן אנונימיות, ורשומות מעל 90 יום נמחקות בביקור הבא; הטעינה נמדדת מצד המשתמש. GitHub Pages לא מספק מדדי CPU או עומס שרת. פרטי חשבונות גלויים רק למנהלי מערכת שהוגדרו בשרת.</p>
     </dialog>
     <dialog class="orders-dialog" id="orders-dialog" aria-labelledby="orders-title">
       <div class="cart-heading">

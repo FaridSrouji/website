@@ -53,10 +53,26 @@ create table if not exists public.reviews (
   unique (order_id, target_type, target_id)
 );
 
+create table if not exists public.site_visits (
+  session_id uuid primary key,
+  load_duration_ms integer not null check (load_duration_ms between 0 and 120000),
+  created_at timestamptz not null default now()
+);
+
+create index if not exists site_visits_created_at_idx
+  on public.site_visits (created_at);
+
+create table if not exists public.admin_users (
+  user_id uuid primary key references auth.users(id) on delete cascade,
+  created_at timestamptz not null default now()
+);
+
 alter table public.orders enable row level security;
 alter table public.order_items enable row level security;
 alter table public.payment_appeals enable row level security;
 alter table public.reviews enable row level security;
+alter table public.site_visits enable row level security;
+alter table public.admin_users enable row level security;
 
 create policy "Customers can read their own orders"
   on public.orders for select to authenticated
@@ -139,11 +155,53 @@ create policy "Verified customers can submit one review per order target"
     )
   );
 
+create or replace function public.admin_visit_metrics(days_back integer default 14)
+returns table (visit_day date, visit_count bigint, average_load_ms numeric)
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  with days as (
+    select generate_series(
+      current_date - greatest(1, least(coalesce(days_back, 14), 90)) + 1,
+      current_date,
+      interval '1 day'
+    )::date as day
+  )
+  select
+    days.day,
+    count(visits.session_id),
+    coalesce(round(avg(visits.load_duration_ms)::numeric, 1), 0)
+  from days
+  left join public.site_visits as visits
+    on visits.created_at >= days.day
+    and visits.created_at < days.day + interval '1 day'
+  group by days.day
+  order by days.day;
+$$;
+
+create or replace function public.admin_registered_user_count()
+returns bigint
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select count(*) from auth.users;
+$$;
+
 revoke insert, update, delete on public.orders from anon, authenticated;
 revoke insert, update, delete on public.order_items from anon, authenticated;
 revoke update, delete on public.payment_appeals from anon, authenticated;
 revoke update, delete on public.reviews from anon, authenticated;
 revoke all on public.orders, public.order_items, public.payment_appeals, public.reviews from anon, authenticated;
+revoke all on public.site_visits, public.admin_users from public, anon, authenticated;
+revoke all on function public.admin_visit_metrics(integer) from public, anon, authenticated;
+revoke all on function public.admin_registered_user_count() from public, anon, authenticated;
 grant select on public.orders, public.order_items, public.payment_appeals, public.reviews to authenticated;
 grant insert on public.payment_appeals, public.reviews to authenticated;
 grant all on public.orders, public.order_items, public.payment_appeals, public.reviews to service_role;
+grant all on public.site_visits, public.admin_users to service_role;
+grant execute on function public.admin_visit_metrics(integer) to service_role;
+grant execute on function public.admin_registered_user_count() to service_role;
