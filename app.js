@@ -947,8 +947,13 @@ checkoutDialog.addEventListener("click", (event) => {
 document.querySelector("#checkout-form").addEventListener("submit", (event) => {
   event.preventDefault();
   const selectedMethod = new FormData(event.currentTarget).get("paymentMethod");
-  if (selectedMethod !== "card" && selectedMethod !== "transfer") return;
-  const methodLabel = selectedMethod === "card" ? "כרטיס אשראי" : "העברה בנקאית";
+  const methods = {
+    card: "כרטיס אשראי",
+    apple_pay: "Apple Pay",
+    paypal: "PayPal",
+  };
+  const methodLabel = methods[selectedMethod];
+  if (!methodLabel) return;
   const status = document.querySelector("#checkout-status");
   status.textContent = `הדגמת תשלום באמצעות ${methodLabel} הושלמה. לא בוצע חיוב, לא נוצרה הזמנה ולא נשלחו פרטים למוכר.`;
   status.hidden = false;

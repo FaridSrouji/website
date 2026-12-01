@@ -396,13 +396,14 @@
         </div>
         <button class="checkout-close" type="button" aria-label="סגירת התשלום">×</button>
       </div>
-      <p class="checkout-demo-notice">מצב הדגמה: לא יתבצע חיוב, לא נאספים פרטי כרטיס וההזמנה לא תישלח למוכר.</p>
+      <p class="checkout-demo-notice">מצב הדגמה: ניתן לבחור כרטיס אשראי, Apple Pay או PayPal. לא יתבצע חיוב ולא ייאספו פרטי תשלום. בתשלום אמיתי תועברו לספק תשלומים מאובטח.</p>
       <div id="checkout-summary"></div>
       <form id="checkout-form">
         <fieldset class="payment-methods">
-          <legend>אמצעי תשלום להדגמה</legend>
-          <label><input type="radio" name="paymentMethod" value="card" checked /> כרטיס אשראי (הדגמה בלבד)</label>
-          <label><input type="radio" name="paymentMethod" value="transfer" /> העברה בנקאית (הדגמה בלבד)</label>
+          <legend>בחרו אמצעי תשלום</legend>
+          <label><input type="radio" name="paymentMethod" value="card" checked /> כרטיס אשראי</label>
+          <label><input type="radio" name="paymentMethod" value="apple_pay" /> Apple Pay</label>
+          <label><input type="radio" name="paymentMethod" value="paypal" /> PayPal</label>
         </fieldset>
         <p class="checkout-status" id="checkout-status" role="status" aria-live="polite" hidden></p>
         <button class="publish-button" id="complete-checkout" type="submit">הדגמת תשלום <span aria-hidden="true">←</span></button>
