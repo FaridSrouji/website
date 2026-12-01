@@ -31,6 +31,8 @@ button { color: inherit; }
 .main-nav a:hover, .main-nav a:focus-visible { color: var(--accent-dark); }
 .header-cta { display: inline-flex; align-items: center; gap: 10px; padding: 10px 15px; border: 1px solid var(--line); border-radius: 4px; color: var(--accent-dark); font-size: 12px; font-weight: 600; transition: background .2s, border-color .2s; }
 .header-cta:hover { border-color: var(--accent); background: #fff3e9; }
+.account-button { position: absolute; left: max(7vw, 28px); min-height: 42px; border: 1px solid var(--line); border-radius: 4px; padding: 0 12px; background: #fff; color: var(--accent-dark); cursor: pointer; font-size: 11px; font-weight: 600; }
+.account-button:disabled { color: var(--muted); cursor: not-allowed; }
 .cart-button { position: absolute; left: calc(max(7vw, 28px) + 124px); min-width: 54px; height: 42px; display: inline-flex; align-items: center; justify-content: center; gap: 5px; border: 1px solid var(--line); border-radius: 4px; background: #fff; cursor: pointer; }
 .cart-count { min-width: 18px; height: 18px; display: inline-grid; place-items: center; border-radius: 50%; background: var(--accent-dark); color: #fff; font-size: 9px; }
 
@@ -120,6 +122,10 @@ body.product-type-page .featured-showcase { min-height: calc(100vh - 78px); padd
 .listing-card-title { overflow-wrap: anywhere; font-size: 17px; font-weight: 700; }
 .listing-card-overlay strong { color: #fff; font-size: 16px; }
 .listing-category { display: inline-flex; color: #ffe2cc; font-size: 10px; font-weight: 600; }
+.professional-card-overlay .rating-summary { color: #fff3e9; }
+.rating-summary { display: inline-flex; align-items: center; gap: 5px; color: var(--muted); font-size: 10px; line-height: 1.5; }
+.rating-stars { color: #c45b2e; letter-spacing: 1px; }
+.listing-rating { min-height: 32px; display: flex; align-items: center; padding: 4px 12px; }
 .listing-sample-label { width: fit-content; margin-bottom: 2px; padding: 3px 7px; border-radius: 2px; background: #fffcf8; color: var(--accent-dark); font-size: 9px; font-weight: 700; }
 .card-open-hint { position: absolute; top: 13px; left: 13px; display: inline-flex; align-items: center; gap: 8px; padding: 7px 10px; border: 1px solid #ffffff70; border-radius: 3px; background: #18211bb8; color: #fff; font-size: 10px; font-weight: 600; opacity: .88; transition: background .2s, opacity .2s, transform .2s; }
 .listing-open-button:hover .listing-photo, .professional-card-button:hover .professional-photo { transform: scale(1.045); }
@@ -184,6 +190,17 @@ body.product-type-page .featured-showcase { min-height: calc(100vh - 78px); padd
 .detail-location { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 12px; }
 .detail-description { margin: 15px 0 0; color: #68746d; font-size: 13px; line-height: 1.9; overflow-wrap: anywhere; }
 .detail-price { margin: 4px 0 2px; color: var(--accent-dark); font-size: 24px; }
+.rating-panel { width: 100%; margin-top: 20px; border: 1px solid var(--line); border-radius: 4px; padding: 13px; background: #fffaf6; }
+.rating-panel h3 { margin: 0 0 5px; font-size: 14px; }
+.rating-notice { margin: 8px 0 0; color: var(--muted); font-size: 10px; line-height: 1.6; }
+.rating-form-slot { width: 100%; }
+.rating-choices { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0; border: 0; padding: 0; }
+.rating-choices legend { width: 100%; margin-bottom: 6px; color: var(--muted); font-size: 10px; }
+.rating-choices label { position: relative; display: inline-grid; place-items: center; min-width: 34px; min-height: 34px; border: 1px solid var(--line); border-radius: 3px; background: #fff; color: var(--accent); cursor: pointer; }
+.rating-choices input { position: absolute; opacity: 0; }
+.rating-choices label:has(input:checked) { border-color: var(--accent); background: #fff0e4; }
+.rating-choices label:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+.rating-choices label span[aria-hidden="true"] { font-size: 11px; letter-spacing: 1px; }
 .detail-copy .contact-button { margin-top: 20px; }
 .detail-cart-button { width: 100%; min-height: 43px; display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 10px; border: 0; border-radius: 3px; background: var(--accent-dark); color: #fff; cursor: pointer; font-size: 12px; font-weight: 600; }
 .detail-cart-button:hover { background: #773018; }
@@ -213,6 +230,15 @@ body.product-type-page .featured-showcase { min-height: calc(100vh - 78px); padd
 .payment-methods label { display: flex; align-items: center; gap: 8px; color: #68746d; font-size: 11px; cursor: pointer; }
 .payment-methods input { accent-color: var(--accent-dark); }
 .checkout-status { margin: 0 0 14px; border-radius: 3px; padding: 12px; background: #edf5ed; color: #315b36; font-size: 12px; line-height: 1.7; }
+.account-dialog, .orders-dialog { width: min(460px, calc(100vw - 24px)); max-height: min(720px, calc(100dvh - 24px)); overflow: auto; border: 0; border-radius: 7px; padding: 24px; background: #fff; color: var(--ink); box-shadow: 0 24px 80px #111a1440; }
+.account-dialog::backdrop, .orders-dialog::backdrop { background: #172019a6; backdrop-filter: blur(3px); }
+.account-close, .orders-close { width: 36px; height: 36px; border: 1px solid var(--line); border-radius: 50%; background: #fff; cursor: pointer; font-size: 22px; }
+.account-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.account-actions .publish-button { width: auto; }
+.order-card { display: grid; gap: 7px; margin-bottom: 12px; border: 1px solid var(--line); border-radius: 4px; padding: 13px; font-size: 11px; }
+.order-card > span, .order-card p { margin: 0; color: var(--muted); }
+.appeal-form { display: grid; gap: 6px; margin-top: 5px; }
+.appeal-message { min-height: 16px; margin: 0; color: var(--accent-dark); font-size: 10px; }
 
 .publish-section { display: grid; grid-template-columns: .8fr 1.2fr; align-items: start; gap: 9%; padding: 80px 13vw 88px; background: #fff3e9; }
 .publish-copy { position: sticky; top: 35px; padding-top: 10px; }
@@ -260,6 +286,7 @@ body.product-type-page .featured-showcase { min-height: calc(100vh - 78px); padd
 }
 @media (max-width: 680px) {
   .site-header { height: 66px; padding-inline: 5vw; }
+  .account-button { left: 5vw; min-height: 40px; padding-inline: 9px; font-size: 10px; }
   .cart-button { left: calc(5vw + 108px); }
   .brand { font-size: 27px; }
   .brand-mark { width: 34px; height: 34px; font-size: 22px; }

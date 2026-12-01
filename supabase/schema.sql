@@ -1,0 +1,149 @@
+create extension if not exists pgcrypto;
+
+create table if not exists public.orders (
+  id uuid primary key default gen_random_uuid(),
+  buyer_id uuid not null references auth.users(id) on delete restrict,
+  order_type text not null check (order_type in ('product', 'service')),
+  professional_id text,
+  amount_agorot bigint not null check (amount_agorot > 0),
+  payment_status text not null default 'pending'
+    check (payment_status in ('pending', 'paid', 'refunded', 'failed')),
+  service_status text
+    check (service_status is null or service_status in ('quoted', 'accepted', 'in_progress', 'completed')),
+  payplus_transaction_uid text unique,
+  created_at timestamptz not null default now(),
+  completed_at timestamptz,
+  constraint service_order_requires_professional
+    check (order_type <> 'service' or professional_id is not null)
+);
+
+create table if not exists public.order_items (
+  id uuid primary key default gen_random_uuid(),
+  order_id uuid not null references public.orders(id) on delete restrict,
+  product_id text not null,
+  product_name text not null,
+  unit_amount_agorot bigint not null check (unit_amount_agorot > 0),
+  quantity integer not null check (quantity > 0),
+  unique (order_id, product_id)
+);
+
+create table if not exists public.payment_appeals (
+  id uuid primary key default gen_random_uuid(),
+  order_id uuid not null references public.orders(id) on delete restrict,
+  customer_id uuid not null references auth.users(id) on delete restrict,
+  reason text not null check (char_length(reason) between 10 and 2000),
+  status text not null default 'open'
+    check (status in ('open', 'resolved_refund', 'resolved_no_refund')),
+  created_at timestamptz not null default now(),
+  resolved_at timestamptz
+);
+
+create unique index if not exists one_open_appeal_per_order
+  on public.payment_appeals (order_id)
+  where status = 'open';
+
+create table if not exists public.reviews (
+  id uuid primary key default gen_random_uuid(),
+  order_id uuid not null references public.orders(id) on delete restrict,
+  reviewer_id uuid not null references auth.users(id) on delete restrict,
+  target_type text not null check (target_type in ('product', 'professional')),
+  target_id text not null,
+  rating smallint not null check (rating between 0 and 5),
+  created_at timestamptz not null default now(),
+  unique (order_id, target_type, target_id)
+);
+
+alter table public.orders enable row level security;
+alter table public.order_items enable row level security;
+alter table public.payment_appeals enable row level security;
+alter table public.reviews enable row level security;
+
+create policy "Customers can read their own orders"
+  on public.orders for select to authenticated
+  using (buyer_id = (select auth.uid()));
+
+create policy "Customers can read items from their own orders"
+  on public.order_items for select to authenticated
+  using (
+    exists (
+      select 1 from public.orders
+      where orders.id = order_items.order_id
+        and orders.buyer_id = (select auth.uid())
+    )
+  );
+
+create policy "Customers can read their own appeals"
+  on public.payment_appeals for select to authenticated
+  using (customer_id = (select auth.uid()));
+
+create policy "Customers can request an appeal for their own paid service order"
+  on public.payment_appeals for insert to authenticated
+  with check (
+    customer_id = (select auth.uid())
+    and exists (
+      select 1 from public.orders
+      where orders.id = payment_appeals.order_id
+        and orders.buyer_id = (select auth.uid())
+        and orders.order_type = 'service'
+        and orders.payment_status = 'paid'
+        and orders.service_status in ('accepted', 'in_progress', 'completed')
+    )
+  );
+
+create policy "Reviewers can read their own reviews"
+  on public.reviews for select to authenticated
+  using (reviewer_id = (select auth.uid()));
+
+create view public.review_summaries
+as
+  select
+    target_type,
+    target_id,
+    count(*)::integer as review_count,
+    round(avg(rating)::numeric, 1) as average_rating
+  from public.reviews
+  group by target_type, target_id;
+
+grant select on public.review_summaries to anon, authenticated;
+
+create policy "Verified customers can submit one review per order target"
+  on public.reviews for insert to authenticated
+  with check (
+    reviewer_id = (select auth.uid())
+    and exists (
+      select 1
+      from public.orders as o
+      where o.id = reviews.order_id
+        and o.buyer_id = (select auth.uid())
+        and o.payment_status = 'paid'
+        and not exists (
+          select 1 from public.payment_appeals as a
+          where a.order_id = o.id and a.status = 'open'
+        )
+        and (
+          (
+            reviews.target_type = 'product'
+            and o.order_type = 'product'
+            and exists (
+              select 1 from public.order_items as i
+              where i.order_id = o.id and i.product_id = reviews.target_id
+            )
+          )
+          or (
+            reviews.target_type = 'professional'
+            and o.order_type = 'service'
+            and o.service_status = 'completed'
+            and o.professional_id = reviews.target_id
+          )
+        )
+    )
+  );
+
+revoke insert, update, delete on public.orders from anon, authenticated;
+revoke insert, update, delete on public.order_items from anon, authenticated;
+revoke update, delete on public.payment_appeals from anon, authenticated;
+revoke update, delete on public.reviews from anon, authenticated;
+revoke all on public.orders, public.order_items, public.payment_appeals, public.reviews from anon, authenticated;
+grant select on public.orders, public.order_items, public.payment_appeals, public.reviews to authenticated;
+grant insert on public.payment_appeals, public.reviews to authenticated;
+grant all on public.orders, public.order_items, public.payment_appeals, public.reviews to service_role;

@@ -1,0 +1,370 @@
+const accountButton = document.querySelector("#account-button");
+const accountDialog = document.querySelector("#account-dialog");
+const accountForm = document.querySelector("#account-form");
+const accountMessage = document.querySelector("#account-message");
+const ordersDialog = document.querySelector("#orders-dialog");
+const ordersList = document.querySelector("#orders-list");
+const detailContent = document.querySelector("#detail-content");
+const config = window.JARMAS_SUPABASE_CONFIG;
+let client;
+let currentUser;
+let backendReady = false;
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, (character) => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;",
+  })[character]);
+}
+
+function showAccountMessage(message, isSuccess = false) {
+  accountMessage.textContent = message;
+  accountMessage.classList.toggle("success", isSuccess);
+}
+
+function setRatingSummaries(message) {
+  for (const summary of document.querySelectorAll("[data-rating-summary]")) {
+    summary.textContent = message;
+  }
+}
+
+async function loadRatingSummaries() {
+  const { data, error } = await client
+    .from("review_summaries")
+    .select("target_type,target_id,review_count,average_rating");
+  if (error) {
+    console.error("Could not load verified Jarmas ratings.", error);
+    setRatingSummaries("הדירוגים אינם זמינים כרגע.");
+    return;
+  }
+
+  const summaries = new Map(
+    data.map((entry) => [`${entry.target_type}:${entry.target_id}`, entry]),
+  );
+  for (const summary of document.querySelectorAll("[data-rating-summary]")) {
+    const key = `${summary.dataset.ratingTargetType}:${summary.dataset.ratingTargetId}`;
+    const result = summaries.get(key);
+    if (!result) {
+      summary.textContent = "אין עדיין דירוגים מאומתים";
+      continue;
+    }
+    const rating = Number(result.average_rating);
+    const stars = "★".repeat(Math.round(rating)) + "☆".repeat(5 - Math.round(rating));
+    summary.innerHTML = `<span class="rating-stars" aria-label="ממוצע ${rating} מתוך 5">${stars}</span> ${rating.toFixed(1)} · ${result.review_count} דירוגים`;
+  }
+}
+
+async function getEligibleOrders(targetType, targetId) {
+  const { data: orders, error: ordersError } = await client
+    .from("orders")
+    .select("id,order_type,professional_id,service_status")
+    .eq("payment_status", "paid");
+  if (ordersError) throw ordersError;
+
+  const { data: appeals, error: appealsError } = await client
+    .from("payment_appeals")
+    .select("order_id")
+    .eq("status", "open");
+  if (appealsError) throw appealsError;
+  const appealedOrders = new Set(appeals.map((appeal) => appeal.order_id));
+
+  let eligible = [];
+  if (targetType === "professional") {
+    eligible = orders.filter((order) =>
+      order.order_type === "service" &&
+      order.professional_id === targetId &&
+      order.service_status === "completed"
+    );
+  } else {
+    const { data: items, error: itemsError } = await client
+      .from("order_items")
+      .select("order_id")
+      .eq("product_id", targetId);
+    if (itemsError) throw itemsError;
+    const eligibleIds = new Set(items.map((item) => item.order_id));
+    eligible = orders.filter((order) =>
+      order.order_type === "product" && eligibleIds.has(order.id)
+    );
+  }
+
+  const { data: existingReviews, error: reviewError } = await client
+    .from("reviews")
+    .select("order_id")
+    .eq("target_type", targetType)
+    .eq("target_id", targetId);
+  if (reviewError) throw reviewError;
+  const reviewedOrders = new Set(existingReviews.map((review) => review.order_id));
+  return eligible.filter((order) =>
+    !appealedOrders.has(order.id) && !reviewedOrders.has(order.id)
+  );
+}
+
+async function renderRatingForms() {
+  const panels = document.querySelectorAll("[data-rating-panel]");
+  for (const panel of panels) {
+    const slot = panel.querySelector("[data-rating-form-slot]");
+    if (!backendReady) {
+      slot.innerHTML = '<p class="rating-notice">שליחת דירוג תתאפשר לאחר חיבור Supabase, אימות תשלום והזמנה מאומתת.</p>';
+      continue;
+    }
+    if (!currentUser) {
+      slot.innerHTML = '<p class="rating-notice">התחברו כדי לדרג לאחר רכישה מאומתת.</p>';
+      continue;
+    }
+
+    slot.innerHTML = '<p class="rating-notice">בודקים הזמנות מאומתות…</p>';
+    try {
+      const eligible = await getEligibleOrders(
+        panel.dataset.ratingTargetType,
+        panel.dataset.ratingTargetId,
+      );
+      if (eligible.length === 0) {
+        slot.innerHTML = '<p class="rating-notice">אין הזמנה זמינה לדירוג. ניתן לדרג אחרי תשלום מאומת, שירות רק לאחר השלמה, וערעור פתוח או דירוג קודם מונעים דירוג נוסף.</p>';
+        continue;
+      }
+
+      slot.innerHTML = `
+        <form class="verified-rating-form">
+          <label class="form-field">ההזמנה
+            <select name="orderId" required>
+              <option value="" selected disabled>בחירת הזמנה מאומתת</option>
+              ${eligible.map((order) => `<option value="${escapeHTML(order.id)}">${escapeHTML(order.id.slice(0, 8))}</option>`).join("")}
+            </select>
+          </label>
+          <fieldset class="rating-choices">
+            <legend>הדירוג שלכם (0 עד 5 כוכבים)</legend>
+            ${[0, 1, 2, 3, 4, 5].map((rating) => `
+              <label>
+                <input type="radio" name="rating" value="${rating}" required />
+                <span aria-hidden="true">${"★".repeat(rating)}${"☆".repeat(5 - rating)}</span>
+                <span class="visually-hidden">${rating} כוכבים</span>
+              </label>
+            `).join("")}
+          </fieldset>
+          <p class="rating-message" role="status" aria-live="polite"></p>
+          <button class="publish-button" type="submit">שליחת דירוג</button>
+        </form>
+      `;
+    } catch (error) {
+      console.error("Could not check verified Jarmas orders.", error);
+      slot.innerHTML = '<p class="rating-notice">לא ניתן לבדוק הזמנות כרגע. נסו שוב מאוחר יותר.</p>';
+    }
+  }
+}
+
+async function loadOrders() {
+  if (!currentUser) {
+    ordersList.innerHTML = '<p class="cart-empty">יש להתחבר כדי לראות הזמנות.</p>';
+    return;
+  }
+  ordersList.innerHTML = '<p class="rating-notice">טוענים הזמנות…</p>';
+  const { data: orders, error } = await client
+    .from("orders")
+    .select("id,order_type,professional_id,amount_agorot,payment_status,service_status,created_at")
+    .order("created_at", { ascending: false });
+  if (error) {
+    console.error("Could not load Jarmas orders.", error);
+    ordersList.innerHTML = '<p class="rating-notice">לא ניתן לטעון הזמנות כרגע.</p>';
+    return;
+  }
+  if (orders.length === 0) {
+    ordersList.innerHTML = '<p class="cart-empty">אין הזמנות בחשבון הזה.</p>';
+    return;
+  }
+
+  const { data: appeals, error: appealsError } = await client
+    .from("payment_appeals")
+    .select("order_id,status");
+  if (appealsError) {
+    console.error("Could not load Jarmas payment appeals.", appealsError);
+    ordersList.innerHTML = '<p class="rating-notice">לא ניתן לטעון סטטוס ערעורים כרגע.</p>';
+    return;
+  }
+  const appealByOrder = new Map(appeals.map((appeal) => [appeal.order_id, appeal.status]));
+  ordersList.innerHTML = orders.map((order) => {
+    const appealStatus = appealByOrder.get(order.id);
+    const canAppeal = order.order_type === "service" &&
+      order.payment_status === "paid" &&
+      !appealStatus;
+    const appealText = appealStatus === "open"
+      ? "הערעור בטיפול ידני של Jarmas."
+      : appealStatus
+        ? "הערעור טופל."
+        : "";
+    return `
+      <article class="order-card">
+        <strong>${order.order_type === "service" ? "שירות מקצועי" : "רכישת מוצר"} · ${new Intl.NumberFormat("he-IL", { style: "currency", currency: "ILS" }).format(order.amount_agorot / 100)}</strong>
+        <span>מספר הזמנה: ${escapeHTML(order.id.slice(0, 8))}</span>
+        <span>סטטוס תשלום: ${escapeHTML(order.payment_status)}${order.service_status ? ` · סטטוס שירות: ${escapeHTML(order.service_status)}` : ""}</span>
+        ${appealText ? `<p>${escapeHTML(appealText)}</p>` : ""}
+        ${canAppeal ? `
+          <form class="appeal-form" data-order-id="${escapeHTML(order.id)}">
+            <label class="form-field">בקשת ערעור על תשלום
+              <textarea name="reason" minlength="10" maxlength="2000" rows="3" required placeholder="תארו מה לא הושלם כמצופה"></textarea>
+            </label>
+            <p class="appeal-message" role="status" aria-live="polite"></p>
+            <button class="text-button" type="submit">שליחת ערעור לבדיקה ידנית</button>
+          </form>` : ""}
+      </article>
+    `;
+  }).join("");
+}
+
+async function submitReview(form) {
+  const panel = form.closest("[data-rating-panel]");
+  const message = form.querySelector(".rating-message");
+  const formData = new FormData(form);
+  const rating = Number(formData.get("rating"));
+  const { error } = await client.functions.invoke("submit-review", {
+    body: {
+      orderId: formData.get("orderId"),
+      targetType: panel.dataset.ratingTargetType,
+      targetId: panel.dataset.ratingTargetId,
+      rating,
+    },
+  });
+  if (error) {
+    message.textContent = error.message || "לא ניתן לשלוח את הדירוג.";
+    return;
+  }
+  message.textContent = "הדירוג המאומת נשמר.";
+  await loadRatingSummaries();
+  await renderRatingForms();
+}
+
+async function submitAppeal(form) {
+  const message = form.querySelector(".appeal-message");
+  const data = new FormData(form);
+  const { error } = await client.functions.invoke("appeal-order", {
+    body: { orderId: form.dataset.orderId, reason: data.get("reason") },
+  });
+  if (error) {
+    message.textContent = error.message || "לא ניתן לשלוח את הערעור.";
+    return;
+  }
+  message.textContent = "הערעור נשלח לבדיקה ידנית. לא בוצע החזר אוטומטי.";
+  await loadOrders();
+}
+
+async function initialize() {
+  if (!config?.url || !config?.anonKey) {
+    setRatingSummaries("דירוגים מאומתים יופיעו לאחר חיבור Supabase.");
+    document.querySelectorAll("[data-rating-form-slot]").forEach((slot) => {
+      slot.innerHTML = '<p class="rating-notice">שליחת דירוג תתאפשר לאחר חיבור Supabase, אימות תשלום והזמנה מאומתת.</p>';
+    });
+    showAccountMessage("יש להגדיר פרויקט Supabase לפני הפעלת חשבונות ודירוגים.");
+    accountForm.querySelectorAll("input, button").forEach((control) => {
+      control.disabled = true;
+    });
+    return;
+  }
+
+  try {
+    const { createClient } = await import("https://esm.sh/@supabase/supabase-js@2");
+    client = createClient(config.url, config.anonKey);
+  } catch (error) {
+    console.error("Could not load the Supabase client.", error);
+    setRatingSummaries("לא ניתן לטעון את שירות הדירוגים.");
+    showAccountMessage("לא ניתן לטעון את שירות Supabase. בדקו את הגדרת הפרויקט.");
+    accountForm.querySelectorAll("input, button").forEach((control) => {
+      control.disabled = true;
+    });
+    return;
+  }
+
+  backendReady = true;
+  const { data } = await client.auth.getSession();
+  currentUser = data.session?.user || null;
+  updateAccountControls();
+  await loadRatingSummaries();
+  await renderRatingForms();
+
+  client.auth.onAuthStateChange((_event, session) => {
+    currentUser = session?.user || null;
+    updateAccountControls();
+    void loadRatingSummaries();
+    void renderRatingForms();
+  });
+}
+
+function updateAccountControls() {
+  document.querySelector("#account-title").textContent = currentUser
+    ? `מחוברים כ־${currentUser.email}`
+    : "התחברות";
+  accountForm.elements.password.required = !currentUser;
+  accountForm.querySelector(".account-password-field").hidden = Boolean(currentUser);
+  accountForm.querySelector(".account-email-field").hidden = Boolean(currentUser);
+  accountForm.querySelector('button[type="submit"]').hidden = Boolean(currentUser);
+  document.querySelector("#account-signup").hidden = Boolean(currentUser);
+  document.querySelector("#account-signout").hidden = !currentUser;
+  document.querySelector("#orders-button").hidden = !currentUser;
+  accountButton.textContent = currentUser ? "החשבון שלי" : "התחברות";
+}
+
+accountButton.addEventListener("click", () => accountDialog.showModal());
+document.querySelector(".account-close").addEventListener("click", () => accountDialog.close());
+accountDialog.addEventListener("click", (event) => {
+  if (event.target === accountDialog) accountDialog.close();
+});
+document.querySelector("#orders-button").addEventListener("click", async () => {
+  await loadOrders();
+  ordersDialog.showModal();
+});
+document.querySelector(".orders-close").addEventListener("click", () => ordersDialog.close());
+ordersDialog.addEventListener("click", (event) => {
+  if (event.target === ordersDialog) ordersDialog.close();
+});
+
+accountForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (!client || currentUser) return;
+  const formData = new FormData(accountForm);
+  const { error } = await client.auth.signInWithPassword({
+    email: String(formData.get("email")),
+    password: String(formData.get("password")),
+  });
+  showAccountMessage(error ? error.message : "התחברתם בהצלחה.", !error);
+});
+
+document.querySelector("#account-signup").addEventListener("click", async () => {
+  if (!client) return;
+  const formData = new FormData(accountForm);
+  const { error } = await client.auth.signUp({
+    email: String(formData.get("email") || ""),
+    password: String(formData.get("password") || ""),
+  });
+  showAccountMessage(error ? error.message : "בדקו את האימייל לאישור פתיחת החשבון.", !error);
+});
+
+document.querySelector("#account-signout").addEventListener("click", async () => {
+  if (!client) return;
+  const { error } = await client.auth.signOut();
+  showAccountMessage(error ? error.message : "התנתקתם מהחשבון.", !error);
+});
+
+detailContent.addEventListener("submit", async (event) => {
+  const form = event.target.closest(".verified-rating-form");
+  if (!form) return;
+  event.preventDefault();
+  await submitReview(form);
+});
+
+ordersList.addEventListener("submit", async (event) => {
+  const form = event.target.closest(".appeal-form");
+  if (!form) return;
+  event.preventDefault();
+  await submitAppeal(form);
+});
+
+window.addEventListener("jarmas:details-opened", () => {
+  void loadRatingSummaries();
+  void renderRatingForms();
+});
+window.addEventListener("jarmas:ratings-render", () => {
+  void loadRatingSummaries();
+});
+
+initialize();

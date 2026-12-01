@@ -48,7 +48,6 @@ const sampleListings = [
     price: 39,
     description: "כבל USB-C braided באורך 3 מטר, תומך בטעינה מהירה ובהעברת נתונים. מותאם למכשירי אנדרואיד.",
     phone: "",
-    photo: "https://images.unsplash.com/photo-1572721546624-05bf65ad7679?auto=format&fit=crop&w=900&h=900&q=85",
     categoryPhoto: sampleProductImage("#f1e4d7", '<path d="M158 352c12-105 93-164 180-115 79 44 14 153 94 174 38 10 69-9 83-42" fill="none" stroke="#293b3c" stroke-width="24" stroke-linecap="round"/><rect x="118" y="316" width="70" height="84" rx="14" fill="#455b5c"/><rect x="103" y="338" width="22" height="40" rx="5" fill="#d5aa72"/><rect x="492" y="334" width="64" height="72" rx="14" fill="#455b5c"/><rect x="545" y="349" width="27" height="42" rx="6" fill="#d5aa72"/>'),
     sample: true,
   },
@@ -60,7 +59,6 @@ const sampleListings = [
     price: 49,
     description: "כבל Lightning עם חיבור יציב לטעינה וסנכרון. אורך 1 מטר, מתאים לאייפון ולשימוש יומיומי.",
     phone: "",
-    photo: "https://images.unsplash.com/photo-1572721546624-05bf65ad7679?auto=format&fit=crop&w=900&h=900&q=85",
     categoryPhoto: sampleProductImage("#f1e4d7", '<path d="M158 352c12-105 93-164 180-115 79 44 14 153 94 174 38 10 69-9 83-42" fill="none" stroke="#293b3c" stroke-width="24" stroke-linecap="round"/>'),
     sample: true,
   },
@@ -72,8 +70,7 @@ const sampleListings = [
     price: 59,
     description: "כבל HDMI גרסה 2.0 באורך 2 מטר לתמונת 4K ו־HDR בין טלוויזיה, מחשב או קונסולת משחק.",
     phone: "",
-    photo: "https://images.unsplash.com/photo-1557432397-a7b7a1edcd7b?auto=format&fit=crop&w=900&h=900&q=85",
-    categoryPhoto: sampleProductImage("#eee7e0", '<path d="M120 300h400v40H120zM170 340v58h300v-58" fill="#455b5c"/>'),
+    categoryPhoto: sampleProductImage("#eee7e0", '<path d="M180 250c35-60 85-60 120 0l40 70c35 60 85 60 120 0" fill="none" stroke="#293b3c" stroke-width="25" stroke-linecap="round"/><path d="M178 250h-48v-58h48zm302 70h48v58h-48z" fill="#455b5c"/><path d="M142 205h24m-24 17h24m-24 17h24m338 71h24m-24 17h24m-24 17h24" stroke="#d5aa72" stroke-width="5"/>'),
     sample: true,
   },
   {
@@ -84,7 +81,6 @@ const sampleListings = [
     price: 32,
     description: "חבילת 8 סוללות Energizer AA למגוון מכשירים ביתיים: שלטים, שעונים, משחקים ופנסים.",
     phone: "",
-    photo: "https://images.unsplash.com/photo-1591964006776-90b32e88f5ec?auto=format&fit=crop&w=900&h=900&q=85",
     categoryPhoto: sampleProductImage("#e9e9d8", '<g transform="rotate(-13 320 320)"><rect x="183" y="162" width="112" height="315" rx="24" fill="#d4d8c8"/><rect x="183" y="162" width="112" height="48" rx="20" fill="#a8b09f"/><rect x="207" y="146" width="64" height="22" rx="7" fill="#818b7e"/><rect x="345" y="162" width="112" height="315" rx="24" fill="#d4d8c8"/><rect x="345" y="162" width="112" height="48" rx="20" fill="#a8b09f"/><rect x="369" y="146" width="64" height="22" rx="7" fill="#818b7e"/><rect x="202" y="270" width="74" height="96" rx="9" fill="#c56c3b"/><rect x="364" y="270" width="74" height="96" rx="9" fill="#c56c3b"/></g>'),
     sample: true,
   },
@@ -96,7 +92,6 @@ const sampleListings = [
     price: 25,
     description: "חבילת 5 סוללות ליתיום 2032 למשקלים, שעונים, שלטים ושלטי רכב.",
     phone: "",
-    photo: "https://images.unsplash.com/photo-1591964006776-90b32e88f5ec?auto=format&fit=crop&w=900&h=900&q=85",
     categoryPhoto: sampleProductImage("#e9e9d8", '<g><circle cx="320" cy="320" r="155" fill="#c56c3b"/><circle cx="320" cy="320" r="105" fill="#f1eadc"/><text x="320" y="340" text-anchor="middle" font-size="54" fill="#455b5c">CR2032</text></g>'),
     sample: true,
   },
@@ -108,7 +103,6 @@ const sampleListings = [
     price: 28,
     description: "חבילת 8 סוללות AAA אלקליין, מתאימות לשלטים, עכברים אלחוטיים ומכשירי בית.",
     phone: "",
-    photo: "https://images.unsplash.com/photo-1591964006776-90b32e88f5ec?auto=format&fit=crop&w=900&h=900&q=85",
     categoryPhoto: sampleProductImage("#e9e9d8", '<g><rect x="155" y="220" width="330" height="200" rx="28" fill="#faf8ef"/><text x="320" y="335" text-anchor="middle" font-size="70" fill="#455b5c">AAA</text></g>'),
     sample: true,
   },
@@ -120,7 +114,6 @@ const sampleListings = [
     price: 69,
     description: "שלט אוניברסלי חדש לטלוויזיות Samsung ו-LG, כולל כפתורי Smart TV, מקורות וערוצים.",
     phone: "",
-    photo: "https://images.unsplash.com/photo-1776107463916-082a1ed448aa?auto=format&fit=crop&w=900&h=900&q=85",
     categoryPhoto: sampleProductImage("#eee9e4", '<g transform="rotate(10 320 320)"><rect x="230" y="92" width="180" height="456" rx="76" fill="#252a31"/><circle cx="320" cy="167" r="24" fill="#c85d48"/><circle cx="275" cy="222" r="17" fill="#8496a7"/><circle cx="320" cy="222" r="17" fill="#8496a7"/><circle cx="365" cy="222" r="17" fill="#8496a7"/><circle cx="275" cy="279" r="17" fill="#d0d2d2"/><circle cx="320" cy="279" r="17" fill="#d0d2d2"/><circle cx="365" cy="279" r="17" fill="#d0d2d2"/><circle cx="275" cy="336" r="17" fill="#d0d2d2"/><circle cx="320" cy="336" r="17" fill="#d0d2d2"/><circle cx="365" cy="336" r="17" fill="#d0d2d2"/><circle cx="275" cy="393" r="17" fill="#d0d2d2"/><circle cx="320" cy="393" r="17" fill="#d0d2d2"/><circle cx="365" cy="393" r="17" fill="#d0d2d2"/><rect x="276" y="447" width="88" height="18" rx="9" fill="#8496a7"/></g>'),
     sample: true,
   },
@@ -132,7 +125,6 @@ const sampleListings = [
     price: 89,
     description: "שלט חלופי למזגן אלקטרה, כולל מצב Auto, קירור, חימום ומהירות מאוורר.",
     phone: "",
-    photo: "https://images.unsplash.com/photo-1776107463916-082a1ed448aa?auto=format&fit=crop&w=900&h=900&q=85",
     categoryPhoto: sampleProductImage("#f0eee8", '<rect x="235" y="85" width="170" height="470" rx="56" fill="#fdfdf8" stroke="#455b5c" stroke-width="18"/><rect x="270" y="145" width="100" height="70" rx="8" fill="#b7cbd0"/>'),
     sample: true,
   },
@@ -144,8 +136,7 @@ const sampleListings = [
     price: 129,
     description: "שלט חלופי לתלויזיות חכמות עם עכבר קטן, מקלדת קלט ותקשורת אינפרא־אדום.",
     phone: "",
-    photo: "https://images.unsplash.com/photo-1776107463916-082a1ed448aa?auto=format&fit=crop&w=900&h=900&q=85",
-    categoryPhoto: sampleProductImage("#eee9e4", '<g><rect x="230" y="92" width="180" height="456" rx="76" fill="#252a31"/><circle cx="320" cy="180" r="45" fill="#8496a7"/></g>'),
+    categoryPhoto: sampleProductImage("#eee9e4", '<g><rect x="230" y="92" width="180" height="456" rx="76" fill="#252a31"/><rect x="270" y="132" width="100" height="55" rx="8" fill="#b7cbd0"/><rect x="278" y="205" width="84" height="58" rx="13" fill="#414952"/><circle cx="320" cy="234" r="12" fill="#8496a7"/><g fill="#d0d2d2"><rect x="262" y="290" width="35" height="17" rx="7"/><rect x="303" y="290" width="35" height="17" rx="7"/><rect x="344" y="290" width="35" height="17" rx="7"/><rect x="262" y="318" width="35" height="17" rx="7"/><rect x="303" y="318" width="35" height="17" rx="7"/><rect x="344" y="318" width="35" height="17" rx="7"/><rect x="262" y="346" width="35" height="17" rx="7"/><rect x="303" y="346" width="35" height="17" rx="7"/><rect x="344" y="346" width="35" height="17" rx="7"/><rect x="280" y="388" width="80" height="18" rx="9"/></g></g>'),
     sample: true,
   },
   {
@@ -156,7 +147,6 @@ const sampleListings = [
     price: 79,
     description: "מטען קיר 25W עם טעינה מהירה ומוצא USB-C. מתאים לסמסונג ולמכשירים תואמים.",
     phone: "",
-    photo: "https://images.unsplash.com/photo-1583863788434-e58a36330cf0?auto=format&fit=crop&w=900&h=900&q=85",
     categoryPhoto: sampleProductImage("#f0ece5", '<g transform="rotate(-9 320 320)"><rect x="208" y="178" width="224" height="270" rx="34" fill="#faf8ef"/><rect x="250" y="220" width="140" height="130" rx="20" fill="#d9e1d9"/><rect x="283" y="250" width="74" height="74" rx="14" fill="#fff"/><rect x="248" y="441" width="30" height="100" rx="7" fill="#8a9290"/><rect x="361" y="441" width="30" height="100" rx="7" fill="#8a9290"/><path d="M320 350v55c0 52 73 47 73 6" fill="none" stroke="#455b5c" stroke-width="14" stroke-linecap="round"/><rect x="382" y="392" width="29" height="45" rx="7" fill="#455b5c"/></g>'),
     sample: true,
   },
@@ -168,7 +158,6 @@ const sampleListings = [
     price: 55,
     description: "מטען לרכב עם שני חיבורים USB-C ו-USB-A לטעינת שני מכשירים בו־זמנית.",
     phone: "",
-    photo: "https://images.unsplash.com/photo-1583863788434-e58a36330cf0?auto=format&fit=crop&w=900&h=900&q=85",
     categoryPhoto: sampleProductImage("#f0ece5", '<rect x="190" y="205" width="260" height="240" rx="38" fill="#293b3c"/><rect x="230" y="250" width="180" height="150" rx="22" fill="#faf8ef"/>'),
     sample: true,
   },
@@ -180,7 +169,6 @@ const sampleListings = [
     price: 119,
     description: "משטח טעינה אלחוטי מגנטי לאייפון בקצב 15W, עם פלט USB-C וממשק שולחני קומפקטי.",
     phone: "",
-    photo: "https://images.unsplash.com/photo-1583863788434-e58a36330cf0?auto=format&fit=crop&w=900&h=900&q=85",
     categoryPhoto: sampleProductImage("#f0ece5", '<circle cx="320" cy="320" r="180" fill="#faf8ef" stroke="#455b5c" stroke-width="24"/><circle cx="320" cy="320" r="115" fill="#dce5df"/>'),
     sample: true,
   },
@@ -192,7 +180,6 @@ const sampleListings = [
     price: 69,
     description: "מתאם חשמל 12V במתח משתנה עם ראשי מתאמים למצלמות, פסי לד ומכשירי בית.",
     phone: "",
-    photo: "https://images.unsplash.com/photo-1583863788434-e58a36330cf0?auto=format&fit=crop&w=900&h=900&q=85",
     categoryPhoto: sampleProductImage("#eadfd5", '<rect x="190" y="200" width="260" height="230" rx="30" fill="#455b5c"/><path d="M320 430v78" stroke="#455b5c" stroke-width="22"/>'),
     sample: true,
   },
@@ -204,7 +191,6 @@ const sampleListings = [
     price: 39,
     description: "מפצל USB 4 יציאות לשולחן עבודה, מתאים לעכברים, מקלדות, כוננים ודיסקים ניידים.",
     phone: "",
-    photo: "https://images.unsplash.com/photo-1557432397-a7b7a1edcd7b?auto=format&fit=crop&w=900&h=900&q=85",
     categoryPhoto: sampleProductImage("#e9e2da", '<rect x="130" y="250" width="380" height="140" rx="30" fill="#455b5c"/><g fill="#d5aa72"><rect x="170" y="310" width="40" height="20"/><rect x="250" y="310" width="40" height="20"/><rect x="330" y="310" width="40" height="20"/><rect x="410" y="310" width="40" height="20"/></g>'),
     sample: true,
   },
@@ -216,11 +202,10 @@ const sampleListings = [
     price: 149,
     description: "מגבר אות לבית לסיוע במתים עם קליטה חלשה, עם התקנה פשוטה באמצעות אפליקציה.",
     phone: "",
-    photo: "https://images.unsplash.com/photo-1557432397-a7b7a1edcd7b?auto=format&fit=crop&w=900&h=900&q=85",
     categoryPhoto: sampleProductImage("#e9e2da", '<rect x="210" y="260" width="220" height="160" rx="24" fill="#faf8ef"/><circle cx="320" cy="340" r="35" fill="#455b5c"/><path d="M250 230c45-45 95-45 140 0M220 190c70-70 130-70 200 0" fill="none" stroke="#455b5c" stroke-width="18"/>'),
     sample: true,
   },
-];
+].map((listing) => ({ ...listing, photo: listing.categoryPhoto }));
 
 const storageKey = "fixgo-professionals";
 const listingsStorageKey = "fixgo-listings";
@@ -527,12 +512,14 @@ function renderProfessionals() {
             <span class="professional-name">${escapeHTML(professional.name)}${sample ? '<span class="sample-label">דוגמה</span>' : ""}</span>
             <span class="professional-category">${escapeHTML(categories[professional.category])}</span>
             <span class="professional-city"><span aria-hidden="true">⌖</span>${escapeHTML(professional.city)}</span>
+            <span class="rating-summary" data-rating-summary data-rating-target-type="professional" data-rating-target-id="${escapeHTML(professional.id)}">דירוגים מאומתים יוצגו לאחר חיבור</span>
           </span>
           <span class="card-open-hint">לפרטים <span aria-hidden="true">↖</span></span>
         </button>
       </article>
     `;
   }).join("");
+  window.dispatchEvent(new CustomEvent("jarmas:ratings-render"));
   document.querySelector("#empty-state").hidden = visible.length > 0;
   document.querySelector("#results-count").textContent = `${visible.length} ${visible.length === 1 ? "בעל/ת מקצוע" : "בעלי ובעלות מקצוע"}`;
 }
@@ -540,6 +527,17 @@ function renderProfessionals() {
 function openDetail(content) {
   detailContent.innerHTML = content;
   detailDialog.showModal();
+  window.dispatchEvent(new CustomEvent("jarmas:details-opened"));
+}
+
+function ratingPanel(targetType, targetId) {
+  return `
+    <section class="rating-panel" data-rating-panel data-rating-target-type="${escapeHTML(targetType)}" data-rating-target-id="${escapeHTML(targetId)}">
+      <h3>דירוג לקוחות</h3>
+      <div class="rating-summary" data-rating-summary data-rating-target-type="${escapeHTML(targetType)}" data-rating-target-id="${escapeHTML(targetId)}">דירוגים מאומתים יוצגו לאחר חיבור</div>
+      <div class="rating-form-slot" data-rating-form-slot></div>
+    </section>
+  `;
 }
 
 function showProfessionalDetails(professional) {
@@ -557,6 +555,7 @@ function showProfessionalDetails(professional) {
         <p class="detail-location"><span aria-hidden="true">⌖</span>${escapeHTML(professional.city)}</p>
         <p class="detail-description">${escapeHTML(professional.description)}</p>
         <div class="card-services">${professional.services.map((service) => `<span class="service-tag">${escapeHTML(service)}</span>`).join("")}</div>
+        ${ratingPanel("professional", professional.id)}
         ${contact}
       </div>
     </div>
@@ -579,6 +578,7 @@ function showListingDetails(listing) {
         <h2 id="detail-title">${escapeHTML(listing.title)}</h2>
         <strong class="detail-price">${new Intl.NumberFormat("he-IL", { style: "currency", currency: "ILS" }).format(listing.price)}</strong>
         <p class="detail-description">${escapeHTML(listing.description)}</p>
+        ${ratingPanel("product", listing.id)}
         <button class="detail-cart-button" type="button" data-add-to-cart="${escapeHTML(listing.id)}"><span aria-hidden="true">🛒</span> הוספה לעגלה</button>
         ${contact}
       </div>
@@ -757,6 +757,9 @@ function renderListings() {
         </span>
         <span class="card-open-hint">לפרטים <span aria-hidden="true">↖</span></span>
       </button>
+      <div class="listing-rating">
+        <span class="rating-summary" data-rating-summary data-rating-target-type="product" data-rating-target-id="${escapeHTML(listing.id)}">דירוגים מאומתים יוצגו לאחר חיבור</span>
+      </div>
       <div class="listing-actions">
         <button type="button" class="listing-buy-button" data-add-to-cart="${escapeHTML(listing.id)}">הוספה לעגלה</button>
         ${listing.sample ? "" : `
@@ -765,6 +768,7 @@ function renderListings() {
       </div>
     </article>
   `).join("");
+  window.dispatchEvent(new CustomEvent("jarmas:ratings-render"));
   const emptyState = document.querySelector("#listing-empty-state");
   emptyState.hidden = visibleListings.length > 0;
   document.querySelector("#listing-count").textContent = `${visibleListings.length} ${visibleListings.length === 1 ? "מוצר" : "מוצרים"}`;
