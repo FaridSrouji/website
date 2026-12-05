@@ -305,6 +305,7 @@ let selectedProductType = null;
 let toastTimeout;
 
 function setActiveView(view) {
+  document.querySelector("#professionals-hero").hidden = view !== "professionals";
   document.querySelector("#marketplace-hero").hidden = view !== "marketplace";
   for (const button of viewSwitchButtons) {
     const isActive = button.dataset.view === view;
