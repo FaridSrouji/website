@@ -88,51 +88,6 @@
         </div>
       </section>
 
-      <section class="publish-section" id="publish" aria-label="פרסום וניהול פרופיל בעל מקצוע" data-view-section="professionals" hidden>
-        <div class="catalog-access-message" id="professional-account-required">
-          <p>כדי ליצור או לנהל פרופיל, התחברו לחשבון בעל/ת מקצוע.</p>
-          <button class="text-button" type="button" data-open-account-professional>התחברות או הרשמה</button>
-        </div>
-        <form class="publish-form" id="publish-form" hidden>
-          <div class="form-heading">
-            <div><span class="eyebrow">מתחילים כאן</span><h3>פרסום בעל מקצוע</h3></div>
-            <span class="form-step">01 / 01</span>
-          </div>
-          <div class="form-grid">
-            <label class="form-field">שם מלא
-              <input name="name" type="text" maxlength="60" autocomplete="name" placeholder="איך קוראים לכם?" required />
-            </label>
-            <label class="form-field">תחום השירות
-              <select name="category" required>
-                <option value="" disabled selected>בחרו תחום</option>
-                <option value="plumbing">אינסטלציה</option>
-                <option value="electrical">חשמל</option>
-                <option value="painting">צביעה</option>
-                <option value="handyman">הנדימן ותיקונים</option>
-                <option value="carpentry">נגרות</option>
-                <option value="cleaning">ניקיון</option>
-                <option value="air-conditioning">מיזוג אוויר</option>
-              </select>
-            </label>
-            <label class="form-field">עיר או אזור
-              <input name="city" type="text" maxlength="50" autocomplete="address-level2" placeholder="לדוגמה: תל אביב" required />
-            </label>
-            <label class="form-field">מספר טלפון
-              <input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="050-123-4567" pattern="(0[23489]-?[0-9]{3}-?[0-9]{4}|0[57][0-9]-?[0-9]{3}-?[0-9]{4})" title="יש להזין מספר טלפון ישראלי תקין, נייד או קווי" required />
-            </label>
-            <label class="form-field form-field-wide">כמה מילים על השירות שלכם
-              <textarea name="description" rows="3" maxlength="240" placeholder="באילו עבודות אתם מתמחים? מה כדאי ללקוחות לדעת?" required></textarea>
-            </label>
-            <label class="form-field form-field-wide photo-field">תמונת פרופיל <span class="field-hint">JPEG, PNG או WebP · עד 8MB</span>
-              <input class="photo-input" name="photo" type="file" accept="image/jpeg,image/png,image/webp" required />
-            </label>
-          </div>
-          <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
-          <button class="publish-button" type="submit">פרסום הפרופיל <span aria-hidden="true">←</span></button>
-          <p class="privacy-note">הפרופיל נשמר בחשבון בעל/ת המקצוע בקטלוג המשותף. אל תעלו מידע אישי רגיש.</p>
-        </form>
-      </section>
-
       <section class="hero marketplace-hero" id="marketplace-hero" hidden>
         <div class="hero-content">
           <span class="eyebrow"><span class="eyebrow-dot"></span> קונים ומוכרים מוצרים לבית</span>
@@ -178,6 +133,51 @@
             </div>
           </section>
         </div>
+      </section>
+
+      <section class="publish-section" id="publish" aria-label="פרסום וניהול פרופיל בעל מקצוע" data-view-section="professionals" hidden>
+        <div class="catalog-access-message" id="professional-account-required">
+          <p>כדי ליצור או לנהל פרופיל, התחברו לחשבון בעל/ת מקצוע.</p>
+          <button class="text-button" type="button" data-open-account-professional>התחברות או הרשמה</button>
+        </div>
+        <form class="publish-form" id="publish-form" hidden>
+          <div class="form-heading">
+            <div><span class="eyebrow">מתחילים כאן</span><h3>פרסום בעל מקצוע</h3></div>
+            <span class="form-step">01 / 01</span>
+          </div>
+          <div class="form-grid">
+            <label class="form-field">שם מלא
+              <input name="name" type="text" maxlength="60" autocomplete="name" placeholder="איך קוראים לכם?" required />
+            </label>
+            <label class="form-field">תחום השירות
+              <select name="category" required>
+                <option value="" disabled selected>בחרו תחום</option>
+                <option value="plumbing">אינסטלציה</option>
+                <option value="electrical">חשמל</option>
+                <option value="painting">צביעה</option>
+                <option value="handyman">הנדימן ותיקונים</option>
+                <option value="carpentry">נגרות</option>
+                <option value="cleaning">ניקיון</option>
+                <option value="air-conditioning">מיזוג אוויר</option>
+              </select>
+            </label>
+            <label class="form-field">עיר או אזור
+              <input name="city" type="text" maxlength="50" autocomplete="address-level2" placeholder="לדוגמה: תל אביב" required />
+            </label>
+            <label class="form-field">מספר טלפון
+              <input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="050-123-4567" pattern="(0[23489]-?[0-9]{3}-?[0-9]{4}|0[57][0-9]-?[0-9]{3}-?[0-9]{4})" title="יש להזין מספר טלפון ישראלי תקין, נייד או קווי" required />
+            </label>
+            <label class="form-field form-field-wide">כמה מילים על השירות שלכם
+              <textarea name="description" rows="3" maxlength="240" placeholder="באילו עבודות אתם מתמחים? מה כדאי ללקוחות לדעת?" required></textarea>
+            </label>
+            <label class="form-field form-field-wide photo-field">תמונת פרופיל <span class="field-hint">JPEG, PNG או WebP · עד 8MB</span>
+              <input class="photo-input" name="photo" type="file" accept="image/jpeg,image/png,image/webp" required />
+            </label>
+          </div>
+          <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+          <button class="publish-button" type="submit">פרסום הפרופיל <span aria-hidden="true">←</span></button>
+          <p class="privacy-note">הפרופיל נשמר בחשבון בעל/ת המקצוע בקטלוג המשותף. אל תעלו מידע אישי רגיש.</p>
+        </form>
       </section>
 
       <section class="marketplace-section" id="marketplace" aria-labelledby="marketplace-title" hidden>
