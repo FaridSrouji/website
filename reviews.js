@@ -182,8 +182,18 @@ function showAccountMessage(message, isSuccess = false) {
   accountMessage.classList.toggle("success", isSuccess);
 }
 
+function renderDemoRating(summary) {
+  const rawRating = summary.dataset.demoRating;
+  const rating = Number(rawRating);
+  if (!rawRating || !Number.isFinite(rating) || rating < 0 || rating > 5) return false;
+  const stars = "★".repeat(Math.round(rating)) + "☆".repeat(5 - Math.round(rating));
+  summary.innerHTML = `<span class="rating-stars" aria-label="דירוג הדגמה: ${rating} מתוך 5">${stars}</span><strong>${rating.toFixed(1)} / 5</strong><span class="rating-demo-label">דוגמה</span>`;
+  return true;
+}
+
 function setRatingSummaries(message) {
   for (const summary of document.querySelectorAll("[data-rating-summary]")) {
+    if (renderDemoRating(summary)) continue;
     summary.innerHTML = `<span class="rating-stars" aria-hidden="true">☆☆☆☆☆</span><strong>${message}</strong>`;
   }
 }
@@ -206,6 +216,7 @@ async function loadRatingSummaries() {
     const key = `${summary.dataset.ratingTargetType}:${summary.dataset.ratingTargetId}`;
     const result = summaries.get(key);
     if (!result) {
+      if (renderDemoRating(summary)) continue;
       summary.innerHTML = '<span class="rating-stars" aria-label="אין דירוגים">☆☆☆☆☆</span><strong>ללא דירוגים</strong>';
       continue;
     }

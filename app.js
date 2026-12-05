@@ -214,6 +214,7 @@ const sampleProfessionals = [
     description: "תיקון נזילות, פתיחת סתימות והתקנת ברזים. שירות אדיב והגעה בתיאום.",
     services: ["תיקוני צנרת", "ברזים", "פתיחת סתימות"],
     photo: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=900&h=900&q=85",
+    demoRating: 4.8,
     sample: true,
   },
   {
@@ -225,6 +226,7 @@ const sampleProfessionals = [
     description: "צביעת דירות וחדרים, תיקוני קירות ועבודה נקייה ומדויקת.",
     services: ["צביעת דירות", "תיקוני קיר", "צביעת חדרים"],
     photo: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=900&h=900&q=85",
+    demoRating: 4.6,
     sample: true,
   },
   {
@@ -236,6 +238,7 @@ const sampleProfessionals = [
     description: "התקנות ותיקוני חשמל לבית, גופי תאורה ושקעים. רישיון בתוקף.",
     services: ["תיקוני חשמל", "גופי תאורה", "שקעים"],
     photo: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=900&h=900&q=85",
+    demoRating: 4.9,
     sample: true,
   },
   {
@@ -247,6 +250,7 @@ const sampleProfessionals = [
     description: "תליית מדפים, הרכבת רהיטים ותיקונים קטנים בבית. מגיעה עם כל הכלים.",
     services: ["הרכבת רהיטים", "תליית מדפים", "תיקונים"],
     photo: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=900&h=900&q=85",
+    demoRating: 4.7,
     sample: true,
   },
   {
@@ -258,6 +262,7 @@ const sampleProfessionals = [
     description: "תיקוני נגרות בבית, חידוש דלתות, התקנת פרזול ופתרונות אחסון.",
     services: ["תיקוני נגרות", "דלתות", "פרזול"],
     photo: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=900&h=900&q=85",
+    demoRating: 4.5,
     sample: true,
   },
   {
@@ -269,6 +274,7 @@ const sampleProfessionals = [
     description: "ניקוי מזגנים, תחזוקה שוטפת ואיתור תקלות לפני הקיץ.",
     services: ["ניקוי מזגנים", "תחזוקה", "איתור תקלות"],
     photo: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=900&h=900&q=85",
+    demoRating: 4.8,
     sample: true,
   },
 ];
@@ -407,13 +413,17 @@ function renderProfessionals() {
   const visible = getVisibleProfessionals();
   grid.innerHTML = visible.map((professional) => {
     const sample = sampleIds.has(professional.id);
+    const demoRating = sample ? professional.demoRating : null;
+    const roundedDemoRating = Number.isFinite(demoRating) ? Math.round(demoRating) : 0;
+    const initialRating = Number.isFinite(demoRating)
+      ? `<span class="rating-stars" aria-label="דירוג הדגמה: ${demoRating} מתוך 5">${"★".repeat(roundedDemoRating)}${"☆".repeat(5 - roundedDemoRating)}</span><strong>${demoRating.toFixed(1)} / 5</strong><span class="rating-demo-label">דוגמה</span>`
+      : '<span class="rating-stars" aria-label="אין דירוגים">☆☆☆☆☆</span><strong>ללא דירוגים</strong>';
     return `
       <article class="professional-card">
         <button class="professional-card-button" type="button" data-professional-id="${escapeHTML(professional.id)}" aria-label="לפרטים על ${escapeHTML(professional.name)}">
           <img class="professional-photo" src="${escapeHTML(professional.photo)}" alt="" loading="lazy" />
-          <span class="card-rating-badge" data-rating-summary data-rating-target-type="professional" data-rating-target-id="${escapeHTML(professional.id)}">
-            <span class="rating-stars" aria-label="אין דירוגים">☆☆☆☆☆</span>
-            <strong>ללא דירוגים</strong>
+          <span class="card-rating-badge" data-rating-summary data-rating-target-type="professional" data-rating-target-id="${escapeHTML(professional.id)}" data-demo-rating="${Number.isFinite(demoRating) ? demoRating : ""}">
+            ${initialRating}
           </span>
           <span class="professional-card-overlay">
             <span class="professional-name">${escapeHTML(professional.name)}${sample ? '<span class="sample-label">דוגמה</span>' : ""}</span>
@@ -436,12 +446,17 @@ function openDetail(content) {
   window.dispatchEvent(new CustomEvent("jarmas:details-opened"));
 }
 
-function ratingPanel(targetType, targetId) {
+function ratingPanel(targetType, targetId, demoRating = null) {
+  const hasDemoRating = Number.isFinite(demoRating);
+  const roundedRating = hasDemoRating ? Math.round(demoRating) : 0;
+  const summary = hasDemoRating
+    ? `<span class="rating-stars" aria-label="דירוג הדגמה: ${demoRating} מתוך 5">${"★".repeat(roundedRating)}${"☆".repeat(5 - roundedRating)}</span><strong>${demoRating.toFixed(1)} / 5</strong><span class="rating-demo-label">דוגמה בלבד</span>`
+    : '<span class="rating-stars" aria-label="אין דירוגים">☆☆☆☆☆</span><strong>דירוגים יוצגו לאחר חיבור</strong>';
   return `
     <section class="rating-panel" data-rating-panel data-rating-target-type="${escapeHTML(targetType)}" data-rating-target-id="${escapeHTML(targetId)}">
       <h3>דירוג לקוחות</h3>
-      <div class="rating-summary" data-rating-summary data-rating-target-type="${escapeHTML(targetType)}" data-rating-target-id="${escapeHTML(targetId)}">
-        <span class="rating-stars" aria-label="אין דירוגים">☆☆☆☆☆</span><strong>דירוגים יוצגו לאחר חיבור</strong>
+      <div class="rating-summary" data-rating-summary data-rating-target-type="${escapeHTML(targetType)}" data-rating-target-id="${escapeHTML(targetId)}" data-demo-rating="${hasDemoRating ? demoRating : ""}">
+        ${summary}
       </div>
       <div class="rating-form-slot" data-rating-form-slot></div>
     </section>
@@ -466,7 +481,7 @@ function showProfessionalDetails(professional) {
         <p class="detail-location"><span aria-hidden="true">⌖</span>${escapeHTML(professional.city)}</p>
         <p class="detail-description">${escapeHTML(professional.description)}</p>
         <div class="card-services">${professional.services.map((service) => `<span class="service-tag">${escapeHTML(service)}</span>`).join("")}</div>
-        ${ratingPanel("professional", professional.id)}
+        ${ratingPanel("professional", professional.id, sample ? professional.demoRating : null)}
         ${contact}
         ${canManage ? `
           <div class="profile-management-actions">

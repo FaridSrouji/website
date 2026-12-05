@@ -17,7 +17,7 @@
   <body>
     <header class="site-header">
       <a class="brand" href="index.html" aria-label="Jarmas — לדף הבית">
-        <span class="brand-mark" aria-hidden="true">J</span>
+        <span class="brand-mark" aria-hidden="true">🛠️</span>
         <span>J<span>armas</span></span>
       </a>
       <nav class="main-nav" aria-label="ניווט ראשי">
@@ -48,14 +48,62 @@
           <a class="primary-button" href="#professionals">מציאת בעל מקצוע <span aria-hidden="true">←</span></a>
           <div class="hero-trust"><span aria-hidden="true">✳</span> בחירה מקומית. קשר ישיר. הבית בידיים שלכם.</div>
         </div>
-        <div class="hero-art" aria-label="כלי עבודה לתיקונים בבית">
+        <div class="hero-art" aria-label="איור בית לשירותי תיקונים">
           <div class="hero-orbit orbit-one"></div>
           <div class="hero-orbit orbit-two"></div>
-          <div class="tool-emoji" aria-hidden="true">🛠️</div>
+          <div class="hero-home-emoji" aria-hidden="true">🏠</div>
           <div class="hero-sticker"><span>צריך תיקון?</span><strong>מתחילים כאן.</strong></div>
           <div class="hero-art-caption">תיקון קטן, שקט גדול.</div>
         </div>
         <div class="hero-index" aria-hidden="true"><span>01</span><i></i><span>מתקנים. חוזרים להרגיש בבית.</span></div>
+      </section>
+
+      <section class="directory-section" id="professionals" aria-labelledby="directory-title" hidden>
+        <div class="directory-heading">
+          <div>
+            <span class="eyebrow">אנשים טובים, עבודה טובה</span>
+            <h2 id="directory-title">בעלי מקצוע <span>באזור שלכם.</span></h2>
+            <p class="directory-intro">מצאו את האדם המתאים, ואז דברו ישירות.</p>
+          </div>
+          <span class="results-count" id="results-count" aria-live="polite"></span>
+        </div>
+        <form class="search-panel" id="search-form" role="search">
+          <label class="search-field">
+            <span class="field-icon" aria-hidden="true">⌕</span>
+            <span class="visually-hidden">חיפוש בעל מקצוע או שירות</span>
+            <input id="search-query" type="search" placeholder="מה צריך לתקן? למשל: ברז, צבע, חשמל" />
+          </label>
+          <label class="select-field">
+            <span class="visually-hidden">סוג השירות</span>
+            <select id="category-filter">
+              <option value="all">כל השירותים</option>
+              <option value="plumbing">אינסטלציה</option>
+              <option value="electrical">חשמל</option>
+              <option value="painting">צביעה</option>
+              <option value="handyman">הנדימן ותיקונים</option>
+              <option value="carpentry">נגרות</option>
+              <option value="cleaning">ניקיון</option>
+              <option value="air-conditioning">מיזוג אוויר</option>
+            </select>
+          </label>
+          <label class="search-field city-field">
+            <span class="field-icon location-icon" aria-hidden="true">⌖</span>
+            <span class="visually-hidden">עיר או אזור</span>
+            <input id="city-filter" type="search" placeholder="עיר או אזור" />
+          </label>
+          <button class="search-button" type="submit">חיפוש</button>
+        </form>
+
+        <div class="category-shortcuts" aria-label="קטגוריות שירות">
+          <button class="category-chip active" type="button" data-category="all">הכול</button>
+          <button class="category-chip" type="button" data-category="plumbing">אינסטלציה</button>
+          <button class="category-chip" type="button" data-category="electrical">חשמל</button>
+          <button class="category-chip" type="button" data-category="painting">צביעה</button>
+          <button class="category-chip" type="button" data-category="handyman">הנדימן</button>
+          <button class="category-chip" type="button" data-category="carpentry">נגרות</button>
+          <button class="category-chip" type="button" data-category="cleaning">ניקיון</button>
+          <button class="category-chip" type="button" data-category="air-conditioning">מיזוג אוויר</button>
+        </div>
       </section>
 
       <section class="publish-section" id="publish" aria-labelledby="publish-title" data-view-section="professionals" hidden>
@@ -264,59 +312,10 @@
         </div>
       </section>
 
-      <section class="directory-section" id="professionals" aria-labelledby="directory-title" hidden>
-        <div class="directory-heading">
-          <div>
-            <span class="eyebrow">אנשים טובים, עבודה טובה</span>
-            <h2 id="directory-title">בעלי מקצוע <span>באזור שלכם.</span></h2>
-            <p class="directory-intro">מצאו את האדם המתאים, ואז דברו ישירות.</p>
-          </div>
-          <span class="results-count" id="results-count" aria-live="polite"></span>
-        </div>
-        <form class="search-panel" id="search-form" role="search">
-          <label class="search-field">
-            <span class="field-icon" aria-hidden="true">⌕</span>
-            <span class="visually-hidden">חיפוש בעל מקצוע או שירות</span>
-            <input id="search-query" type="search" placeholder="מה צריך לתקן? למשל: ברז, צבע, חשמל" />
-          </label>
-          <label class="select-field">
-            <span class="visually-hidden">סוג השירות</span>
-            <select id="category-filter">
-              <option value="all">כל השירותים</option>
-              <option value="plumbing">אינסטלציה</option>
-              <option value="electrical">חשמל</option>
-              <option value="painting">צביעה</option>
-              <option value="handyman">הנדימן ותיקונים</option>
-              <option value="carpentry">נגרות</option>
-              <option value="cleaning">ניקיון</option>
-              <option value="air-conditioning">מיזוג אוויר</option>
-            </select>
-          </label>
-          <label class="search-field city-field">
-            <span class="field-icon location-icon" aria-hidden="true">⌖</span>
-            <span class="visually-hidden">עיר או אזור</span>
-            <input id="city-filter" type="search" placeholder="עיר או אזור" />
-          </label>
-          <button class="search-button" type="submit">חיפוש</button>
-        </form>
-
-        <div class="category-shortcuts" aria-label="קטגוריות שירות">
-          <button class="category-chip active" type="button" data-category="all">הכול</button>
-          <button class="category-chip" type="button" data-category="plumbing">אינסטלציה</button>
-          <button class="category-chip" type="button" data-category="electrical">חשמל</button>
-          <button class="category-chip" type="button" data-category="painting">צביעה</button>
-          <button class="category-chip" type="button" data-category="handyman">הנדימן</button>
-          <button class="category-chip" type="button" data-category="carpentry">נגרות</button>
-          <button class="category-chip" type="button" data-category="cleaning">ניקיון</button>
-          <button class="category-chip" type="button" data-category="air-conditioning">מיזוג אוויר</button>
-        </div>
-
-      </section>
-
     </main>
 
     <footer class="site-footer">
-      <a class="brand footer-brand" href="index.html" aria-label="Jarmas — לדף הבית"><span class="brand-mark" aria-hidden="true">J</span><span>J<span>armas</span></span></a>
+      <a class="brand footer-brand" href="index.html" aria-label="Jarmas — לדף הבית"><span class="brand-mark" aria-hidden="true">🛠️</span><span>J<span>armas</span></span></a>
       <p>עוזרים לבית להרגיש שוב כמו בית. נתוני כניסות אנונימיים נמחקים בביקור הבא לאחר 90 יום; פרטי קשר בחשבון נראים רק למנהל האתר.</p>
       <span>Jarmas © 2026</span>
     </footer>
