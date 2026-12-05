@@ -40,7 +40,7 @@
         <button class="view-switch-button" type="button" data-view="professionals" aria-pressed="true">מציאת בעל מקצוע</button>
         <button class="view-switch-button" type="button" data-view="marketplace" aria-pressed="false">מוצרים למכירה</button>
       </div>
-      <section class="directory-section" id="professionals" aria-labelledby="directory-title" hidden>
+      <section class="directory-section" id="professionals" aria-labelledby="directory-title">
         <div class="directory-heading">
           <div>
             <span class="eyebrow">אנשים טובים, עבודה טובה</span>
@@ -153,7 +153,7 @@
       </section>
 
       <section class="featured-showcase" id="featured-showcase" aria-label="דוגמאות ומודעות">
-        <div class="featured-view" data-featured-view="professionals" hidden>
+        <div class="featured-view" data-featured-view="professionals">
           <div class="professional-grid" id="professional-grid" aria-live="polite"></div>
           <div class="empty-state" id="empty-state" hidden>
             <span aria-hidden="true">⌕</span>
@@ -162,7 +162,7 @@
             <button type="button" class="text-button" id="clear-search">ניקוי החיפוש</button>
           </div>
         </div>
-        <div class="featured-view" data-featured-view="marketplace">
+        <div class="featured-view" data-featured-view="marketplace" hidden>
           <div class="product-category-grid" id="product-category-grid"></div>
           <section class="product-list-view" id="product-list-view" aria-labelledby="product-type-title" hidden>
             <div class="product-list-heading">
@@ -180,7 +180,7 @@
         </div>
       </section>
 
-      <section class="marketplace-section" id="marketplace" aria-labelledby="marketplace-title">
+      <section class="marketplace-section" id="marketplace" aria-labelledby="marketplace-title" hidden>
         <div class="marketplace-heading">
           <div>
             <span class="eyebrow">הקטלוג שלנו</span>
