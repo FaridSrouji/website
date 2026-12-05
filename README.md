@@ -6,7 +6,7 @@ The marketplace has its own product-focused introduction. Square, photo-led card
 
 Visitors can browse and buy the sample products and professional profiles. Adding, editing, or removing marketplace products is restricted to site administrators. Professionals register or activate a professional account to create a profile, update it, or remove it; each professional can manage only their own profile. The three quick-start selectors open product categories, filter service professionals, and choose a contact method.
 
-The home page opens on the professional directory and shows the public professional-search introduction. Visitors can browse professionals and products without signing in; an account is needed only for account-specific actions such as publishing a professional profile. Customer and professional welcome copy also appears in the account dialog according to the selected registration type or the signed-in account. The marketplace remains available from the view switch, and clicking either Jarmas logo returns to the home page.
+The home page opens directly on the professional directory. Visitors can browse professionals and products without signing in; an account is needed only for account-specific actions such as publishing a professional profile. Customer and professional welcome copy appears in the account dialog according to the selected registration type or the signed-in account. The marketplace remains available from the view switch, and clicking either Jarmas logo returns to the home page.
 
 ## Run locally
 
