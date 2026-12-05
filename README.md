@@ -6,7 +6,7 @@ The marketplace has its own product-focused introduction. Square, photo-led card
 
 Visitors can browse and buy the sample products and professional profiles. Adding, editing, or removing marketplace products is restricted to site administrators. Professionals register or activate a professional account to create a profile, update it, or remove it; each professional can manage only their own profile. The three quick-start selectors open product categories, filter service professionals, and choose a contact method.
 
-The home page opens on the professional directory. The marketplace remains available from the view switch, and clicking either Jarmas logo returns to the home page.
+The home page opens on the professional directory, with the professional signup and profile section directly below the opening hero. The marketplace remains available from the view switch, and clicking either Jarmas logo returns to the home page.
 
 ## Run locally
 
@@ -28,7 +28,7 @@ The sample profiles and their photos are illustrative and have no phone numbers;
 
 ## Verified ratings scaffold
 
-`supabase/schema.sql` defines private order records, customer payment appeals, verified 0–5-star reviews, and public rating summaries. The `submit-review` and `appeal-order` Edge Functions check the signed-in customer and order status on the server. An open appeal blocks new reviews; appeals have no deadline and require manual Jarmas review. No automatic refund is issued.
+`supabase/schema.sql` defines private order records, customer payment appeals, verified 0–5-star reviews, and public rating summaries. The `submit-review` and `appeal-order` Edge Functions check the signed-in customer and order status on the server. An open appeal blocks new reviews; appeals have no deadline and require manual Jarmas review. No automatic refund is issued. Ratings are never prefilled or fabricated: profiles without a verified review show no rating.
 
 This is not a live payment integration. The checkout demo lets visitors select credit card, Apple Pay, or PayPal, but it does not collect payment details, contact a payment provider, charge the buyer, or create orders. Shared product and professional listings require the configured Supabase backend; there is not yet a payment-provider checkout or signed payment callback to create trusted order records. Until those flows are implemented and tested with merchant accounts, no review can be treated as verified and no real payment should be collected. Real card details must be entered only in a provider-hosted or provider-tokenized checkout, never stored or handled directly by this static site.
 
@@ -48,6 +48,6 @@ select id from auth.users where email = 'admin@example.com'
 on conflict (user_id) do nothing;
 ```
 
-Replace the example address with the intended administrator's email. The admin role is stored in a private table; the browser never receives a service-role key, and the dashboard Edge Function checks that role before returning registered-user email addresses. Do not make `admin_users` publicly readable.
+Replace the example address with the intended administrator's email. The admin role is stored in a private table; the browser never receives a service-role key, and the dashboard Edge Function checks that role before returning registered-user contact details. Do not make `admin_users` publicly readable.
 
-The dashboard reports anonymous browser sessions and client-measured load duration for the previous 14 days, along with registered-user counts and a paginated account list. The session identifier is random, stored only in the current browser tab session, and contains no name, email, IP address, or user agent; each analytics request prunes visit records older than 90 days. These counts are approximate and the public visit endpoint can be manipulated; they are not audit or billing data. GitHub Pages does not expose server CPU, memory, or server load, so the dashboard only reports Supabase endpoint health and browser-observed load time. The site's footer discloses the retention period and that account emails are visible to configured administrators.
+The admin dashboard reports anonymous browser sessions and client-measured load duration for the previous 14 days, plus counts and paginated records for registered users, marketplace items, and professional profiles, and a count of verified reviews. Account email addresses, account phone numbers when present, and listing contact details are available only after the server verifies the signed-in administrator; the browser never receives a service-role key. The session identifier is random, stored only in the current browser tab session, and contains no name, email, IP address, or user agent; each analytics request prunes visit records older than 90 days. Visit counts are approximate and the public visit endpoint can be manipulated; they are not audit or billing data. GitHub Pages does not expose server CPU, memory, or server load, so the dashboard only reports Supabase endpoint health and browser-observed load time. The site's footer discloses the retention period and administrator access to account contact details.

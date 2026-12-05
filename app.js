@@ -412,8 +412,8 @@ function renderProfessionals() {
         <button class="professional-card-button" type="button" data-professional-id="${escapeHTML(professional.id)}" aria-label="לפרטים על ${escapeHTML(professional.name)}">
           <img class="professional-photo" src="${escapeHTML(professional.photo)}" alt="" loading="lazy" />
           <span class="card-rating-badge" data-rating-summary data-rating-target-type="professional" data-rating-target-id="${escapeHTML(professional.id)}">
-            <span class="rating-stars" aria-label="0 מתוך 5">☆☆☆☆☆</span>
-            <strong>0.0 / 5</strong>
+            <span class="rating-stars" aria-label="אין דירוגים">☆☆☆☆☆</span>
+            <strong>ללא דירוגים</strong>
           </span>
           <span class="professional-card-overlay">
             <span class="professional-name">${escapeHTML(professional.name)}${sample ? '<span class="sample-label">דוגמה</span>' : ""}</span>
@@ -440,7 +440,9 @@ function ratingPanel(targetType, targetId) {
   return `
     <section class="rating-panel" data-rating-panel data-rating-target-type="${escapeHTML(targetType)}" data-rating-target-id="${escapeHTML(targetId)}">
       <h3>דירוג לקוחות</h3>
-      <div class="rating-summary" data-rating-summary data-rating-target-type="${escapeHTML(targetType)}" data-rating-target-id="${escapeHTML(targetId)}">דירוגים מאומתים יוצגו לאחר חיבור</div>
+      <div class="rating-summary" data-rating-summary data-rating-target-type="${escapeHTML(targetType)}" data-rating-target-id="${escapeHTML(targetId)}">
+        <span class="rating-stars" aria-label="אין דירוגים">☆☆☆☆☆</span><strong>דירוגים יוצגו לאחר חיבור</strong>
+      </div>
       <div class="rating-form-slot" data-rating-form-slot></div>
     </section>
   `;
@@ -635,8 +637,13 @@ window.addEventListener("jarmas:catalog-error", (event) => {
   showFormMessage(message);
 });
 
-document.querySelectorAll("[data-open-account]").forEach((button) => {
-  button.addEventListener("click", () => document.querySelector("#account-button").click());
+document.querySelectorAll("[data-open-account], [data-open-account-professional]").forEach((button) => {
+  button.addEventListener("click", () => {
+    if (button.hasAttribute("data-open-account-professional")) {
+      document.querySelector("#account-form").elements.accountType.value = "professional";
+    }
+    document.querySelector("#account-button").click();
+  });
 });
 
 function showToast(message) {
@@ -786,8 +793,8 @@ function renderListings() {
       <button class="listing-open-button" type="button" data-listing-open="${escapeHTML(listing.id)}" aria-label="לפרטים על ${escapeHTML(listing.title)}">
         <img class="listing-photo" src="${escapeHTML(listing.photo)}" alt="" loading="lazy" />
         <span class="card-rating-badge" data-rating-summary data-rating-target-type="product" data-rating-target-id="${escapeHTML(listing.id)}">
-          <span class="rating-stars" aria-label="0 מתוך 5">☆☆☆☆☆</span>
-          <strong>0.0 / 5</strong>
+          <span class="rating-stars" aria-label="אין דירוגים">☆☆☆☆☆</span>
+          <strong>ללא דירוגים</strong>
         </span>
         <span class="listing-card-overlay">
           ${listing.sample ? '<span class="listing-sample-label">דוגמה</span>' : ""}

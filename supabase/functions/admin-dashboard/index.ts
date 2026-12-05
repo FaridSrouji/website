@@ -47,7 +47,7 @@ Deno.serve(async (request) => {
     return jsonResponse({ error: "Your session is invalid or has expired." }, 401);
   }
 
-  let input: { action?: unknown; page?: unknown };
+  let input: { action?: unknown; page?: unknown; section?: unknown };
   try {
     input = await request.json();
   } catch {
@@ -59,6 +59,15 @@ Deno.serve(async (request) => {
   ) {
     return jsonResponse({ error: "Unknown admin dashboard action." }, 400);
   }
+  const section = input.section === undefined ? "users" : input.section;
+  if (
+    input.action === "dashboard" &&
+    section !== "users" &&
+    section !== "items" &&
+    section !== "professionals"
+  ) {
+    return jsonResponse({ error: "Unknown admin data section." }, 400);
+  }
   const page = input.page === undefined
     ? 1
     : typeof input.page === "number"
@@ -68,7 +77,7 @@ Deno.serve(async (request) => {
     input.action === "dashboard" &&
     (!Number.isInteger(page) || page < 1 || page > 10000)
   ) {
-    return jsonResponse({ error: "Invalid user page." }, 400);
+    return jsonResponse({ error: "Invalid page." }, 400);
   }
 
   const serviceClient = createClient(supabaseUrl, serviceRoleKey, {
@@ -91,20 +100,36 @@ Deno.serve(async (request) => {
     return jsonResponse({ isAdmin: true });
   }
 
-  const [metricsResult, userCountResult, userListResult] = await Promise.all([
+  const [metricsResult, userCountResult, itemCountResult, professionalCountResult, reviewCountResult] = await Promise.all([
     serviceClient.rpc("admin_visit_metrics", { days_back: 14 }),
     serviceClient.rpc("admin_registered_user_count"),
-    serviceClient.auth.admin.listUsers({ page, perPage: 25 }),
+    serviceClient.from("marketplace_items").select("id", { count: "exact", head: true }),
+    serviceClient.from("professional_profiles").select("id", { count: "exact", head: true }),
+    serviceClient.from("reviews").select("id", { count: "exact", head: true }),
   ]);
-  if (metricsResult.error || userCountResult.error || userListResult.error) {
+  if (
+    metricsResult.error ||
+    userCountResult.error ||
+    itemCountResult.error ||
+    professionalCountResult.error ||
+    reviewCountResult.error
+  ) {
     console.error("Could not load Jarmas admin dashboard data.", {
       metrics: metricsResult.error,
       userCount: userCountResult.error,
-      userList: userListResult.error,
+      itemCount: itemCountResult.error,
+      professionalCount: professionalCountResult.error,
+      reviewCount: reviewCountResult.error,
     });
     return jsonResponse({ error: "Could not load dashboard data." }, 500);
   }
-  if (!metricsResult.data || userCountResult.data === null || !userListResult.data) {
+  if (
+    !metricsResult.data ||
+    userCountResult.data === null ||
+    itemCountResult.count === null ||
+    professionalCountResult.count === null ||
+    reviewCountResult.count === null
+  ) {
     console.error("Supabase returned incomplete Jarmas admin dashboard data.");
     return jsonResponse({ error: "Could not load dashboard data." }, 500);
   }
@@ -121,16 +146,61 @@ Deno.serve(async (request) => {
       metrics.reduce((sum, entry) => sum + entry.averageLoadMs * entry.visits, 0) /
         totalVisits,
     );
-  const users = userListResult.data.users.map((user) => ({
-    email: user.email ?? "",
-    createdAt: user.created_at,
-    lastSignInAt: user.last_sign_in_at,
-  }));
   const totalUsers = Number(userCountResult.data);
-  if (!Number.isSafeInteger(totalUsers) || totalUsers < 0) {
-    console.error("Supabase returned an invalid registered-user count.", userCountResult.data);
+  const totalItems = itemCountResult.count;
+  const totalProfessionals = professionalCountResult.count;
+  const totalReviews = reviewCountResult.count;
+  if (![totalUsers, totalItems, totalProfessionals, totalReviews].every(
+    (count) => Number.isSafeInteger(count) && count >= 0,
+  )) {
+    console.error("Supabase returned an invalid admin record count.", {
+      totalUsers,
+      totalItems,
+      totalProfessionals,
+      totalReviews,
+    });
     return jsonResponse({ error: "Could not load dashboard data." }, 500);
   }
+
+  const pageSize = section === "users" ? 25 : 10;
+  let records: Array<Record<string, unknown>>;
+  if (section === "users") {
+    const { data: userList, error: userListError } = await serviceClient.auth.admin.listUsers({
+      page,
+      perPage: pageSize,
+    });
+    if (userListError || !userList) {
+      console.error("Could not load Jarmas admin user records.", userListError);
+      return jsonResponse({ error: "Could not load registered users." }, 500);
+    }
+    records = userList.users.map((user) => ({
+      id: user.id,
+      email: user.email ?? "",
+      phone: user.phone ?? "",
+      accountType: user.user_metadata?.account_type === "professional" ? "בעל מקצוע" : "לקוח",
+      createdAt: user.created_at,
+      emailConfirmedAt: user.email_confirmed_at,
+      phoneConfirmedAt: user.phone_confirmed_at,
+      lastSignInAt: user.last_sign_in_at,
+    }));
+  } else {
+    const table = section === "items" ? "marketplace_items" : "professional_profiles";
+    const { data: rows, error: recordsError } = await serviceClient
+      .from(table)
+      .select("*")
+      .order("created_at", { ascending: false })
+      .range((page - 1) * pageSize, page * pageSize - 1);
+    if (recordsError || !rows) {
+      console.error(`Could not load Jarmas admin ${section} records.`, recordsError);
+      return jsonResponse({ error: `Could not load ${section} records.` }, 500);
+    }
+    records = rows;
+  }
+  const totalRecords = section === "users"
+    ? totalUsers
+    : section === "items"
+      ? totalItems
+      : totalProfessionals;
 
   return jsonResponse({
     status: "ok",
@@ -139,9 +209,14 @@ Deno.serve(async (request) => {
     averageLoadMs,
     metrics,
     totalUsers,
-    users,
+    totalItems,
+    totalProfessionals,
+    totalReviews,
+    section,
+    records,
     page,
-    pageSize: 25,
-    totalPages: Math.max(1, Math.ceil(totalUsers / 25)),
+    pageSize,
+    totalRecords,
+    totalPages: Math.max(1, Math.ceil(totalRecords / pageSize)),
   });
 });

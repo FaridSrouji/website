@@ -14,6 +14,7 @@ let currentUser;
 let backendReady = false;
 let adminAccess = false;
 let adminPage = 1;
+let adminSection = "users";
 
 function getAccountContext() {
   return {
@@ -183,17 +184,18 @@ function showAccountMessage(message, isSuccess = false) {
 
 function setRatingSummaries(message) {
   for (const summary of document.querySelectorAll("[data-rating-summary]")) {
-    summary.innerHTML = message;
+    summary.innerHTML = `<span class="rating-stars" aria-hidden="true">☆☆☆☆☆</span><strong>${message}</strong>`;
   }
 }
 
 async function loadRatingSummaries() {
+  if (!client) return;
   const { data, error } = await client
     .from("review_summaries")
     .select("target_type,target_id,review_count,average_rating");
   if (error) {
     console.error("Could not load verified Jarmas ratings.", error);
-    setRatingSummaries('<span class="rating-stars" aria-label="0 מתוך 5">☆☆☆☆☆</span><strong>0.0 / 5</strong>');
+    setRatingSummaries("לא ניתן לטעון דירוגים");
     return;
   }
 
@@ -204,7 +206,7 @@ async function loadRatingSummaries() {
     const key = `${summary.dataset.ratingTargetType}:${summary.dataset.ratingTargetId}`;
     const result = summaries.get(key);
     if (!result) {
-      summary.innerHTML = '<span class="rating-stars" aria-label="0 מתוך 5">☆☆☆☆☆</span><strong>0.0 / 5</strong>';
+      summary.innerHTML = '<span class="rating-stars" aria-label="אין דירוגים">☆☆☆☆☆</span><strong>ללא דירוגים</strong>';
       continue;
     }
     const rating = Number(result.average_rating);
@@ -521,41 +523,120 @@ function renderAdminChart(metrics) {
   });
 }
 
-function renderAdminUsers(users) {
-  const body = document.querySelector("#admin-users");
+const adminColumns = {
+  users: [
+    ["id", "מזהה"],
+    ["email", "אימייל"],
+    ["phone", "טלפון"],
+    ["accountType", "סוג חשבון"],
+    ["createdAt", "תאריך הרשמה"],
+    ["emailConfirmedAt", "אימות אימייל"],
+    ["phoneConfirmedAt", "אימות טלפון"],
+    ["lastSignInAt", "כניסה אחרונה"],
+  ],
+  items: [
+    ["id", "מזהה"],
+    ["title", "שם המוצר"],
+    ["type", "סוג"],
+    ["category", "קטגוריה"],
+    ["price", "מחיר"],
+    ["phone", "טלפון"],
+    ["description", "תיאור"],
+    ["owner_id", "מזהה בעלים"],
+    ["photo_data_url", "תמונה"],
+    ["created_at", "נוצר"],
+    ["updated_at", "עודכן"],
+  ],
+  professionals: [
+    ["id", "מזהה"],
+    ["name", "שם"],
+    ["category", "תחום"],
+    ["city", "עיר / אזור"],
+    ["phone", "טלפון"],
+    ["description", "תיאור"],
+    ["services", "שירותים"],
+    ["owner_id", "מזהה בעלים"],
+    ["photo_data_url", "תמונה"],
+    ["created_at", "נוצר"],
+    ["updated_at", "עודכן"],
+  ],
+};
+
+function renderAdminRecords(records) {
+  const headers = document.querySelector("#admin-record-headers");
+  const body = document.querySelector("#admin-records");
+  const columns = adminColumns[adminSection];
+  headers.replaceChildren();
+  const headerRow = headers.insertRow();
+  for (const [, label] of columns) {
+    const header = document.createElement("th");
+    header.scope = "col";
+    header.textContent = label;
+    headerRow.append(header);
+  }
   body.replaceChildren();
-  if (users.length === 0) {
+  if (records.length === 0) {
     const row = body.insertRow();
     const cell = row.insertCell();
-    cell.colSpan = 3;
-    cell.textContent = "לא נמצאו חשבונות בעמוד הזה.";
+    cell.colSpan = columns.length;
+    cell.textContent = "לא נמצאו רשומות בעמוד הזה.";
     return;
   }
 
-  for (const user of users) {
+  for (const record of records) {
     const row = body.insertRow();
-    row.insertCell().textContent = user.email || "—";
-    row.insertCell().textContent = formatAdminDate(user.createdAt);
-    row.insertCell().textContent = formatAdminDate(user.lastSignInAt);
+    for (const [key] of columns) {
+      const cell = row.insertCell();
+      const value = record[key];
+      if (key === "photo_data_url") {
+        if (typeof value === "string" && value.startsWith("data:image/jpeg;base64,")) {
+          const image = document.createElement("img");
+          image.src = value;
+          image.alt = "תמונת רשומה";
+          image.loading = "lazy";
+          image.className = "admin-record-photo";
+          cell.append(image);
+        } else {
+          cell.textContent = value ? "תמונה לא זמינה לתצוגה" : "—";
+        }
+      } else if (key === "created_at" || key === "updated_at" ||
+          key === "createdAt" || key === "emailConfirmedAt" ||
+          key === "phoneConfirmedAt" || key === "lastSignInAt") {
+        cell.textContent = formatAdminDate(typeof value === "string" ? value : null);
+      } else if (Array.isArray(value)) {
+        cell.textContent = value.join(" · ") || "—";
+      } else if (key === "price" && typeof value === "number") {
+        cell.textContent = new Intl.NumberFormat("he-IL", {
+          style: "currency",
+          currency: "ILS",
+        }).format(value);
+      } else {
+        cell.textContent = value === null || value === undefined || value === ""
+          ? "—"
+          : String(value);
+      }
+    }
   }
 }
 
-function clearAdminUsers() {
-  document.querySelector("#admin-users").replaceChildren();
+function clearAdminRecords() {
+  document.querySelector("#admin-record-headers").replaceChildren();
+  document.querySelector("#admin-records").replaceChildren();
 }
 
 async function loadAdminDashboard(page = 1) {
   if (!client || !currentUser || !adminAccess) return;
   const userId = currentUser.id;
+  const section = adminSection;
   adminPage = page;
   showAdminStatus("טוענים נתוני מערכת…", "loading");
   const { data, error } = await client.functions.invoke("admin-dashboard", {
-    body: { action: "dashboard", page },
+    body: { action: "dashboard", page, section },
   });
-  if (currentUser?.id !== userId || !adminAccess) return;
+  if (currentUser?.id !== userId || !adminAccess || section !== adminSection) return;
   if (error || data?.status !== "ok") {
     console.error("Could not load Jarmas admin dashboard.", error || data);
-    clearAdminUsers();
+    clearAdminRecords();
     showAdminStatus(data?.error || error?.message || "לא ניתן לטעון נתוני מערכת כרגע.", "error");
     return;
   }
@@ -563,22 +644,26 @@ async function loadAdminDashboard(page = 1) {
   const formatNumber = new Intl.NumberFormat("he-IL");
   document.querySelector("#admin-visit-total").textContent = formatNumber.format(data.totalVisits);
   document.querySelector("#admin-user-total").textContent = formatNumber.format(data.totalUsers);
+  document.querySelector("#admin-item-total").textContent = formatNumber.format(data.totalItems);
+  document.querySelector("#admin-professional-total").textContent =
+    formatNumber.format(data.totalProfessionals);
+  document.querySelector("#admin-review-total").textContent = formatNumber.format(data.totalReviews);
   document.querySelector("#admin-load-average").textContent = data.averageLoadMs === null
     ? "אין נתונים"
     : `${formatNumber.format(data.averageLoadMs)} מ״ש`;
   renderAdminChart(data.metrics);
-  renderAdminUsers(data.users);
-  document.querySelector("#admin-user-page").textContent =
+  renderAdminRecords(data.records);
+  document.querySelector("#admin-record-page").textContent =
     `עמוד ${data.page} מתוך ${data.totalPages}`;
-  document.querySelector("#admin-users-previous").disabled = data.page <= 1;
-  document.querySelector("#admin-users-next").disabled = data.page >= data.totalPages;
+  document.querySelector("#admin-record-previous").disabled = data.page <= 1;
+  document.querySelector("#admin-record-next").disabled = data.page >= data.totalPages;
   showAdminStatus(`שירותי Supabase תקינים · עודכן ${formatAdminDate(data.generatedAt)}`, "ok");
 }
 
 async function initialize() {
   if (!config?.url || !config?.anonKey) {
     announceAccountContext();
-    setRatingSummaries("דירוגים מאומתים יופיעו לאחר חיבור Supabase.");
+    setRatingSummaries("דירוגים יוצגו לאחר חיבור");
     document.querySelectorAll("[data-rating-form-slot]").forEach((slot) => {
       slot.innerHTML = '<p class="rating-notice">שליחת דירוג תתאפשר לאחר חיבור Supabase, אימות תשלום והזמנה מאומתת.</p>';
     });
@@ -618,7 +703,7 @@ async function initialize() {
     adminAccess = false;
     if (!currentUser && adminDialog.open) {
       adminDialog.close();
-      clearAdminUsers();
+      clearAdminRecords();
     }
     updateAccountControls();
     announceAccountContext();
@@ -664,11 +749,23 @@ document.querySelector(".admin-close").addEventListener("click", () => adminDial
 adminDialog.addEventListener("click", (event) => {
   if (event.target === adminDialog) adminDialog.close();
 });
-document.querySelector("#admin-users-previous").addEventListener("click", () => {
+document.querySelector("#admin-record-previous").addEventListener("click", () => {
   if (adminPage > 1) void loadAdminDashboard(adminPage - 1);
 });
-document.querySelector("#admin-users-next").addEventListener("click", () => {
+document.querySelector("#admin-record-next").addEventListener("click", () => {
   void loadAdminDashboard(adminPage + 1);
+});
+document.querySelectorAll("[data-admin-section]").forEach((button) => {
+  button.addEventListener("click", () => {
+    adminSection = button.dataset.adminSection;
+    adminPage = 1;
+    document.querySelectorAll("[data-admin-section]").forEach((tab) => {
+      const active = tab === button;
+      tab.classList.toggle("active", active);
+      tab.setAttribute("aria-pressed", String(active));
+    });
+    void loadAdminDashboard();
+  });
 });
 document.querySelector(".orders-close").addEventListener("click", () => ordersDialog.close());
 ordersDialog.addEventListener("click", (event) => {

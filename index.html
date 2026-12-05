@@ -58,6 +58,57 @@
         <div class="hero-index" aria-hidden="true"><span>01</span><i></i><span>מתקנים. חוזרים להרגיש בבית.</span></div>
       </section>
 
+      <section class="publish-section" id="publish" aria-labelledby="publish-title" data-view-section="professionals" hidden>
+        <div class="publish-copy">
+          <span class="eyebrow">בעלי ובעלות מקצוע, נעים להכיר</span>
+          <h2 id="publish-title">העבודה שלכם<br />מגיעה <span>לעוד בתים.</span></h2>
+          <p>צרו חשבון בעל/ת מקצוע כדי ליצור פרופיל, לעדכן אותו או להסירו. לקוחות יוכלו להכיר אתכם וליצור קשר ישירות.</p>
+          <div class="publish-note"><span aria-hidden="true">✳</span> בלי עמלות על פניות. בלי מתווכים.</div>
+        </div>
+        <div class="catalog-access-message" id="professional-account-required">
+          <p>כדי ליצור או לנהל פרופיל, התחברו לחשבון בעל/ת מקצוע.</p>
+          <button class="text-button" type="button" data-open-account-professional>התחברות או הרשמה</button>
+        </div>
+        <form class="publish-form" id="publish-form" hidden>
+          <div class="form-heading">
+            <div><span class="eyebrow">מתחילים כאן</span><h3>פרסום בעל מקצוע</h3></div>
+            <span class="form-step">01 / 01</span>
+          </div>
+          <div class="form-grid">
+            <label class="form-field">שם מלא
+              <input name="name" type="text" maxlength="60" autocomplete="name" placeholder="איך קוראים לכם?" required />
+            </label>
+            <label class="form-field">תחום השירות
+              <select name="category" required>
+                <option value="" disabled selected>בחרו תחום</option>
+                <option value="plumbing">אינסטלציה</option>
+                <option value="electrical">חשמל</option>
+                <option value="painting">צביעה</option>
+                <option value="handyman">הנדימן ותיקונים</option>
+                <option value="carpentry">נגרות</option>
+                <option value="cleaning">ניקיון</option>
+                <option value="air-conditioning">מיזוג אוויר</option>
+              </select>
+            </label>
+            <label class="form-field">עיר או אזור
+              <input name="city" type="text" maxlength="50" autocomplete="address-level2" placeholder="לדוגמה: תל אביב" required />
+            </label>
+            <label class="form-field">מספר טלפון
+              <input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="050-123-4567" pattern="(0[23489]-?[0-9]{3}-?[0-9]{4}|0[57][0-9]-?[0-9]{3}-?[0-9]{4})" title="יש להזין מספר טלפון ישראלי תקין, נייד או קווי" required />
+            </label>
+            <label class="form-field form-field-wide">כמה מילים על השירות שלכם
+              <textarea name="description" rows="3" maxlength="240" placeholder="באילו עבודות אתם מתמחים? מה כדאי ללקוחות לדעת?" required></textarea>
+            </label>
+            <label class="form-field form-field-wide photo-field">תמונת פרופיל <span class="field-hint">JPEG, PNG או WebP · עד 8MB</span>
+              <input class="photo-input" name="photo" type="file" accept="image/jpeg,image/png,image/webp" required />
+            </label>
+          </div>
+          <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+          <button class="publish-button" type="submit">פרסום הפרופיל <span aria-hidden="true">←</span></button>
+          <p class="privacy-note">הפרופיל נשמר בחשבון בעל/ת המקצוע בקטלוג המשותף. אל תעלו מידע אישי רגיש.</p>
+        </form>
+      </section>
+
       <section class="hero marketplace-hero" id="marketplace-hero" hidden>
         <div class="hero-content">
           <span class="eyebrow"><span class="eyebrow-dot"></span> קונים ומוכרים מוצרים לבית</span>
@@ -262,61 +313,11 @@
 
       </section>
 
-      <section class="publish-section" id="publish" aria-labelledby="publish-title" data-view-section="professionals" hidden>
-        <div class="publish-copy">
-          <span class="eyebrow">בעלי ובעלות מקצוע, נעים להכיר</span>
-          <h2 id="publish-title">העבודה שלכם<br />מגיעה <span>לעוד בתים.</span></h2>
-          <p>צרו חשבון בעל/ת מקצוע כדי ליצור פרופיל, לעדכן אותו או להסירו. לקוחות יוכלו להכיר אתכם וליצור קשר ישירות.</p>
-          <div class="publish-note"><span aria-hidden="true">✳</span> בלי עמלות על פניות. בלי מתווכים.</div>
-        </div>
-        <div class="catalog-access-message" id="professional-account-required">
-          <p>כדי ליצור או לנהל פרופיל, התחברו לחשבון בעל/ת מקצוע.</p>
-          <button class="text-button" type="button" data-open-account>התחברות או הרשמה</button>
-        </div>
-        <form class="publish-form" id="publish-form" hidden>
-          <div class="form-heading">
-            <div><span class="eyebrow">מתחילים כאן</span><h3>פרסום בעל מקצוע</h3></div>
-            <span class="form-step">01 / 01</span>
-          </div>
-          <div class="form-grid">
-            <label class="form-field">שם מלא
-              <input name="name" type="text" maxlength="60" autocomplete="name" placeholder="איך קוראים לכם?" required />
-            </label>
-            <label class="form-field">תחום השירות
-              <select name="category" required>
-                <option value="" disabled selected>בחרו תחום</option>
-                <option value="plumbing">אינסטלציה</option>
-                <option value="electrical">חשמל</option>
-                <option value="painting">צביעה</option>
-                <option value="handyman">הנדימן ותיקונים</option>
-                <option value="carpentry">נגרות</option>
-                <option value="cleaning">ניקיון</option>
-                <option value="air-conditioning">מיזוג אוויר</option>
-              </select>
-            </label>
-            <label class="form-field">עיר או אזור
-              <input name="city" type="text" maxlength="50" autocomplete="address-level2" placeholder="לדוגמה: תל אביב" required />
-            </label>
-            <label class="form-field">מספר טלפון
-              <input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="050-123-4567" pattern="(0[23489]-?[0-9]{3}-?[0-9]{4}|0[57][0-9]-?[0-9]{3}-?[0-9]{4})" title="יש להזין מספר טלפון ישראלי תקין, נייד או קווי" required />
-            </label>
-            <label class="form-field form-field-wide">כמה מילים על השירות שלכם
-              <textarea name="description" rows="3" maxlength="240" placeholder="באילו עבודות אתם מתמחים? מה כדאי ללקוחות לדעת?" required></textarea>
-            </label>
-            <label class="form-field form-field-wide photo-field">תמונת פרופיל <span class="field-hint">JPEG, PNG או WebP · עד 8MB</span>
-              <input class="photo-input" name="photo" type="file" accept="image/jpeg,image/png,image/webp" required />
-            </label>
-          </div>
-          <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
-          <button class="publish-button" type="submit">פרסום הפרופיל <span aria-hidden="true">←</span></button>
-          <p class="privacy-note">הפרופיל נשמר בחשבון בעל/ת המקצוע בקטלוג המשותף. אל תעלו מידע אישי רגיש.</p>
-        </form>
-      </section>
     </main>
 
     <footer class="site-footer">
       <a class="brand footer-brand" href="index.html" aria-label="Jarmas — לדף הבית"><span class="brand-mark" aria-hidden="true">J</span><span>J<span>armas</span></span></a>
-      <p>עוזרים לבית להרגיש שוב כמו בית. נתוני כניסות אנונימיים נמחקים בביקור הבא לאחר 90 יום; אימיילים נראים רק למנהל האתר.</p>
+      <p>עוזרים לבית להרגיש שוב כמו בית. נתוני כניסות אנונימיים נמחקים בביקור הבא לאחר 90 יום; פרטי קשר בחשבון נראים רק למנהל האתר.</p>
       <span>Jarmas © 2026</span>
     </footer>
     <dialog class="detail-dialog" id="detail-dialog" aria-label="פרטי מודעה">
@@ -351,13 +352,16 @@
     </dialog>
     <dialog class="admin-dialog" id="admin-dialog" aria-labelledby="admin-title">
       <div class="cart-heading">
-        <div><span class="eyebrow">ניהול האתר</span><h2 id="admin-title">סטטוס ושימוש</h2></div>
+        <div><span class="eyebrow">ניהול האתר</span><h2 id="admin-title">לוח בקרה ומאגר נתונים</h2></div>
         <button class="admin-close" type="button" aria-label="סגירה">×</button>
       </div>
       <p class="admin-status" id="admin-status" role="status" aria-live="polite">טוענים נתוני אתר…</p>
       <div class="admin-metrics">
         <article><span>כניסות ב־14 הימים האחרונים</span><strong id="admin-visit-total">—</strong></article>
         <article><span>חשבונות רשומים</span><strong id="admin-user-total">—</strong></article>
+        <article><span>מוצרים בקטלוג</span><strong id="admin-item-total">—</strong></article>
+        <article><span>בעלי מקצוע</span><strong id="admin-professional-total">—</strong></article>
+        <article><span>דירוגים מאומתים</span><strong id="admin-review-total">—</strong></article>
         <article><span>זמן טעינה ממוצע שנמדד בדפדפנים</span><strong id="admin-load-average">—</strong></article>
       </div>
       <section class="admin-chart-section" aria-labelledby="admin-chart-title">
@@ -366,21 +370,26 @@
       </section>
       <section class="admin-users-section" aria-labelledby="admin-users-title">
         <div class="admin-users-heading">
-          <h3 id="admin-users-title">חשבונות שנרשמו</h3>
-          <span id="admin-user-page"></span>
+          <h3 id="admin-users-title">פרטי מסד הנתונים</h3>
+          <span id="admin-record-page"></span>
+        </div>
+        <div class="admin-data-tabs" role="group" aria-label="בחירת נתונים לניהול">
+          <button class="admin-data-tab active" type="button" data-admin-section="users" aria-pressed="true">חשבונות</button>
+          <button class="admin-data-tab" type="button" data-admin-section="items" aria-pressed="false">מוצרים</button>
+          <button class="admin-data-tab" type="button" data-admin-section="professionals" aria-pressed="false">בעלי מקצוע</button>
         </div>
         <div class="admin-table-scroll">
-          <table class="admin-users-table">
-            <thead><tr><th>אימייל</th><th>נרשם/ה בתאריך</th><th>כניסה אחרונה</th></tr></thead>
-            <tbody id="admin-users"></tbody>
+          <table class="admin-users-table admin-records-table">
+            <thead id="admin-record-headers"></thead>
+            <tbody id="admin-records"></tbody>
           </table>
         </div>
         <div class="admin-pagination">
-          <button class="text-button" id="admin-users-previous" type="button" disabled>הקודם</button>
-          <button class="text-button" id="admin-users-next" type="button" disabled>הבא</button>
+          <button class="text-button" id="admin-record-previous" type="button" disabled>הקודם</button>
+          <button class="text-button" id="admin-record-next" type="button" disabled>הבא</button>
         </div>
       </section>
-      <p class="privacy-note">הכניסות נספרות כפעילויות דפדפן אנונימיות, ורשומות מעל 90 יום נמחקות בביקור הבא; הטעינה נמדדת מצד המשתמש. GitHub Pages לא מספק מדדי CPU או עומס שרת. פרטי חשבונות גלויים רק למנהלי מערכת שהוגדרו בשרת.</p>
+      <p class="privacy-note">הכניסות נספרות כפעילויות דפדפן אנונימיות, ורשומות מעל 90 יום נמחקות בביקור הבא; הטעינה נמדדת מצד המשתמש. GitHub Pages לא מספק מדדי CPU או עומס שרת. אימיילים ומספרי טלפון בחשבון, אם קיימים, גלויים רק למנהלי מערכת שהוגדרו בשרת.</p>
     </dialog>
     <dialog class="orders-dialog" id="orders-dialog" aria-labelledby="orders-title">
       <div class="cart-heading">

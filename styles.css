@@ -280,7 +280,7 @@ body.product-type-page .featured-showcase { min-height: calc(100vh - 78px); padd
 .payment-methods input { accent-color: var(--accent-dark); }
 .checkout-status { margin: 0 0 14px; border-radius: 3px; padding: 12px; background: #edf5ed; color: #315b36; font-size: 12px; line-height: 1.7; }
 .account-dialog, .orders-dialog, .admin-dialog { width: min(460px, calc(100vw - 24px)); max-height: min(720px, calc(100dvh - 24px)); overflow: auto; border: 0; border-radius: 7px; padding: 24px; background: #fff; color: var(--ink); box-shadow: 0 24px 80px #111a1440; }
-.admin-dialog { width: min(900px, calc(100vw - 24px)); }
+.admin-dialog { width: min(1200px, calc(100vw - 24px)); }
 .account-dialog::backdrop, .orders-dialog::backdrop, .admin-dialog::backdrop { background: #172019a6; backdrop-filter: blur(3px); }
 .account-close, .orders-close, .admin-close { width: 36px; height: 36px; border: 1px solid var(--line); border-radius: 50%; background: #fff; cursor: pointer; font-size: 22px; }
 .account-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
@@ -302,6 +302,13 @@ body.product-type-page .featured-showcase { min-height: calc(100vh - 78px); padd
 .admin-users-table { width: 100%; border-collapse: collapse; text-align: right; font-size: 11px; }
 .admin-users-table th, .admin-users-table td { border-bottom: 1px solid var(--line); padding: 9px 7px; }
 .admin-users-table th { color: var(--muted); font-weight: 600; }
+.admin-records-table { min-width: 820px; }
+.admin-records-table td { max-width: 280px; overflow-wrap: anywhere; vertical-align: top; }
+.admin-record-photo { width: 64px; height: 64px; border-radius: 6px; object-fit: cover; }
+.admin-data-tabs { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 12px; }
+.admin-data-tab { min-height: 36px; border: 1px solid var(--line); border-radius: 6px; padding: 0 13px; background: #fff; color: var(--muted); cursor: pointer; font-size: 11px; font-weight: 600; }
+.admin-data-tab:hover, .admin-data-tab.active { border-color: var(--accent-dark); background: var(--accent-dark); color: #fff; }
+.admin-data-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .admin-pagination { justify-content: flex-start; margin-top: 9px; }
 .admin-pagination button:disabled { opacity: .5; cursor: not-allowed; }
 .order-card { display: grid; gap: 7px; margin-bottom: 12px; border: 1px solid var(--line); border-radius: 4px; padding: 13px; font-size: 11px; }
