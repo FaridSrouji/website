@@ -741,9 +741,24 @@ function updateAccountControls() {
   document.querySelector("#account-become-professional").hidden =
     !currentUser || getAccountContext().isProfessional;
   accountButton.textContent = currentUser ? "החשבון שלי" : "התחברות";
+  updateAccountAudience();
 }
 
-accountButton.addEventListener("click", () => accountDialog.showModal());
+function updateAccountAudience() {
+  let audience = accountForm.elements.accountType.value;
+  if (currentUser) {
+    audience = getAccountContext().isProfessional ? "professional" : "customer";
+  }
+  for (const intro of document.querySelectorAll("[data-account-audience]")) {
+    intro.hidden = intro.dataset.accountAudience !== audience;
+  }
+}
+
+accountButton.addEventListener("click", () => {
+  updateAccountAudience();
+  accountDialog.showModal();
+});
+accountForm.elements.accountType.addEventListener("change", updateAccountAudience);
 document.querySelector(".account-close").addEventListener("click", () => accountDialog.close());
 accountDialog.addEventListener("click", (event) => {
   if (event.target === accountDialog) accountDialog.close();

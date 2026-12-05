@@ -40,24 +40,6 @@
         <button class="view-switch-button" type="button" data-view="professionals" aria-pressed="false">מציאת בעל מקצוע</button>
         <button class="view-switch-button" type="button" data-view="marketplace" aria-pressed="true">מוצרים למכירה</button>
       </div>
-      <section class="hero" id="professionals-hero" hidden>
-        <div class="hero-content">
-          <span class="eyebrow"><span class="eyebrow-dot"></span> תיקונים בבית, בלי כאב ראש</span>
-          <h1>הבית צריך תיקון?<br />יש לנו <span>מי שיטפל.</span></h1>
-          <p>מוצאים בעלי מקצוע עצמאיים באזור שלכם. רואים מי הם, מה הם עושים, ומתקשרים ישירות.</p>
-          <a class="primary-button" href="#professionals">מציאת בעל מקצוע <span aria-hidden="true">←</span></a>
-          <div class="hero-trust"><span aria-hidden="true">✳</span> בחירה מקומית. קשר ישיר. הבית בידיים שלכם.</div>
-        </div>
-        <div class="hero-art" aria-label="איור בית לשירותי תיקונים">
-          <div class="hero-orbit orbit-one"></div>
-          <div class="hero-orbit orbit-two"></div>
-          <div class="hero-home-emoji" aria-hidden="true">🏠</div>
-          <div class="hero-sticker"><span>צריך תיקון?</span><strong>מתחילים כאן.</strong></div>
-          <div class="hero-art-caption">תיקון קטן, שקט גדול.</div>
-        </div>
-        <div class="hero-index" aria-hidden="true"><span>01</span><i></i><span>מתקנים. חוזרים להרגיש בבית.</span></div>
-      </section>
-
       <section class="directory-section" id="professionals" aria-labelledby="directory-title" hidden>
         <div class="directory-heading">
           <div>
@@ -106,13 +88,7 @@
         </div>
       </section>
 
-      <section class="publish-section" id="publish" aria-labelledby="publish-title" data-view-section="professionals" hidden>
-        <div class="publish-copy">
-          <span class="eyebrow">בעלי ובעלות מקצוע, נעים להכיר</span>
-          <h2 id="publish-title">העבודה שלכם<br />מגיעה <span>לעוד בתים.</span></h2>
-          <p>צרו חשבון בעל/ת מקצוע כדי ליצור פרופיל, לעדכן אותו או להסירו. לקוחות יוכלו להכיר אתכם וליצור קשר ישירות.</p>
-          <div class="publish-note"><span aria-hidden="true">✳</span> בלי עמלות על פניות. בלי מתווכים.</div>
-        </div>
+      <section class="publish-section" id="publish" aria-label="פרסום וניהול פרופיל בעל מקצוע" data-view-section="professionals" hidden>
         <div class="catalog-access-message" id="professional-account-required">
           <p>כדי ליצור או לנהל פרופיל, התחברו לחשבון בעל/ת מקצוע.</p>
           <button class="text-button" type="button" data-open-account-professional>התחברות או הרשמה</button>
@@ -328,6 +304,18 @@
         <div><span class="eyebrow">חשבון ודירוגים</span><h2 id="account-title">התחברות</h2></div>
         <button class="account-close" type="button" aria-label="סגירה">×</button>
       </div>
+      <section class="account-intro" data-account-audience="customer" aria-labelledby="customer-account-intro-title">
+        <span class="eyebrow">תיקונים בבית, בלי כאב ראש</span>
+        <h3 id="customer-account-intro-title">הבית צריך תיקון?<br />יש לנו <span>מי שיטפל.</span></h3>
+        <p>מוצאים בעלי מקצוע עצמאיים באזור שלכם, מכירים את השירות שלהם ומדברים ישירות.</p>
+        <div class="publish-note"><span aria-hidden="true">✳</span> בחירה מקומית. קשר ישיר. הבית בידיים שלכם.</div>
+      </section>
+      <section class="account-intro" data-account-audience="professional" aria-labelledby="professional-account-intro-title" hidden>
+        <span class="eyebrow">בעלי ובעלות מקצוע, נעים להכיר</span>
+        <h3 id="professional-account-intro-title">העבודה שלכם<br />מגיעה <span>לעוד בתים.</span></h3>
+        <p>צרו חשבון בעל/ת מקצוע כדי ליצור פרופיל, לעדכן אותו או להסירו. לקוחות יוכלו להכיר אתכם וליצור קשר ישירות.</p>
+        <div class="publish-note"><span aria-hidden="true">✳</span> בלי עמלות על פניות. בלי מתווכים.</div>
+      </section>
       <form id="account-form">
         <label class="form-field account-email-field">כתובת אימייל<input name="email" type="email" autocomplete="email" required /></label>
         <label class="form-field account-password-field">סיסמה<input name="password" type="password" minlength="8" autocomplete="current-password" required /></label>
